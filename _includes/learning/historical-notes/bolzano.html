@@ -1,0 +1,35 @@
+{% capture historical_note_body %}
+<figure class="historical-note__portrait">
+  <img src="{{ '/assets/images/historical-notes/bolzano-horcicka-1810s.jpg' | relative_url }}" loading="lazy" decoding="async" width="600" height="800" alt="Painted study of Bernard Bolzano in a dark fur-collared coat, facing right.">
+  <figcaption><span class="historical-note__sitter">Bernard Bolzano</span><span class="historical-note__life-dates">1781–1848</span></figcaption>
+</figure>
+
+<p>A mathematical result can be easy to believe and difficult to explain. Bernard Bolzano made that distinction the subject of a small publication in 1817. Its title promised a purely analytic proof that, between two inputs giving results of opposite signs, an equation has a real root. A sketch seemed to settle the matter: a continuous curve passing from below the horizontal axis to above it must cross somewhere. Bolzano wanted to understand what justified that certainty.&#8288;<a class="historical-note__reference" href="https://dml.cz/bitstream/handle/10338.dmlcz/400018/Bolzano_24-1817-1_4.pdf" target="_blank" rel="noreferrer" aria-label="Source 1: Bolzano’s 1817 analytic proof">1</a></p>
+
+<p>He approached the problem with a philosopher’s concern for explanation. A Catholic priest who taught religion at the University of Prague, Bolzano divided his intellectual life among mathematics, logic, education, and questions of human welfare. His mathematical publications belonged to a larger project: to examine how knowledge should be organized and how one truth depends on another. A proof should reveal those dependencies, as well as persuade its reader.&#8288;<a class="historical-note__reference" href="https://www.dcs.warwick.ac.uk/bolzano/MWB/Intro.pdf" target="_blank" rel="noreferrer" aria-label="Source 2: Steve Russ on Bolzano’s life and mathematical program">2</a></p>
+
+<p>In the 1817 paper, he considered arguments drawn from geometry and motion. A curve crosses an axis; two moving bodies pass one another. Such pictures could illuminate the claim, and he explicitly allowed illustrative examples. But an explanation about numerical functions, he argued, should rest on their numerical properties. Otherwise the apparent proof might simply carry the same unproved assumption into a more familiar setting.&#8288;<a class="historical-note__reference" href="https://dml.cz/bitstream/handle/10338.dmlcz/400018/Bolzano_24-1817-1_4.pdf" target="_blank" rel="noreferrer" aria-label="Source 1: Bolzano on illustration and proof">1</a></p>
+
+<p class="historical-note__clear">Here is the mathematical tension in modern terms. Continuity describes what happens near each input: sufficiently small changes in the input produce small changes in the output. The crossing claim reaches across an entire interval. How can information about every small neighborhood guarantee that a particular height occurs somewhere between two distant endpoints? Drawing an unbroken line makes the connection look effortless; explaining it requires an argument.</p>
+
+<p>Bolzano insisted that taking every intermediate value should be established as a theorem, rather than slipped into the meaning of continuity. His paper was an early contribution to the effort to give analysis foundations independent of geometric intuition. Its language was not our modern textbook formulation, but the distinction it pressed remains essential.&#8288;<a class="historical-note__reference" href="https://dml.cz/bitstream/handle/10338.dmlcz/400018/Bolzano_24-1817-1_4.pdf" target="_blank" rel="noreferrer" aria-label="Source 1: Continuity and intermediate values in Bolzano’s paper">1</a></p>
+
+<p>The theorem below makes that promise precise. It can establish that an equation has a solution before we know how to calculate one. To reach a height \(k\), we may instead ask where \(f(x)-k\) reaches zero. The familiar crossing picture thus becomes a general tool for proving existence.</p>
+{% endcapture %}
+
+{% capture historical_note_sources %}
+<ol>
+  <li><a href="https://dml.cz/bitstream/handle/10338.dmlcz/400018/Bolzano_24-1817-1_4.pdf" target="_blank" rel="noreferrer">Bernard Bolzano, <em>Rein analytischer Beweis des Lehrsatzes, daß zwischen je zwey Werthen, die ein entgegengesetztes Resultat gewähren, wenigstens eine reelle Wurzel der Gleichung liege</em></a> (1817), introductory discussion, printed pp. 6–13. Czech Digital Mathematics Library scan. Bolzano distinguishes illustration from proof and continuity from the intermediate-value property; the explanation using neighborhoods above is a modern interpretation.</li>
+  <li><a href="https://www.dcs.warwick.ac.uk/bolzano/MWB/Intro.pdf" target="_blank" rel="noreferrer">Steve Russ, introduction to <em>The Mathematical Works of Bernard Bolzano</em></a> (Oxford University Press, 2004), pp. 1–3. Bolzano’s life, philosophical commitments, and mathematical program.</li>
+</ol>
+<p class="historical-note__source-heading">Painting</p>
+<ul class="historical-note__artwork-sources">
+  <li><a href="https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Hor%C4%8Di%C4%8Dka_-_Study_for_a_Portrait_of_Bernard_Bolzano.jpg" target="_blank" rel="noreferrer">František Horčička, <em>Study for a Portrait of Bernard Bolzano</em>, 1810–1820</a>. Painted study, National Gallery Prague. Photograph by Ablakok, 27 November 2015, via Wikimedia Commons, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. Image resized.</li>
+</ul>
+{% endcapture %}
+
+{% include historical-note.html
+   id="bolzano-history"
+   title="Bolzano and the meaning of a proof"
+   content=historical_note_body
+   sources=historical_note_sources %}

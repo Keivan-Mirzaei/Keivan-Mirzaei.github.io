@@ -45,6 +45,8 @@ exercises:
 
 A continuous curve can rise, fall, or turn back, but it cannot skip a height between its endpoint values. <mark>Every intermediate output must occur somewhere in between.</mark>
 
+{% include learning/historical-notes/bolzano.html %}
+
 <section class="theorem" markdown="1">
 <p class="element-label">Theorem</p>
 <h3>Intermediate Value Theorem</h3>

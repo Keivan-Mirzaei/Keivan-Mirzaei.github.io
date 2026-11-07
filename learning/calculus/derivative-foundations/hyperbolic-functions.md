@@ -56,6 +56,8 @@ exercises:
 
 ## Exponentials and logarithms
 
+{% include learning/historical-notes/bernoulli.html %}
+
 An **exponential function** has a fixed positive base and a changing exponent. The **natural exponential** $$e^x$$ is distinguished by being its own derivative. Its inverse is the **natural logarithm** $$\ln x$$.
 
 <aside class="prerequisite" markdown="1">

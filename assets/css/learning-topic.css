@@ -341,4 +341,13 @@ section[id], figure[id] { scroll-margin-top: 24px; }
   .antiderivative-widget .graph-handle > circle:first-child { r: 44px; }
 }
 .extrema-comparison .applications-legend { flex-direction: column; justify-content: flex-start; gap: 8px; width: 100%; min-height: 70px; margin: 0 0 12px; }
+.definite-widget { margin: 28px 0 36px; }
+.definite-widget figure { margin: 0; }
+.definite-widget figure > svg { display: block; width: 100%; height: auto; }
+.definite-widget .applications-legend { margin: 18px auto 16px; }
+.definite-widget .widget-readouts { gap: 12px 20px; font-size: 14px; }
+.definite-widget .journey-readout { display: inline-flex; align-items: baseline; gap: 7px; }
+.definite-positive-key, .definite-negative-key { width: 15px; height: 12px; border: 1px solid; }
+.definite-positive-key { background: #8fad9940; border-color: #8aa793; }
+.definite-negative-key { background: #a6793633; border-color: #a67936; }
 @media(max-width:600px) { .applications-math { font-size: 25px; } }

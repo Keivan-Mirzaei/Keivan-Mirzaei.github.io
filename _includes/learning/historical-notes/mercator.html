@@ -1,0 +1,52 @@
+{% capture historical_note_body %}
+<p>Nicolaus Mercator knew logarithms as working tools. His early textbooks dealt with astronomy and spherical trigonometry, subjects in which extensive numerical calculation was part of the job. Later, unable to secure a university position in England, he earned his living by teaching mathematics privately in London. In 1668 he published a small book, <em>Logarithmotechnia</em>, about constructing logarithms. Within it lay a way of turning an elementary calculation into an infinite expansion.&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/DSB/Mercator_Nicolaus.pdf" target="_blank" rel="noreferrer" aria-label="Source 1: Mercator’s life and Logarithmotechnia">1</a></p>
+
+<figure class="historical-note__portrait">
+  <img src="{{ '/assets/images/historical-notes/wallis-soest-17th-century.jpg' | relative_url }}" loading="lazy" decoding="async" width="600" height="725" alt="Oil portrait of John Wallis in a black cap and red academic gown, with his gloved hands folded.">
+  <figcaption><span class="historical-note__sitter">John Wallis</span><span class="historical-note__life-dates">1616–1703</span></figcaption>
+</figure>
+<p>The book attracted the attention of John Wallis. He wrote an account that was read to the Royal Society in July 1668 and published in its <em>Philosophical Transactions</em>. Mercator’s calculation belonged to an active exchange of methods: a way to find numbers also suggested a way to handle curves.&#8288;<a class="historical-note__reference" href="https://makingscience.royalsociety.org/items/rbo_4_1/of-mr-mercators-logarithmotechnia-by-john-wallis" target="_blank" rel="noreferrer" aria-label="Source 2: Wallis’s account of Mercator’s work">2</a></p>
+
+<p>The crucial link was the area beneath a hyperbola. Grégoire de Saint-Vincent and Alphonse de Sarasa had helped connect such areas with logarithms. Mercator combined that connection with expansion by division and methods for finding areas under powers.&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/DSB/Mercator_Nicolaus.pdf" target="_blank" rel="noreferrer" aria-label="Source 1: The hyperbola-area model behind Mercator’s series">1</a> We can follow the idea in our own notation.</p>
+
+<figure class="historical-note__diagram">
+  <img src="{{ '/assets/figures/historical-notes/mercator-hyperbola.svg' | relative_url }}" width="480" height="310" loading="lazy" decoding="async" alt="The curve y equals one divided by one plus t descends from height one. The area between zero and x is hatched and labelled ln of one plus x.">
+  <figcaption>For \(0<x<1\), the hatched area beneath \(1/(1+t)\) is \(\ln(1+x)\).</figcaption>
+</figure>
+
+<p class="historical-note__clear">Divide \(1\) by \(1+t\). The first term is \(1\), which leaves a remainder \(-t\). The next term is \(-t\), leaving \(t^2\); the process continues with alternating powers. We recognize the geometric series, valid for \(|t|&lt;1\):</p>
+
+<p>\[
+\frac{1}{1+t}=1-t+t^2-t^3+\cdots.
+\]</p>
+
+<p>Each power on the right has an easy antiderivative. If we can integrate the expansion from \(0\) to \(x\) term by term, the integral on the left becomes \(\ln(1+x)\), while the right becomes</p>
+
+<p>\[
+x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots.
+\]</p>
+
+<p>A logarithm has emerged from division and the integration of powers. For a small positive \(x\), the first few terms already provide a useful approximation. More terms refine the calculation. Mercator’s published work helped make this possibility visible: functions that resist a finite polynomial formula can sometimes be calculated through an infinite succession of polynomial terms.&#8288;<a class="historical-note__reference" href="https://old.maa.org/press/periodicals/convergence/mathematical-treasure-nicolaus-mercator-on-logarithms" target="_blank" rel="noreferrer" aria-label="Source 3: Mercator’s published logarithmic series">3</a></p>
+
+<p>There is still a step to justify. Integrating a finite sum term by term is familiar; passing an integral through an infinite sum needs a theorem. We must also know where the expansion is valid. Inside a power series’ interval of convergence, the theorem that follows permits exactly this operation. Its endpoint behavior needs separate examination. The historical calculation has given us both a useful result to pursue and a reason to establish the rules carefully.</p>
+{% endcapture %}
+
+{% capture historical_note_sources %}
+<ol>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/DSB/Mercator_Nicolaus.pdf" target="_blank" rel="noreferrer">D. T. Whiteside, “Mercator, Nicolaus (Kauffman, Niklaus)”</a>, <em>Dictionary of Scientific Biography</em>, hosted by MacTutor. His teaching, astronomical work, and use of the Saint-Vincent–Sarasa hyperbola-area model.</li>
+  <li><a href="https://makingscience.royalsociety.org/items/rbo_4_1/of-mr-mercators-logarithmotechnia-by-john-wallis" target="_blank" rel="noreferrer">John Wallis, “Of Mr Mercator’s Logarithmotechnia”</a>, 1668, Royal Society Archives, RBO/4/1. The account was read on 16 July 1668 and printed in <em>Philosophical Transactions</em>, volume 3, number 38, pp. 753–759.</li>
+  <li><a href="https://old.maa.org/press/periodicals/convergence/mathematical-treasure-nicolaus-mercator-on-logarithms" target="_blank" rel="noreferrer">Frank J. Swetz, “Mathematical Treasure: Nicolaus Mercator on Logarithms”</a>, <em>Convergence</em>, Mathematical Association of America. Reproductions from the 1668 book, courtesy of ETH Zürich.</li>
+</ol>
+<p class="historical-note__source-heading">Painting</p>
+<ul class="historical-note__artwork-sources">
+  <li><a href="https://commons.wikimedia.org/wiki/File:Gilbert_Soest_(c.1605-1681)_-_John_Wallis_(1616%E2%80%931703)_-_RS.9752_-_Royal_Society.jpg" target="_blank" rel="noreferrer">John Wallis — Gerard Soest, seventeenth century</a>. Oil on canvas. Royal Society, RS.9752; <a href="https://prints.royalsociety.org/products/portrait-of-john-wallis-1616-1703-rs-9752" target="_blank" rel="noreferrer">collection record</a>. Reproduction and image record: Wikimedia Commons, public domain (PD-Art).</li>
+</ul>
+<p class="historical-note__source-heading">Diagram</p>
+<p>Modern explanatory drawing of the hyperbola-area interpretation used in Mercator’s calculation, described in Whiteside’s biography cited above.</p>
+{% endcapture %}
+
+{% include historical-note.html
+   id="mercator-history"
+   title="Mercator and a logarithm hidden in division"
+   content=historical_note_body
+   sources=historical_note_sources %}

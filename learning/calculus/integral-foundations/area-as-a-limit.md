@@ -68,6 +68,8 @@ For equal widths, $$\lVert P\rVert=(b-a)/n$$, so increasing $$n$$ without bound 
 
 With unequal widths, simply increasing the number of strips is not enough. For example, keep $$[0,1/2]$$ as one strip while repeatedly subdividing $$[1/2,1]$$. The partition has more and more strips, but its mesh stays $$1/2$$: half the interval never receives a finer approximation.
 
+{% include learning/historical-notes/archimedes.html %}
+
 <section class="theorem" markdown="1">
 <p class="element-label">Theorem</p>
 <h3>The area limit</h3>

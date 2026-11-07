@@ -1,0 +1,312 @@
+/* Optional historical reading: pale vellum, painted portraits, quiet sources. */
+details.historical-note {
+  --historical-paper: #e9e1ce;
+  --historical-ink: #39362f;
+  --historical-muted: #686358;
+  --historical-link: #665036;
+  --historical-rule: #afa48a66;
+  position: relative;
+  isolation: isolate;
+  margin: 28px 0;
+  padding: 0;
+  border: 1px solid var(--historical-rule);
+  border-radius: 3px;
+  color: var(--historical-ink);
+  background-color: var(--historical-paper);
+  background-image:
+    radial-gradient(ellipse at 42% 28%, #fffdf0c9, transparent 72%),
+    radial-gradient(ellipse at 100% 66%, #ae956126, transparent 38%),
+    radial-gradient(ellipse at 6% 0%, #b4a27b23, transparent 42%),
+    radial-gradient(ellipse at 70% 100%, #fff9e6a6, transparent 65%);
+  overflow-wrap: break-word;
+}
+
+details.historical-note::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 21% 18%, #6a5c3c09, transparent 60%),
+    radial-gradient(ellipse at 74% 61%, #6a5c3c0a, transparent 60%);
+  background-size: 113px 157px, 193px 131px;
+  opacity: .55;
+}
+
+/* Match or exceed the generic .prose disclosure selectors without inheriting
+   the learning-topic .disclosure treatment. */
+details.historical-note > .historical-note__summary {
+  display: block;
+  min-height: 44px;
+  margin: 0;
+  padding: 17px 27px;
+  border: 0;
+  color: var(--historical-ink);
+  font: 400 14px/1.5 var(--sans);
+  list-style: none;
+}
+
+details.historical-note > .historical-note__summary::-webkit-details-marker {
+  display: none;
+}
+
+details.historical-note[open] > .historical-note__summary {
+  margin: 0;
+  padding: 23px 27px 25px;
+  border-bottom: 1px solid var(--historical-rule);
+}
+
+.historical-note .historical-note__label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--historical-link);
+  font: 500 12px/1.5 var(--sans);
+}
+
+.historical-note .historical-note__caret {
+  display: inline-block;
+  font-size: 14px;
+  transform-origin: center;
+  transition: transform .18s ease;
+}
+
+.historical-note[open] > .historical-note__summary .historical-note__caret {
+  transform: rotate(90deg);
+}
+
+.historical-note .historical-note__optional {
+  color: var(--historical-muted);
+  font-weight: 400;
+}
+
+.historical-note .historical-note__title {
+  display: block;
+  margin-top: 7px;
+  font: 400 20px/1.4 var(--serif);
+  letter-spacing: -.025em;
+}
+
+.historical-note[open] > .historical-note__summary .historical-note__title {
+  margin-top: 12px;
+  font-size: clamp(24px, 4.4vw, 30px);
+  line-height: 1.25;
+}
+
+details.historical-note > .historical-note__body {
+  display: flow-root;
+  margin: 0;
+  padding: 28px 27px 24px;
+  font: 400 16px/1.85 var(--serif);
+}
+
+.historical-note .historical-note__body :is(p, ol, ul) {
+  margin: 0 0 20px;
+  font: inherit;
+}
+
+.historical-note .historical-note__body > :last-child {
+  margin-bottom: 0;
+}
+
+.historical-note a {
+  color: var(--historical-link);
+  text-decoration-color: color-mix(in srgb, var(--historical-link) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.historical-note a:hover {
+  color: var(--historical-link);
+  background: transparent;
+  text-decoration-color: currentColor;
+}
+
+.historical-note .historical-note__reference {
+  display: inline;
+  min-height: 0;
+  margin-left: 3px;
+  vertical-align: super;
+  font: 500 11px/1 var(--sans);
+  text-decoration: none;
+}
+
+.historical-note .historical-note__portrait {
+  float: right;
+  width: 176px;
+  max-width: 100%;
+  margin: 2px 0 22px 25px;
+}
+
+.historical-note .historical-note__portrait--left {
+  float: left;
+  margin: 5px 25px 22px 0;
+}
+
+.historical-note .historical-note__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--historical-rule);
+  border-radius: 0;
+  background: var(--historical-paper);
+}
+
+.historical-note .historical-note__portrait figcaption {
+  margin: 0;
+  padding-top: 9px;
+  color: var(--historical-muted);
+  font: 400 11px/1.55 var(--sans);
+  text-align: left;
+}
+
+.historical-note .historical-note__sitter,
+.historical-note .historical-note__life-dates {
+  display: block;
+  margin: 0;
+}
+
+.historical-note .historical-note__sitter {
+  color: var(--historical-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.historical-note .historical-note__clear {
+  clear: both;
+}
+
+/* Mathematical plates share the vellum behind them, with the fine ink and
+   hatching of an engraved book figure. Their geometry remains exact. */
+.historical-note .historical-note__diagram {
+  clear: both;
+  display: block;
+  margin: 27px 0;
+  padding: 19px 0 17px;
+  border-top: 1px solid var(--historical-rule);
+  border-bottom: 1px solid var(--historical-rule);
+}
+
+.historical-note .historical-note__diagram img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.historical-note .historical-note__diagram figcaption {
+  margin: 13px auto 0;
+  padding: 0 8px;
+  max-width: 480px;
+  color: var(--historical-muted);
+  font: 400 14px/1.65 var(--serif);
+  text-align: center;
+}
+
+details.historical-note > details.historical-note__sources {
+  clear: both;
+  margin: 0 27px 24px;
+  padding: 11px 0 0;
+  border: 0;
+  border-top: 1px solid var(--historical-rule);
+  border-radius: 0;
+  color: var(--historical-muted);
+  background: transparent;
+  font: 400 12px/1.7 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+details.historical-note > .historical-note__sources > summary,
+details.historical-note > .historical-note__sources[open] > summary {
+  display: list-item;
+  min-height: 44px;
+  margin: 0;
+  padding: 11px 0;
+  border: 0;
+  color: var(--historical-link);
+  font: 500 12px/1.7 var(--sans);
+}
+
+.historical-note .historical-note__sources :is(p, ol, ul) {
+  margin: 11px 0;
+  font: inherit;
+}
+
+.historical-note .historical-note__sources :is(ol, ul) {
+  padding-left: 20px;
+}
+
+.historical-note .historical-note__sources li {
+  margin: 0 0 9px;
+  padding-left: 0;
+}
+
+.historical-note .historical-note__sources :is(h2, h3, h4) {
+  margin: 20px 0 11px;
+  color: var(--historical-ink);
+  font: 500 12px/1.7 var(--sans);
+  letter-spacing: normal;
+}
+
+.historical-note .historical-note__sources .historical-note__source-heading {
+  margin-top: 20px;
+  color: var(--historical-ink);
+  font-weight: 500;
+}
+
+.historical-note .historical-note__sources > :last-child {
+  margin-bottom: 0;
+}
+
+.historical-note > summary:focus-visible {
+  outline: 2px solid var(--historical-link);
+  outline-offset: -4px;
+}
+
+.historical-note .historical-note__sources > summary:focus-visible {
+  outline: 2px solid var(--historical-link);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  details.historical-note > .historical-note__summary {
+    padding-inline: 20px;
+  }
+
+  details.historical-note[open] > .historical-note__summary {
+    padding: 21px 20px;
+  }
+
+  details.historical-note > .historical-note__body {
+    padding: 23px 20px 24px;
+  }
+
+  .historical-note .historical-note__portrait {
+    float: none;
+    width: 182px;
+    margin: 0 auto 25px;
+  }
+
+  .historical-note .historical-note__portrait--left {
+    margin-top: 27px;
+  }
+
+  details.historical-note > details.historical-note__sources {
+    margin-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historical-note .historical-note__caret {
+    transition: none;
+  }
+}

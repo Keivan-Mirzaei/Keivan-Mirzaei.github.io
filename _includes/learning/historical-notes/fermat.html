@@ -1,0 +1,45 @@
+{% capture historical_note_body %}
+<figure class="historical-note__portrait">
+  <img src="{{ '/assets/images/historical-notes/fermat-lefebvre-17th-century.jpg' | relative_url }}" loading="lazy" decoding="async" width="600" height="741" alt="Oil portrait of Pierre de Fermat with long dark hair, a white collar, and a black robe.">
+  <figcaption><span class="historical-note__sitter">Pierre de Fermat</span><span class="historical-note__life-dates">1601–1665</span></figcaption>
+</figure>
+
+<p>In the 1630s, mathematical challenges were arriving in Paris from a lawyer in Toulouse. Pierre de Fermat worked as a councillor in its parliament, a court of law; mathematics travelled between his desk and other scholars through correspondence. Some of his challenges asked for the largest possible value of a quantity. When his correspondents asked how he found the answers, he sent them a method for maxima and minima, together with his work on tangents.&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/" target="_blank" rel="noreferrer" aria-label="Source 1: Fermat’s mathematical correspondence">1</a></p>
+
+<p>One of his examples begins with an ordinary line segment. Divide it into two parts and use their lengths as the sides of a rectangle. Where should the division fall to make the area largest? In modern symbols, if the whole length is \(b\) and one part is \(x\), the area is \(P(x)=x(b-x)\). Making one side longer necessarily makes the other shorter. The problem is to find the point where that exchange stops helping.&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/DSB/Fermat.pdf" target="_blank" rel="noreferrer" aria-label="Source 2: Fermat’s rectangle problem and method">2</a></p>
+
+<figure class="historical-note__diagram">
+  <img src="{{ '/assets/figures/historical-notes/fermat-rectangle.svg' | relative_url }}" width="480" height="320" loading="lazy" decoding="async" alt="A fixed line of length b is divided into x and b minus x. These lengths form the adjacent sides of a hatched rectangle.">
+  <figcaption>The two parts of a fixed length \(b\) become the sides of a rectangle of area \(x(b-x)\).</figcaption>
+</figure>
+
+<p class="historical-note__clear">Fermat introduced another expression by replacing the unknown with the unknown plus an increment. He called the comparison between the expressions <em>adequality</em>. His procedure cancelled common terms, divided by the increment, and then removed the terms in which the increment still occurred. For the rectangle, writing that increment as \(h\), the algebra gives</p>
+
+<p>\[P(x+h)-P(x)=h(b-2x)-h^2.\]</p>
+
+<p>After division by \(h\), the expression is \(b-2x-h\). Removing the remaining term involving \(h\) leads to \(b-2x=0\): the line should be divided in half, producing a square. This algorithm belongs to Fermat’s algebraic approach to extreme values; he did not present it as today’s theorem about the limit of a difference quotient.&#8288;<a class="historical-note__reference" href="https://archimede.dimai.unifi.it/archimede/archimede_NEW_inglese/mostra_calcolo/guida/node7.html" target="_blank" rel="noreferrer" aria-label="Source 3: Fermat’s adequality procedure">3</a></p>
+
+<p>Our derivative gives a precise modern reading of the calculation. For nonzero \(h\), the difference quotient is \(b-2x-h\). Taking \(\lim_{h\to0}(b-2x-h)\) gives \(P^{\prime}(x)=b-2x\). At the midpoint this rate vanishes. The area really is greatest there: moving the division a distance \(h\) from the midpoint changes the area from \(b^2/4\) to \(b^2/4-h^2\).</p>
+
+<p>The rectangle suggests a more general principle. At a differentiable interior maximum, a positive slope would allow an improvement to the right, and a negative slope would allow one to the left. A minimum gives the corresponding reversed comparisons. The theorem that follows makes this argument exact. It turns Fermat’s search for an optimum into a condition we can apply to any differentiable function, while leaving us the separate task of checking which candidates really are extrema.</p>
+{% endcapture %}
+
+{% capture historical_note_sources %}
+<ol>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/" target="_blank" rel="noreferrer">J. J. O’Connor and E. F. Robertson, “Pierre de Fermat”</a>, MacTutor History of Mathematics, University of St Andrews. Fermat’s legal career, correspondence, and circulation of his methods.</li>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/DSB/Fermat.pdf" target="_blank" rel="noreferrer">Michael S. Mahoney, “Pierre de Fermat”</a>, <em>Dictionary of Scientific Biography</em>, section “The Method of Maxima and Minima,” reproduced by MacTutor. The rectangle example and the algebraic setting of adequality.</li>
+  <li><a href="https://archimede.dimai.unifi.it/archimede/archimede_NEW_inglese/mostra_calcolo/guida/node7.html" target="_blank" rel="noreferrer">Il Giardino di Archimede, “Fermat’s rule for maxima and minima”</a>, in <em>Analytical geometry and the problem of tangents</em>, mathematics museum, Florence. Excerpts and explanation of Fermat’s procedure. The difference-quotient interpretation in this note uses modern notation and limits.</li>
+</ol>
+<p class="historical-note__source-heading">Painting</p>
+<ul class="historical-note__artwork-sources">
+  <li><a href="https://commons.wikimedia.org/wiki/File:Pierre_de_Fermat3.jpg" target="_blank" rel="noreferrer">Pierre de Fermat — Rolland Lefebvre, seventeenth century</a>. Oil on canvas. Musée d’art et d’histoire de Narbonne, inventory 851.3.3. Reproduction and image record: Wikimedia Commons, public domain (PD-Art).</li>
+</ul>
+<p class="historical-note__source-heading">Diagram</p>
+<p>Modern explanatory drawing of Fermat’s divided-segment problem, described in the historical references above.</p>
+{% endcapture %}
+
+{% include historical-note.html
+   id="fermat-history"
+   title="Fermat and the search for the best"
+   content=historical_note_body
+   sources=historical_note_sources %}

@@ -72,6 +72,8 @@ An important limitation or common mistake.
 
 Use `class="topic-figure"` on a figure and `class="topic-widget"` for an interactive figure. Both stay transparent. Add a descriptive caption or accessible label. A topic-specific script can be configured with `topic_script: /assets/js/your-widget.js` when a widget is implemented.
 
+<!-- Optional historical notes use historical-note.html and the shared Pale vellum style. Place one immediately before the concept it motivates. See docs/historical-notes.md for the include, classical oil-portrait styling, and collapsed source credits. -->
+
 ## Highlighting mathematics
 
 Inline math with a full-height yellow marker:

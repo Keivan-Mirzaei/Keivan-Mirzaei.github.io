@@ -1,0 +1,44 @@
+{% capture historical_note_body %}
+<figure class="historical-note__portrait">
+  <img src="{{ '/assets/images/historical-notes/archimedes-fetti-c1620.jpg' | relative_url }}" loading="lazy" decoding="async" width="600" height="799" alt="Domenico Fetti’s painting of a scholar, traditionally identified as Archimedes, bent over books, drawings, and a globe.">
+  <figcaption><span class="historical-note__sitter">Archimedes</span><span class="historical-note__life-dates">c. 287–212 BCE</span></figcaption>
+</figure>
+
+<p>The <em>Quadrature of the Parabola</em> opens with news of a death. Archimedes had intended to send a new theorem to his friend Conon; learning that Conon had died, he addressed it instead to Dositheus, another geometer acquainted with his friend. His letter separates two achievements. He had first discovered the result through mechanics, and then established it through geometry. Knowing the answer was one thing; finding a proof that another mathematician could trust was another.&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/Extras/Archimedes_parabola/" target="_blank" rel="noreferrer" aria-label="Source 1: Archimedes’ letter to Dositheus">1</a></p>
+
+<p>The problem concerned a region enclosed by a parabola and a straight line joining two points on it. A triangle can be fitted inside: its base is the straight boundary, and its third vertex is the point on the curved boundary farthest from that base. Archimedes showed that the curved region has exactly four-thirds of this triangle’s area. The fraction is simple; the curved boundary makes its proof difficult.</p>
+
+<p class="historical-note__clear">His geometric argument starts by filling the two remaining curved pieces with smaller triangles, constructed in the same way. Two more pieces remain beside each new triangle, so the construction can be repeated. A special property of the parabola makes the arithmetic manageable: all the triangles added at one stage have, together, one quarter of the area added at the previous stage.&#8288;<a class="historical-note__reference" href="https://old.maa.org/press/periodicals/convergence/a-translation-of-evangelista-torricellis-quadratura-parabolae-archimedes-quadrature-of-the-parabola" target="_blank" rel="noreferrer" aria-label="Source 2: Archimedes’ inscribed triangles">2</a></p>
+
+<figure class="historical-note__diagram">
+  <img src="{{ '/assets/figures/historical-notes/archimedes-quadrature.svg' | relative_url }}" width="480" height="290" loading="lazy" decoding="async" alt="A triangle of area T sits inside a parabolic segment. Two additional triangles, each of area T divided by eight, occupy part of the curved gaps.">
+  <figcaption>The two smaller triangles together add \(T/4\). Four curved gaps remain for the next stage.</figcaption>
+</figure>
+
+<p>Call the first triangle’s area \(T\). Successive additions have areas \(T/4\), \(T/16\), and \(T/64\). At any finite stage, the accumulated total falls short of \(4T/3\) by precisely one third of the last addition. This is a finite algebraic identity; no completed sum of infinitely many triangles is required.&#8288;<a class="historical-note__reference" href="https://web.calstatela.edu/faculty/hmendel/Ancient%20Mathematics/Archimedes/QuadraturaParabolae/Theorem23/QP.Theorem23.html" target="_blank" rel="noreferrer" aria-label="Source 3: Quadrature of the Parabola, proposition 23">3</a></p>
+
+<p>There is still a gap between this calculation and an exact area. Perhaps the little curved pieces left outside the triangles conceal some extra amount. Archimedes showed that continued subdivision makes their combined area smaller than any prescribed positive area. He then ruled out both alternatives: the curved region could be neither larger nor smaller than \(4T/3\). In either case, enough finite subdivisions would contradict the supposed difference. This is the force of the method of exhaustion.&#8288;<a class="historical-note__reference" href="https://archimede.dimai.unifi.it/archimede/archimede_NEW_inglese/mostra_calcolo/guida/node2.html" target="_blank" rel="noreferrer" aria-label="Source 4: Archimedes’ exhaustion argument">4</a></p>
+
+<p>No final triangle removes the last curved gap. Exactness comes from proving that no positive discrepancy can survive. Our lower and upper rectangles follow a related strategy: their agreement in the limit pins down one area. The coming theorem gives that strategy a general form for continuous graphs, beyond the special geometry of the parabola.</p>
+{% endcapture %}
+
+{% capture historical_note_sources %}
+<ol>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Extras/Archimedes_parabola/" target="_blank" rel="noreferrer">Archimedes, preface to <em>Quadrature of the Parabola</em></a>, English translation reproduced by MacTutor, University of St Andrews. The letter to Dositheus, Conon’s death, and the distinction between mechanical discovery and geometrical demonstration.</li>
+  <li><a href="https://old.maa.org/press/periodicals/convergence/a-translation-of-evangelista-torricellis-quadratura-parabolae-archimedes-quadrature-of-the-parabola" target="_blank" rel="noreferrer">Andrew Leahy, “Archimedes’ Quadrature of the Parabola”</a>, in <em>A Translation of Evangelista Torricelli’s Quadratura Parabolae</em>, Mathematical Association of America, <em>Convergence</em>. The inscribed triangles and their area ratios.</li>
+  <li><a href="https://web.calstatela.edu/faculty/hmendel/Ancient%20Mathematics/Archimedes/QuadraturaParabolae/Theorem23/QP.Theorem23.html" target="_blank" rel="noreferrer">Archimedes, <em>Quadrature of the Parabola</em>, proposition 23</a>, translated by Henry Mendell, California State University, Los Angeles. The finite sum and its remainder.</li>
+  <li><a href="https://archimede.dimai.unifi.it/archimede/archimede_NEW_inglese/mostra_calcolo/guida/node2.html" target="_blank" rel="noreferrer">Il Giardino di Archimede, “Theory of proportions and methods of exhaustion”</a>, mathematics museum, Florence. The two contradictions in proposition 24; Archimedes’ argument is distinguished here from modern limits and Riemann sums.</li>
+</ol>
+<p class="historical-note__source-heading">Painting</p>
+<ul class="historical-note__artwork-sources">
+  <li><a href="https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg" target="_blank" rel="noreferrer"><em>Portrait of a scholar (Archimedes?)</em> — Domenico Fetti, c. 1620</a>. Oil on canvas. Gemäldegalerie Alte Meister, Dresden, Gal.-Nr. 692. This is a later imagined likeness; the <a href="https://skd-online-collection.skd.museum/Details/Index/278632" target="_blank" rel="noreferrer">museum catalogue</a> treats the identification as uncertain. Reproduction and image record: Wikimedia Commons, public domain (PD-Art).</li>
+</ul>
+<p class="historical-note__source-heading">Diagram</p>
+<p>Modern explanatory drawing of the first two stages of Archimedes’ geometric quadrature. The triangle construction and area ratios are described in the references above.</p>
+{% endcapture %}
+
+{% include historical-note.html
+   id="archimedes-history"
+   title="Archimedes and the area no finite approximation could reach"
+   content=historical_note_body
+   sources=historical_note_sources %}

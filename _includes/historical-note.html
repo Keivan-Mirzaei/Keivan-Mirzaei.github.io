@@ -1,0 +1,20 @@
+{%- comment -%}
+Reusable optional historical note. Pass title, rendered HTML content, rendered
+HTML sources, and an optional id. Both disclosures start closed. Keep portrait
+captions to names and lifetimes; put artwork credits in sources.
+{%- endcomment -%}
+<details class="historical-note"{% if include.id and include.id != '' %} id="{{ include.id | escape }}"{% endif %}>
+  <summary class="historical-note__summary">
+    <span class="historical-note__label"><span class="historical-note__caret" aria-hidden="true">▸</span>Historical note <span class="historical-note__optional">optional</span></span>
+    <span class="historical-note__title">{{ include.title | escape }}</span>
+  </summary>
+  <div class="historical-note__body">
+    {{ include.content }}
+  </div>
+  {% if include.sources and include.sources != '' %}
+  <details class="historical-note__sources">
+    <summary>Sources and artwork</summary>
+    {{ include.sources }}
+  </details>
+  {% endif %}
+</details>

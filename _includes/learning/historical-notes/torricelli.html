@@ -1,0 +1,48 @@
+{% capture historical_note_body %}
+<figure class="historical-note__portrait">
+  <img src="{{ '/assets/images/historical-notes/torricelli-lippi-c1647.jpg' | relative_url }}" loading="lazy" decoding="async" width="600" height="806" alt="Oil portrait of Evangelista Torricelli with a dark moustache and fur-trimmed coat.">
+  <figcaption><span class="historical-note__sitter">Evangelista Torricelli</span><span class="historical-note__life-dates">1608–1647</span></figcaption>
+</figure>
+
+<p>In October 1641, Evangelista Torricelli finally arrived at Galileo’s house near Florence. He had studied Galileo’s work and sent him a manuscript on motion; now he could work beside the man he admired. Their time together was short. Galileo died the following January, and Torricelli soon succeeded him as mathematician to the Grand Duke of Tuscany. Among the problems occupying the younger man was one that would make an ordinary word—<em>infinite</em>—seem unexpectedly slippery.&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/Biographies/Torricelli/" target="_blank" rel="noreferrer" aria-label="Source 1: Torricelli’s life and mathematical work">1</a></p>
+
+<p>Geometers had long measured bounded figures: a circle, a sphere, a segment of a parabola. Torricelli considered a solid that had no far end. Imagine a trumpet whose opening narrows as it stretches away, continuing forever. For a particular shape obtained by rotating a hyperbola, he showed that the entire solid had the same volume as a certain finite cylinder. The result appeared in his <em>Opera geometrica</em> in 1644.&#8288;<a class="historical-note__reference" href="https://plato.stanford.edu/entries/infinity/#TheoIndiPoinInfi" target="_blank" rel="noreferrer" aria-label="Source 2: Torricelli’s infinitely long solid">2</a></p>
+
+<figure class="historical-note__diagram">
+  <img src="{{ '/assets/figures/historical-notes/torricelli-horn.svg' | relative_url }}" width="480" height="280" loading="lazy" decoding="async" alt="An open trumpet-shaped solid becomes narrower as it extends to the right. Its outline continues indefinitely, with no closed tip.">
+  <figcaption>The horn keeps narrowing as it extends without end. Its total volume is nevertheless finite.</figcaption>
+</figure>
+
+<p class="historical-note__clear">The surprise lies in what we picture when we hear “extends forever.” A cylinder with a fixed positive cross-section would acquire arbitrarily large volume as we lengthened it. Torricelli’s solid keeps narrowing. The distance along it has no bound, but the contributions to its volume become small enough to leave a finite total. Length and volume need not tell the same story.</p>
+
+<p>His argument grew from the geometry of indivisibles, a method developed by Bonaventura Cavalieri for comparing figures through their constituent lines or surfaces. Torricelli extended it using curved surfaces. He was working before the integral notation and limit definition we use today; the geometric discovery came first.&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/Biographies/Torricelli/" target="_blank" rel="noreferrer" aria-label="Source 1: Torricelli and the method of indivisibles">1</a></p>
+
+<p>We can meet the same surprise in a simpler setting, without a solid of revolution. Consider the area beneath \(y=1/x^2\), starting at \(x=1\). Stop at any finite endpoint \(b&gt;1\). The calculus already developed gives</p>
+
+<p>\[
+A(b)=\int_1^b\frac{1}{x^2}\,\mathrm{d}x=1-\frac1b.
+\]</p>
+
+<p>Moving the endpoint farther out always adds area. Yet the total stays below one, and its shortfall from one is exactly \(1/b\). We can make that shortfall as small as we please by taking a sufficiently distant, still finite endpoint. No final rectangle or last piece of the region is needed.</p>
+
+<p>This gives us a way to ask Torricelli’s question precisely. Measure up to a finite boundary, then study what happens as that boundary recedes without bound. If the measurements approach a finite limit, the unbounded region has a finite accumulated total. The definition of an improper integral turns this procedure into a general method.</p>
+{% endcapture %}
+
+{% capture historical_note_sources %}
+<ol>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Torricelli/" target="_blank" rel="noreferrer">J. J. O’Connor and E. F. Robertson, “Evangelista Torricelli”</a>, MacTutor History of Mathematics, University of St Andrews. His work with Galileo, appointment in Florence, and extension of Cavalieri’s methods.</li>
+  <li><a href="https://plato.stanford.edu/entries/infinity/#TheoIndiPoinInfi" target="_blank" rel="noreferrer">“Infinity,” §2.2, “The theory of indivisibles and points at infinity”</a>, <em>Stanford Encyclopedia of Philosophy</em>. Torricelli’s 1644 finite-volume result, with a diagram of the solid and comparison cylinder.</li>
+</ol>
+<p class="historical-note__source-heading">Painting</p>
+<ul class="historical-note__artwork-sources">
+  <li><a href="https://commons.wikimedia.org/wiki/File:Evangelista_Torricelli_by_Lorenzo_Lippi_(circa_1647,_Galleria_Silvano_Lodi_%26_Due).jpg" target="_blank" rel="noreferrer">Evangelista Torricelli — Lorenzo Lippi, c. 1647</a>. Oil on canvas. Private collection, London; exhibited at Galleria Silvano Lodi &amp; Due. Reproduction and image record: Wikimedia Commons, public domain (PD-Art).</li>
+</ul>
+<p class="historical-note__source-heading">Diagram</p>
+<p>Modern explanatory drawing of Torricelli’s infinitely long solid, shown in §2.2 of the cited history of infinity. The diagram represents the horn obtained by rotating \(y=1/x\), for \(x\geq1\), about the horizontal axis; the later \(1/x^2\) example in the note is a separate planar illustration.</p>
+{% endcapture %}
+
+{% include historical-note.html
+   id="torricelli-history"
+   title="Torricelli and the solid that never ends"
+   content=historical_note_body
+   sources=historical_note_sources %}

@@ -97,6 +97,8 @@ Each hypothesis matters. Choose a case below to see how the conclusion can fail.
 
 At a smooth local peak, the graph rises toward the point and falls away. We can make the horizontal-tangent conclusion precise directly from the derivative definition.
 
+{% include learning/historical-notes/fermat.html %}
+
 <section class="theorem" markdown="1">
 <p class="element-label">Theorem</p>
 <h3>Fermat's theorem</h3>

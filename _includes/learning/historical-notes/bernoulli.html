@@ -1,0 +1,36 @@
+{% capture historical_note_body %}
+<figure class="historical-note__portrait">
+  <img src="{{ '/assets/images/historical-notes/jacob-bernoulli-niklaus-commons-2011.jpg' | relative_url }}" loading="lazy" decoding="async" width="414" height="463" alt="Oil portrait of Jacob Bernoulli in warm brown tones, wearing a white ruff and resting a hand on a globe.">
+  <figcaption><span class="historical-note__sitter">Jacob Bernoulli</span><span class="historical-note__life-dates">1655–1705</span></figcaption>
+</figure>
+
+<p>Jacob Bernoulli was expected to enter the Church. His parents directed him toward philosophy and theology, while he pursued mathematics and astronomy against their wishes. Travel brought him into contact with the wider European scientific world; back in Basel, he taught mechanics and eventually became professor of mathematics in 1687. He would help establish a mathematical family whose name now appears throughout calculus. One of his enduring questions, however, began with the arithmetic of lending money.&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/" target="_blank" rel="noreferrer" aria-label="Source 1: Jacob Bernoulli’s life">1</a></p>
+
+<p>Interest can itself earn interest. Once a payment is added to the principal, the next payment is calculated on a larger amount. Bernoulli pushed that familiar arrangement to an extreme. In a paper published in 1690, he asked what a lender would be owed after a year if the appropriate fraction of the annual interest were added to the principal at every instant.&#8288;<a class="historical-note__reference" href="https://www.e-rara.ch/download/pdf/1278351.pdf" target="_blank" rel="noreferrer" aria-label="Source 2: Bernoulli’s question about continuously added interest">2</a></p>
+
+<p>Put the question in modern notation. Begin with one unit of money at a nominal annual rate of 100 percent. A single payment at year’s end leaves two units. Divide the year into halves, adding 50 percent each time, and the result is \(1.5^2=2.25\). With \(n\) equal payments, each adding a fraction \(1/n\) of the current balance, the final amount becomes \((1+1/n)^n\).</p>
+
+<p class="historical-note__clear">More frequent payments increase the total, but each payment is smaller. Which effect wins as the intervals shrink? The amount approaches a finite boundary: approximately \(2.71828\), the number we call \(e\). Infinitely frequent compounding does not produce infinite wealth. It produces a precise limiting amount.</p>
+
+<p>Bernoulli’s own calculation used an infinite series. In the case where the annual interest equaled the original principal, he showed that the final amount lay between two and a half times and three times that principal. His paper already connected the calculation to a curve. The question belonged to a developing relationship among interest, logarithms, and infinite processes; the notation \(e\) and its systematic treatment by Euler came later.&#8288;<a class="historical-note__reference" href="https://www.e-rara.ch/download/pdf/1278351.pdf" target="_blank" rel="noreferrer" aria-label="Source 2: Bernoulli’s calculation and bounds">2</a>&#8288;<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/HistTopics/e/" target="_blank" rel="noreferrer" aria-label="Source 3: The development of the number e">3</a></p>
+
+<p>The same problem points toward a special function. When growth is continuously proportional to the amount already present, a larger amount grows faster in exactly the same proportion. In modern calculus, choosing a proportional rate of one gives a function whose instantaneous rate of change equals its current value. With an initial amount of one, that function is the natural exponential. The derivative rule we are about to meet expresses, in a single equation, the growth pattern behind Bernoulli’s question.</p>
+{% endcapture %}
+
+{% capture historical_note_sources %}
+<ol>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/" target="_blank" rel="noreferrer">J. J. O’Connor and E. F. Robertson, “Jacob (Jacques) Bernoulli”</a>, MacTutor History of Mathematics, University of St Andrews. His education, travels, teaching, and Basel appointment.</li>
+  <li><a href="https://www.e-rara.ch/download/pdf/1278351.pdf" target="_blank" rel="noreferrer">Jacob Bernoulli, <em>Quaestiones nonnullae de usuris</em></a>, published in <em>Acta Eruditorum</em> (1690), reprinted in <em>Opera</em>, vol. I (1744), pp. 427–431, especially pp. 429–430. ETH Library scan, e-rara. The question about interest added at every instant, the series, and the bounds \(5/2\) and \(3\) are in the original; the compounding formula and derivative interpretation above use modern notation.</li>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/e/" target="_blank" rel="noreferrer">J. J. O’Connor and E. F. Robertson, “The number e”</a>, MacTutor History of Mathematics, University of St Andrews. Earlier logarithmic work, Bernoulli’s interest problem, and Euler’s later notation and treatment.</li>
+</ol>
+<p class="historical-note__source-heading">Painting</p>
+<ul class="historical-note__artwork-sources">
+  <li><a href="https://commons.wikimedia.org/wiki/File:Jakob_Bernoulli.jpg" target="_blank" rel="noreferrer">Jacob Bernoulli — Niklaus Bernoulli, late seventeenth century</a>. Oil painting, Old Aula, University of Basel. Public-domain reproduction via Wikimedia Commons, using the <a href="https://upload.wikimedia.org/wikipedia/commons/archive/1/19/20210112150724%21Jakob_Bernoulli.jpg" target="_blank" rel="noreferrer">color image uploaded in 2011</a>. Attribution and collection are documented in J. O. Fleckenstein, <a href="https://bez.unibas.ch/fileadmin/user_upload/bez/Fleckenstein-Bernoulli-1949-small.pdf" target="_blank" rel="noreferrer"><em>Johann und Jakob Bernoulli</em></a> (1949). The caption uses the new-style birth year 1655; 27 December 1654 is the corresponding old-style date.</li>
+</ul>
+{% endcapture %}
+
+{% include historical-note.html
+   id="bernoulli-history"
+   title="Bernoulli and the interest that never stops"
+   content=historical_note_body
+   sources=historical_note_sources %}

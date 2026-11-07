@@ -14,6 +14,10 @@ Use hints, alternative solutions, extensions, data, and code only when they add 
 
 Optional lesson proofs and derivations use the soft inset style when expanded: a contrasting paper surface with modest padding, rounded corners, and a fine divider beneath the summary. The whole optional passage must have a clear visual end before the lesson continues.
 
+Historical notes use the shared Pale vellum component throughout the site. Place each optional narrative before the concept it motivates. Keep paintings in the established classical oil-portrait style, with only sitter names and lifetimes beneath them; collect historical references and artwork credits in a separate collapsed sources disclosure. Follow [the historical-note guide](historical-notes.md) for the reusable include and authoring pattern.
+
+Where a historical argument benefits from a mathematical figure, use the shared engraved-book treatment: precise warm-ink linework and restrained hatching on the vellum surface. Explain the construction in its caption and identify modern explanatory drawings in the collapsed sources. Do not add figures solely for decoration.
+
 Give cited figures and equations stable anchors and concise names. Number equations only when referred to later. Use one reference convention within each article; separate article reference labels from labels inside a diagram. Captions explain how to read the visual; the surrounding argument interprets it.
 
 ## Visual consistency

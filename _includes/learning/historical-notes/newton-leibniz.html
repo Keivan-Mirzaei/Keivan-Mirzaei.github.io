@@ -1,0 +1,54 @@
+{% capture historical_note_body %}
+<figure class="historical-note__portrait">
+          <img src="{{ '/assets/images/historical-notes/newton-kneller-1702.jpg' | relative_url }}" loading="lazy" decoding="async" width="560" height="680" alt="Isaac Newton in a brown robe, painted against a dark background by Godfrey Kneller in 1702.">
+          <figcaption><span class="historical-note__sitter">Isaac Newton</span><span class="historical-note__life-dates">1642–1727</span></figcaption>
+        </figure>
+
+        <p>In 1676, Isaac Newton sent a mathematical letter intended for Gottfried Wilhelm Leibniz. It contained an unusual announcement: the foundation of a powerful method, concealed in a code of letter counts. Newton wanted to establish that he possessed the discovery while keeping its explanation to himself. When decoded, the statement concerned finding the rates of change of varying quantities—and reversing the process. Its final words were <em>“and vice versa.”</em> Those three words pointed toward an enormous mathematical undertaking.<a class="historical-note__reference" href="https://www.maths.ox.ac.uk/node/30476" target="_blank" rel="noreferrer" aria-label="Source 1: Newton’s anagram">1</a></p>
+
+        <p>Newton imagined mathematical quantities in motion. A moving point generates a line; a moving line sweeps out an area. He called changing quantities <em>fluents</em> and their rates of change <em>fluxions</em>. This gave him two complementary questions: if we know a quantity, how quickly is it changing? And if we know how quickly it changes, how can we recover the quantity? He traced his development of this method to 1665–66.<a class="historical-note__reference" href="https://www.maths.tcd.ie/pub/HistMath/People/Newton/Quadratura/HarrisIQ.pdf" target="_blank" rel="noreferrer" aria-label="Source 2: Newton’s account of fluxions">2</a></p>
+
+        <p class="historical-note__clear">The second question offered a fresh approach to the old problem of finding areas. Imagine a vertical line moving steadily across a region beneath a positive curve. As it advances, it sweeps out more area. A tall strip adds area quickly; a short strip adds it slowly. The height of the curve governs the rate at which the area grows.</p>
+
+<figure class="historical-note__diagram">
+  <img src="{{ '/assets/figures/historical-notes/newton-leibniz-accumulation.svg' | relative_url }}" width="480" height="310" loading="lazy" decoding="async" alt="A hatched area extends from a to x beneath a positive curve. Moving the boundary from x to x plus h adds a crosshatched curved strip.">
+  <figcaption>An advance of width \(h\) adds the darker strip. As \(h\) shrinks, its area divided by \(h\) approaches the height \(f(x)\).</figcaption>
+</figure>
+
+        <p>In our modern language, the accumulated area is itself a function. Differentiating that function recovers the original curve’s height. Consequently, finding an area might be accomplished by finding a function with the right derivative. Two problems that had demanded different geometric techniques were becoming parts of one method.</p>
+
+        <p>This connection had several contributors. James Gregory published a related geometric result in 1668, and Isaac Barrow’s <em>Geometrical Lectures</em> of 1670 connected accumulated area with a tangent construction. Newton and Leibniz worked within this wider mathematical world.<a class="historical-note__reference" href="https://arxiv.org/html/1111.6145v1" target="_blank" rel="noreferrer" aria-label="Source 3: Historical study of the geometric fundamental theorem">3</a></p>
+
+        <figure class="historical-note__portrait historical-note__portrait--left">
+          <img src="{{ '/assets/images/historical-notes/leibniz-francke-1695.jpg' | relative_url }}" loading="lazy" decoding="async" width="551" height="680" alt="Gottfried Wilhelm Leibniz in a brown robe and white cravat, painted by Christoph Bernhard Francke around 1695.">
+          <figcaption><span class="historical-note__sitter">Gottfried Wilhelm Leibniz</span><span class="historical-note__life-dates">1646–1716</span></figcaption>
+        </figure>
+
+        <p>Leibniz approached the connection through sums and differences. Taking differences reveals how a sequence changes; adding those differences recovers its total change. He explored how this reciprocal relationship carried over to curves, tangents, and areas.<a class="historical-note__reference" href="https://arxiv.org/html/1111.6145v1" target="_blank" rel="noreferrer" aria-label="Source 3: Leibniz’s sums and differences">3</a> His notation helped make the relationship visible: the integral sign he introduced in 1675 was an elongated <em>S</em>, standing for a sum. The symbol we still write carries a trace of that way of thinking.<a class="historical-note__reference" href="https://mathshistory.st-andrews.ac.uk/Miller/mathsym/calculus/" target="_blank" rel="noreferrer" aria-label="Source 4: History of the integral sign">4</a></p>
+
+        <p>Consider what this promised. To find an accumulated total, one could search for a function whose derivative is the quantity being accumulated, then compare its values at the endpoints. A difficult problem of adding infinitely many contributions could become a problem of recognizing a derivative.</p>
+
+        <p class="historical-note__clear">The fundamental theorem of calculus gives this connection its precise form. Behind its compact statement lie two ways of imagining mathematics: Newton’s quantities flowing through time, and Leibniz’s sums and differences undoing one another.</p>
+{% endcapture %}
+
+{% capture historical_note_sources %}
+<ol>
+            <li><a href="https://www.maths.ox.ac.uk/node/30476" target="_blank" rel="noreferrer">Paul Tod, “The Geometry of Differential Equations”</a>, Oxford Mathematical Institute. Discussion of Newton’s 1676 anagram.</li>
+            <li><a href="https://www.maths.tcd.ie/pub/HistMath/People/Newton/Quadratura/HarrisIQ.pdf" target="_blank" rel="noreferrer">Isaac Newton, <em>Introduction to the Quadrature of Curves</em></a>, translated by John Harris, edited by David R. Wilkins.</li>
+            <li><a href="https://arxiv.org/html/1111.6145v1" target="_blank" rel="noreferrer">Michael Nauenberg, “Barrow and Leibniz on the Fundamental Theorem of the Calculus”</a>. The geometric connection and Leibniz’s approach.</li>
+            <li><a href="https://mathshistory.st-andrews.ac.uk/Miller/mathsym/calculus/" target="_blank" rel="noreferrer">MacTutor, “Earliest Uses of Symbols of Calculus”</a>. The integral symbol in Leibniz’s manuscripts.</li>
+          </ol>
+          <p class="historical-note__source-heading">Paintings</p>
+          <ul class="historical-note__artwork-sources">
+            <li><a href="https://commons.wikimedia.org/wiki/File:Sir_Isaac_Newton_by_Sir_Godfrey_Kneller,_Bt.jpg" target="_blank" rel="noreferrer">Isaac Newton — Godfrey Kneller, 1702</a>. Oil on canvas. National Portrait Gallery, London. Reproduction and image record: Wikimedia Commons.</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg" target="_blank" rel="noreferrer">Gottfried Wilhelm Leibniz — Christoph Bernhard Francke, c. 1695</a>. Oil on canvas. Herzog Anton Ulrich-Museum, Braunschweig. Reproduction and image record: Wikimedia Commons.</li>
+          </ul>
+<p class="historical-note__source-heading">Diagram</p>
+<p>Modern explanatory drawing of accumulation beneath a curve, using present-day notation to illustrate the moving-area argument described in the note.</p>
+{% endcapture %}
+
+{% include historical-note.html
+   id="newton-leibniz-history"
+   title="Newton, Leibniz, and the two directions of calculus"
+   content=historical_note_body
+   sources=historical_note_sources %}
