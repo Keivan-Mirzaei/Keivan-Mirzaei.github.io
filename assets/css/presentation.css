@@ -132,7 +132,33 @@
   bottom: var(--presentation-bottom);
   z-index: 4;
 }
-.presentation-slide-dock { left: var(--presentation-corner); }
+.presentation-slide-dock {
+  left: var(--presentation-corner);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.presentation-navigation-buttons {
+  display: flex;
+  gap: 4px;
+}
+.presentation-navigation-buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+}
+.presentation-navigation-buttons [data-slide-back] .icon { transform: rotate(180deg); }
+.presentation-navigation-buttons button:disabled { opacity: .4; cursor: default; }
+.presentation-navigation-buttons button:active:not(:disabled) { background: var(--sidebar); }
+@media (hover: hover) {
+  .presentation-navigation-buttons button:hover:not(:disabled) { background: var(--sidebar); color: var(--green); }
+}
 .presentation-lecture-timer {
   right: var(--presentation-corner);
   display: flex;

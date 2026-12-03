@@ -6,6 +6,14 @@
     </svg>
     <span data-slide-position></span>
   </button>
+  <div class="presentation-navigation-buttons" role="group" aria-label="Slide controls">
+    <button type="button" data-slide-back aria-label="Previous slide" title="Previous">
+      {% include icon.html name='chevron-right' %}
+    </button>
+    <button type="button" data-slide-next aria-label="Next slide" title="Next">
+      {% include icon.html name='chevron-right' %}
+    </button>
+  </div>
   <nav class="presentation-slide-menu" id="presentation-slide-menu" data-slide-menu popover aria-label="Slide navigation">
     <select data-slide-select aria-label="Jump to slide"></select>
     <div class="presentation-step-buttons">

@@ -54,8 +54,8 @@ function showSpeakerNotes() {
 
 async function startDeck(Reveal) {
   const controls = document.querySelector('[data-presentation-controls]');
-  const back = controls.querySelector('[data-slide-back]');
-  const next = controls.querySelector('[data-slide-next]');
+  const backButtons = controls.querySelectorAll('[data-slide-back]');
+  const nextButtons = controls.querySelectorAll('[data-slide-next]');
   const position = controls.querySelector('[data-slide-position]');
   const slideIndex = controls.querySelector('[data-slide-index]');
   const slideProgress = controls.querySelector('[data-slide-progress]');
@@ -89,8 +89,10 @@ async function startDeck(Reveal) {
   const deck = new Reveal(stage);
   const updateControls = () => {
     const { prev, next: more } = deck.availableFragments();
-    back.disabled = deck.isFirstSlide() && !prev;
-    next.disabled = deck.isLastSlide() && !more;
+    const atStart = deck.isFirstSlide() && !prev;
+    const atEnd = deck.isLastSlide() && !more;
+    for (const button of backButtons) button.disabled = atStart;
+    for (const button of nextButtons) button.disabled = atEnd;
     const number = deck.getSlidePastCount() + 1;
     const total = deck.getTotalSlides();
     const status = `Slide ${number} of ${total}`;
@@ -147,8 +149,8 @@ async function startDeck(Reveal) {
     slideMenu.hidePopover();
     slideIndex.focus({ preventScroll: true });
   }
-  back.addEventListener('click', () => { deck.prev(); closeSlideMenu(); });
-  next.addEventListener('click', () => { deck.next(); closeSlideMenu(); });
+  for (const button of backButtons) button.addEventListener('click', () => { deck.prev(); closeSlideMenu(); });
+  for (const button of nextButtons) button.addEventListener('click', () => { deck.next(); closeSlideMenu(); });
   slideSelect?.addEventListener('change', () => {
     deck.slide(Number(slideSelect.value), 0, -1);
     closeSlideMenu();
