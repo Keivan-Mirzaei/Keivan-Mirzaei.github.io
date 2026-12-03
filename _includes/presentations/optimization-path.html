@@ -1,0 +1,21 @@
+<figure class="optimization-figure optimization-path-figure" data-demo="path">
+  <div class="optimization-path-panel">
+    <div class="optimization-path-title">Position \(X_t\)</div>
+    <div class="optimization-plot" data-path-position role="img" aria-label="The selected position over time, with time running from left to right"></div>
+  </div>
+  <div class="optimization-path-panel">
+    <div class="optimization-path-title">On the landscape \(G\)</div>
+    <div class="optimization-path-landscape" role="img" aria-label="The same position moves along the two-valley landscape from x zero to the global minimizer x star">
+      <div class="optimization-plot" data-path-landscape></div>
+      <span class="optimization-path-anchor" data-path-start aria-hidden="true">\(x_0\)</span>
+      <span class="optimization-path-anchor" data-path-end aria-hidden="true">\(x_*\)</span>
+    </div>
+  </div>
+  <fieldset class="optimization-figure-choices">
+    <legend>Choose a control</legend>
+    <label><input type="radio" name="path-control" value="straight" checked><span>Straight path</span></label>
+    <label><input type="radio" name="path-control" value="detour"><span>Detour</span></label>
+  </fieldset>
+  {% include presentations/optimization-playback.html control='path-time' name='path' max='1' %}
+  <div class="optimization-path-energy">Path energy <output data-path-energy></output></div>
+</figure>

@@ -1,0 +1,648 @@
+---
+title: One Optimization Problem, Several Ways to See It
+description: A lecture on optimization through gradient flow, proximal points, stochastic control, and Nash equilibrium.
+event: Eric Milner’s Prize Lecture
+event_date: 2026-12-03
+image: /assets/images/exploration-thumbnails/optimization-landscape.svg
+math: true
+chapter_navigation: true
+lecture_theme: classic-beamer
+theme_previews: true
+timer_minutes: 50
+styles: [optimization-presentation, optimization-themes]
+script: /assets/js/presentation-optimization.js
+---
+<section id="opening" data-chapter="Opening">
+  <div class="presentation-slide optimization-cover">
+    <div class="presentation-copy">
+      <h1>One Optimization Problem,<br>
+        Several Ways to See It</h1>
+      <p class="optimization-event">{{ page.event | escape }}</p>
+      <p class="optimization-author">Keivan Mirzaei<br><span>University of Calgary</span></p>
+      <p class="optimization-date"><time datetime="{{ page.event_date | date: '%Y-%m-%d' }}">{{ page.event_date | date: '%B %-d, %Y' }}</time></p>
+    </div>
+  </div>
+</section>
+
+<section id="minimum" data-chapter="Finding a minimum">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>The optimization problem</h2>
+      <p>We usually call \(G\colon\mathbb R^d\to\mathbb R\) the <strong>cost function</strong>. Assuming it attains a minimum, solve</p>
+      <p class="presentation-math">\[\min_{x\in\mathbb R^d}G(x).\]</p>
+      <p><button type="button" class="optimization-guide" data-minimum-guide="input" aria-pressed="false" aria-controls="minimum-graph">A minimizer</button> is an input that gives the lowest value.</p>
+      <p class="presentation-math">\[x_*\in\operatorname*{arg\,min}_{x\in\mathbb R^d}G(x).\]</p>
+      <p><button type="button" class="optimization-guide" data-minimum-guide="value" aria-pressed="false" aria-controls="minimum-graph">The minimum value</button> is the height \(G(x_*)\) at that input.</p>
+    </div>
+    <figure id="minimum-graph" class="optimization-minimum" role="img" aria-label="A landscape with two local minima" aria-describedby="minimum-graph-description">
+      <span id="minimum-graph-description" hidden>The left valley is higher. The right valley is the global minimum. A vertical guide connects its lowest point to the input x star, and a horizontal guide shows the height G of x star.</span>
+      <svg viewBox="0 0 480 320" aria-hidden="true">
+        <rect class="minimum-highlight" data-projection="input" x="333" y="204" width="26" height="103" rx="7"/>
+        <rect class="minimum-highlight" data-projection="value" x="8" y="201" width="348" height="26" rx="7"/>
+        <path class="minimum-axes" d="M82 275H454m-8-5 8 5-8 5M82 275V43m-5 8 5-8 5 8"/>
+        <path class="minimum-projection" d="M82 214H346V275"/>
+        <path class="minimum-curve" d="M106 70C124 128 145 170 176 170S223 104 255 104 307 214 346 214 417 139 438 55"/>
+        <circle class="minimum-point" cx="346" cy="214" r="7"/>
+      </svg>
+      <span class="minimum-label" style="--plot-x: 82; --plot-y: 25" aria-hidden="true">\(G(x)\)</span>
+      <span class="minimum-label" style="--plot-x: 465; --plot-y: 275" aria-hidden="true">\(x\)</span>
+      <span class="minimum-label" style="--plot-x: 346; --plot-y: 294" aria-hidden="true">\(x_*\)</span>
+      <span class="minimum-label minimum-value-label" style="--plot-x: 72; --plot-y: 214" aria-hidden="true">\(G(x_*)\)</span>
+    </figure>
+  </div>
+</section>
+
+<section id="applications">
+  <div class="presentation-slide optimization-applications optimization-intro">
+    <div class="presentation-copy">
+      <h2>Where does this problem appear?</h2>
+      <div class="optimization-application-album">
+        <figure id="application-depot" class="optimization-application">
+          <div class="applications-legend optimization-legend" role="group" aria-label="Depot map legend">
+            <span><svg class="application-depot-key" viewBox="0 0 12 11" aria-hidden="true"><path d="M0 4l6-4 6 4v7H0Z"/></svg>Depot</span>
+            <span><i class="applications-legend-dot optimization-key-dot" aria-hidden="true"></i>Customer</span>
+            <span><i class="applications-legend-key optimization-key-primary" aria-hidden="true"></i>Route</span>
+          </div>
+          <svg viewBox="0 -10 300 164" role="img" aria-label="A street map with a central depot and routes along the roads to nine customers">
+            <rect class="application-map-land" x="13" y="9" width="274" height="126" rx="5"/>
+            <path class="application-map-park" d="M147 35h44v21h-44zM203 104h41v19h-41z"/>
+            <g class="application-map-building">
+              <path d="M21 14h15v9H21z M51 15h17v8H51z M73 13h10v10H73z M99 14h14v9H99z M119 15h15v8h-15z M154 14h12v8h-12z M174 13h15v10h-15z M205 14h15v9h-15z M229 16h13v7h-13z M258 14h20v8h-20z"/>
+              <path d="M20 37h16v18H20z M52 36h12v18H52z M70 36h12v9H70z M72 48h9v7h-9z M99 36h16v10H99z M120 36h13v17h-13z M204 37h13v18h-13z M222 38h20v8h-20z M222 50h20v6h-20z M258 36h20v19h-20z"/>
+              <path d="M20 69h17v22H20z M51 70h14v11H51z M70 71h12v20H70z M98 69h15v11H98z M100 84h30v8h-30z M150 70h14v21h-14z M171 70h18v9h-18z M171 83h18v8h-18z M206 70h14v20h-14z M228 70h14v12h-14z M259 69h18v21h-18z"/>
+              <path d="M20 105h15v17H20z M51 106h16v17H51z M72 104h10v19H72z M98 105h13v16H98z M117 104h16v17h-16z M149 104h17v18h-17z M174 104h14v18h-14z M259 106h18v17h-18z"/>
+            </g>
+            <path class="application-map-road" d="M16 29H284M16 62H284M16 98H284M16 129H284M44 12V132M90 12V132M141 12V132M197 12V132M250 12V132"/>
+            <path class="application-map-route" d="M141 62H44V29H29M44 62V81M90 62V18M90 62V115M141 62V29H172M141 62H250V47M250 62V129H216M250 98H275M141 62V98H160"/>
+            <g class="application-dot application-map-stop">
+              <circle cx="29" cy="29" r="3.8"/><circle cx="90" cy="18" r="3.8"/><circle cx="172" cy="29" r="3.8"/>
+              <circle cx="250" cy="47" r="3.8"/><circle cx="275" cy="98" r="3.8"/><circle cx="216" cy="129" r="3.8"/>
+              <circle cx="160" cy="98" r="3.8"/><circle cx="90" cy="115" r="3.8"/><circle cx="44" cy="81" r="3.8"/>
+            </g>
+            <path class="application-map-depot" d="M132 59l9-6 9 6v10h-18Z"/>
+            <path class="application-cutout" d="M138 69v-7h6v7Z"/>
+          </svg>
+          <figcaption>
+            <p><strong>Choose</strong> depot coordinates.</p>
+            <p><strong>Minimize</strong> total distance to customers.</p>
+          </figcaption>
+        </figure>
+        <figure id="application-network" class="optimization-application">
+          <div class="applications-legend optimization-legend" role="group" aria-label="Neural network legend">
+            <span><i class="applications-legend-dot application-node-key" aria-hidden="true"></i>Node</span>
+            <span><i class="applications-legend-key application-weight-key" aria-hidden="true"></i>Weight</span>
+          </div>
+          <svg viewBox="0 0 300 164" role="img" aria-label="Four inputs feed through two fully connected hidden layers with six and five neurons, then produce three outputs">
+            {% assign network_columns = '36,110,187,264' | split: ',' %}
+            {% assign network_layers = '41,67,93,119|23,45,67,89,111,133|32,56,80,104,128|50,80,110' | split: '|' %}
+            <g class="application-network-links">
+              {% for layer in (0..2) %}
+                {% assign target_layer = forloop.index %}
+                {% assign from_nodes = network_layers[layer] | split: ',' %}
+                {% assign to_nodes = network_layers[target_layer] | split: ',' %}
+                {% for from_y in from_nodes %}
+                  {% for to_y in to_nodes %}
+                <line x1="{{ network_columns[layer] }}" y1="{{ from_y }}" x2="{{ network_columns[target_layer] }}" y2="{{ to_y }}"/>
+                  {% endfor %}
+                {% endfor %}
+              {% endfor %}
+            </g>
+            <g class="application-node">
+              {% for layer_positions in network_layers %}
+                {% assign column = network_columns[forloop.index0] %}
+                {% assign nodes = layer_positions | split: ',' %}
+                {% for y in nodes %}
+              <circle cx="{{ column }}" cy="{{ y }}" r="5.5"/>
+                {% endfor %}
+              {% endfor %}
+            </g>
+          </svg>
+          <figcaption>
+            <p><strong>Choose</strong> weights and biases.</p>
+            <p><strong>Minimize</strong> average loss on the training data.</p>
+          </figcaption>
+        </figure>
+        <figure id="application-likelihood" class="optimization-application">
+          <div class="applications-legend optimization-legend" role="group" aria-label="Maximum likelihood legend">
+            <span><i class="applications-legend-key optimization-key-primary" aria-hidden="true"></i>Fitted model</span>
+            <span><i class="applications-legend-dot optimization-key-dot" aria-hidden="true"></i>Observed data</span>
+          </div>
+          <svg viewBox="0 -4 300 164" role="img" aria-label="A fitted bell curve centered on a row of observed data points">
+            <path class="application-area" d="M26 125C72 124 86 114 103 84S129 26 150 26 180 53 197 84 228 124 274 125V127H26Z"/>
+            <path class="application-connection" d="M19 127H281"/>
+            <path class="application-trace" d="M26 125C72 124 86 114 103 84S129 26 150 26 180 53 197 84 228 124 274 125"/>
+            <g class="application-dot">
+              <circle cx="64" cy="127" r="4"/><circle cx="101" cy="127" r="4"/><circle cx="113" cy="127" r="4"/>
+              <circle cx="128" cy="127" r="4"/><circle cx="142" cy="127" r="4"/><circle cx="158" cy="127" r="4"/>
+              <circle cx="172" cy="127" r="4"/><circle cx="187" cy="127" r="4"/><circle cx="199" cy="127" r="4"/>
+              <circle cx="236" cy="127" r="4"/>
+            </g>
+          </svg>
+          <figcaption>
+            <p><strong>Choose</strong> model parameters.</p>
+            <p><strong>Minimize</strong> negative log-likelihood.</p>
+          </figcaption>
+        </figure>
+        <fieldset class="optimization-figure-choices">
+          <legend>Choose an application</legend>
+          <label><input type="radio" name="optimization-application" value="depot" aria-controls="application-depot" checked><span>Depot location</span></label>
+          <label><input type="radio" name="optimization-application" value="network" aria-controls="application-network"><span>Neural network</span></label>
+          <label><input type="radio" name="optimization-application" value="likelihood" aria-controls="application-likelihood"><span>Maximum likelihood</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gradient-descent" data-chapter="Gradient descent and gradient flow">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>Which way is downhill?</h2>
+      <p>At \(x\), a small move \(v\) changes the height by approximately</p>
+      <p class="presentation-math">\[G(x+v)-G(x)\approx\nabla G(x)\cdot v.\]</p>
+      <p>When the gradient is nonzero, its opposite is the steepest downhill direction. <strong>Gradient flow</strong> follows it continuously.</p>
+      <p class="presentation-math">\[\dot{x}(t)=-\nabla G(x(t)),\qquad x(0)=x_0.\]</p>
+    </div>
+    {% include presentations/optimization-figure.html demo='flow' label='One point follows the downhill slope on the right side of the ridge and approaches the lower valley floor.' %}
+  </div>
+</section>
+
+<section id="forward-euler">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>Discretizing gradient flow in time</h2>
+      <p class="presentation-math">\[\dot x(t)=-\nabla G(x(t)).\]</p>
+      <div class="optimization-euler-views">
+        <div class="fragment fade-out" data-fragment-index="0">
+          <p><strong>Forward Euler</strong> approximates the velocity at \(t_k\) by the forward difference over the time step \(\eta=t_{k+1}-t_k\).</p>
+          <p class="presentation-math">\[\frac{x_{k+1}-x_k}{\eta}=-\nabla G(x_k).\]</p>
+          <div class="optimization-result optimization-formula-highlight">
+            <p><strong>Gradient descent algorithm</strong></p>
+            <p class="presentation-math">\[x_{k+1}=x_k-\eta\nabla G(x_k).\]</p>
+          </div>
+        </div>
+        <div class="fragment fade-in" data-fragment-index="0">
+          <p><strong>Backward Euler</strong> approximates the velocity at \(t_{k+1}\) by the backward difference over the same time step \(\eta=t_{k+1}-t_k\).</p>
+          <p class="presentation-math">\[\frac{x_{k+1}-x_k}{\eta}=-\nabla G(x_{k+1}).\]</p>
+          <div class="optimization-result optimization-formula-highlight">
+            <p><strong>Implicit gradient descent</strong></p>
+            <p class="presentation-math">\[x_{k+1}=x_k-\eta\nabla G(x_{k+1}).\]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="optimization-euler-views">
+      <div class="fragment fade-out" data-fragment-index="0">
+        {% include presentations/optimization-figure.html demo='forward' label='Forward Euler steps down the right-hand valley. Earlier points are more faded than the current point.'
+          steps='5' step_label='Forward Euler steps' %}
+      </div>
+      <div class="fragment fade-in" data-fragment-index="0">
+        {% include presentations/optimization-figure.html demo='backward' label='Backward Euler steps down the same right-hand valley. Earlier points are more faded than the current point.'
+          steps='5' step_label='Backward Euler steps' %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proximal-point" data-chapter="Proximal point method">
+  <div class="presentation-slide optimization-text-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>Proximal point method</h2>
+      <p>Choose the next point by balancing its height with the cost of moving.</p>
+      <div class="presentation-math optimization-cost-functional optimization-proximal-cost" role="math" aria-label="Minimize over y in R d the sum of the destination cost G of y and the movement cost, the squared distance from x k divided by two eta.">
+        <span>\(\displaystyle\min_{y\in\mathbb R^d}\)</span>
+        <span class="optimization-cost-terms">
+          <span>\(\Biggl\{\)</span>
+          <span class="optimization-update-cost">\(\displaystyle\underbrace{G(y)}_{\text{destination cost}}\)</span>
+          <span>\(+\)</span>
+          <span class="optimization-update-penalty">\(\displaystyle\underbrace{\frac{\|y-x_k\|^2}{2\eta}}_{\text{movement cost}}\)</span>
+          <span>\(\Biggr\}.\)</span>
+        </span>
+      </div>
+      <p>At the minimizer \(y=x_{k+1}\), the gradient of this objective is zero.</p>
+      <p class="presentation-math">\[\nabla G(x_{k+1})+\frac{x_{k+1}-x_k}{\eta}=0.\]</p>
+      <div class="optimization-result optimization-formula-highlight">
+        <p><strong>Implicit gradient descent</strong></p>
+        <p class="presentation-math">\[x_{k+1}=x_k-\eta\nabla G(x_{k+1}).\]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="choose-the-path" data-chapter="Deterministic control">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>The deterministic optimal control approach</h2>
+      <p>Start at \(X_0=x_0\) and choose a velocity \(u_t\) over one unit of time.</p>
+      <p class="presentation-math">\[\dot X_t=u_t,\qquad 0\le t\le 1.\]</p>
+      <p>Choose \(u\) to minimize the final height plus the energy used along the way.</p>
+      <div class="presentation-math optimization-cost-functional" role="math" aria-label="Minimize over u the sum of the destination cost G of X one and the steering cost, one over two eta times the integral from zero to one of the squared norm of u t.">
+        <span>\(\displaystyle\min_u\Biggl\{\)</span>
+        <span class="optimization-update-cost">\(\displaystyle\underbrace{G(X_1)}_{\text{destination cost}}\)</span>
+        <span>\(+\)</span>
+        <span class="optimization-update-penalty">\(\displaystyle\underbrace{\frac{1}{2\eta}\int_0^1\|u_t\|^2\,dt}_{\text{steering cost}}\)</span>
+        <span>\(\Biggr\}.\)</span>
+      </div>
+    </div>
+    {% include presentations/optimization-path.html %}
+  </div>
+</section>
+
+<section id="cheapest-path">
+  <div class="presentation-slide optimization-text-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>The cheapest path gives the proximal penalty</h2>
+      <p>Fix a destination \(y\). The cheapest path from \(x_0\) to \(y\) in one unit of time is the straight line at constant velocity \(u_t=y-x_0\).</p>
+      <p class="presentation-math">\[
+        \int_0^1\frac{\|y-x_0\|^2}{2\eta}\,dt
+        =\frac{\|y-x_0\|^2}{2\eta}.
+      \]</p>
+      <div class="optimization-result optimization-formula-highlight">
+        <p><strong>Now choose the destination</strong></p>
+        <p class="presentation-math">\[
+          \begin{aligned}
+            &\inf_u\left\{G(X_1)+\frac1{2\eta}\int_0^1\|u_t\|^2\,dt\right\}\\
+            &\qquad=\inf_y\left\{G(y)+\frac{\|y-x_0\|^2}{2\eta}\right\}.
+          \end{aligned}
+        \]</p>
+      </div>
+      <p>The minimizing destination is the next iterate of the <strong>proximal point method</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how-the-methods-connect">
+  <div class="presentation-slide optimization-text-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>How the methods connect</h2>
+      <figure class="optimization-method-map" role="img" aria-label="Gradient flow and deterministic control are shown as continuous-time dynamics. Forward Euler and Backward Euler applied to gradient flow give gradient descent and implicit gradient descent, respectively. In deterministic control, optimizing the route and endpoint gives the proximal point method. Setting the gradient of the proximal objective to zero gives the implicit gradient descent equation.">
+        <div class="optimization-method-band optimization-method-band-dynamics"></div>
+        <span class="optimization-method-band-label optimization-method-time-label">Continuous time</span>
+        <div class="optimization-method-node optimization-method-flow">
+          <strong>Gradient flow</strong>
+          <span class="optimization-method-equation">\(\dot x(t)=-\nabla G(x(t))\)</span>
+        </div>
+        <div class="optimization-method-node optimization-method-control">
+          <strong>Deterministic control</strong>
+          <span class="optimization-method-equation">\(\dot X_t=u_t\)</span>
+        </div>
+        <svg class="optimization-method-fork" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0v6m0 0C50 25 25 11 25 40M50 6C50 25 75 11 75 40"/>
+        </svg>
+        <div class="optimization-method-edge optimization-method-forward"><span>Forward Euler</span></div>
+        <div class="optimization-method-edge optimization-method-backward"><span>Backward Euler</span></div>
+        <div class="optimization-method-edge optimization-method-route"><span>Optimize path and endpoint</span></div>
+        <div class="optimization-method-band optimization-method-band-steps"></div>
+        <span class="optimization-method-band-label optimization-method-steps-label">Discrete steps</span>
+        <div class="optimization-method-node optimization-method-step optimization-method-descent">
+          <strong>Gradient descent</strong>
+          <span class="optimization-method-equation">\(x_{k+1}=\)<wbr>\(x_k-\eta\nabla G(x_k)\)</span>
+        </div>
+        <div class="optimization-method-node optimization-method-step optimization-method-implicit">
+          <strong>Implicit gradient descent</strong>
+          <span class="optimization-method-equation">\(x_{k+1}=\)<wbr>\(x_k-\eta\nabla G(x_{k+1})\)</span>
+        </div>
+        <div class="optimization-method-node optimization-method-step optimization-method-proximal">
+          <strong>Proximal point method</strong>
+          <span class="optimization-method-equation">\(\arg\min_y\)<wbr>\(\Bigl\{G(y)+\tfrac{\|y-x_k\|^2}{2\eta}\Bigr\}\)</span>
+        </div>
+        <div class="optimization-method-condition">
+          <svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M75 0v10q0 10-2 10H27q-2 0-2-10V2"/>
+          </svg>
+          <span>Set the proximal gradient to zero</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="method-limitations">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>What can go wrong?</h2>
+      <ul>
+        <li>Regularity</li>
+        <li>Hidden convexity</li>
+        <li>Local vs. global</li>
+      </ul>
+    </div>
+    {% include presentations/optimization-figure.html demo='limitations' panel_title='A landscape with sharp corners'
+      label='A piecewise-linear landscape with a higher local minimum on the left and a global minimum on the right. The slope is undefined at both valley bottoms and at the peak between them.' %}
+  </div>
+</section>
+
+<section id="new-approaches" data-chapter="Distributions and relative entropy">
+  <div class="presentation-slide optimization-cover optimization-intro">
+    <div class="presentation-copy">
+      <h2>A new set of approaches</h2>
+    </div>
+  </div>
+</section>
+
+{% assign guess_center = 0.8 %}
+<section id="a-distribution" data-guess-center="{{ guess_center }}">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>Let’s leave some room for uncertainty</h2>
+      <p>Where do you think \(x_*\) is?</p>
+      <p class="optimization-quote">“My best guess is around {{ guess_center }}.”</p>
+      <p>Instead of looking for a point \(x_*\), we look for a distribution \(\mu_*\).</p>
+    </div>
+    {% include presentations/optimization-figure.html demo='guess' panel_title='A distribution around our guess'
+      label='A distribution centered on our guess with example draws at the selected spread'
+      second_title='The same points on \(G\)' second_label='The same draws marked at their heights on the two-valley landscape'
+      control='guess-spread' control_label='Spread' symbol='\sigma' min='0' max='0.5' value='0.3' %}
+  </div>
+</section>
+
+<section id="relative-entropy">
+  <div class="presentation-slide optimization-text-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>A proximal point step for distributions</h2>
+      <div class="optimization-update-views">
+        <div class="optimization-result fragment fade-out" data-fragment-index="0">
+          <p><strong>Update a point</strong></p>
+          <div class="optimization-update-equation" role="math" aria-label="Minimize over y the sum of the destination cost G of y and the movement cost, the squared distance from x k divided by two eta.">
+            <span>\(\displaystyle\min_y\Biggl\{\)</span>
+            <span class="optimization-update-cost">\(\displaystyle\underbrace{G(y)}_{\text{destination cost}}\)</span>
+            <span>\(+\)</span>
+            <span class="optimization-update-penalty">\(\displaystyle\underbrace{\frac{\|y-x_k\|^2}{2\eta}}_{\text{movement cost}}\)</span>
+            <span>\(\Biggr\}\)</span>
+          </div>
+          <p>Choose \(y\) to lower the cost while staying close to \(x_k\).</p>
+        </div>
+        <div class="optimization-result fragment fade-in" data-fragment-index="0">
+          <p><strong>Update a distribution</strong></p>
+          <div class="optimization-update-equation" role="math" aria-label="Minimize over mu the sum of the average cost and the KL penalty, one over eta times the relative entropy from gamma.">
+            <span>\(\displaystyle\min_\mu\Biggl\{\)</span>
+            <span class="optimization-update-cost">\(\displaystyle\underbrace{\mathbb E_\mu[G]}_{\text{average cost}}\)</span>
+            <span>\(+\)</span>
+            <span class="optimization-update-penalty">\(\displaystyle\underbrace{\frac{1}{\eta}D_{\rm KL}(\mu\Vert\gamma)}_{\text{KL penalty}}\)</span>
+            <span>\(\Biggr\}\)</span>
+          </div>
+          <p>Choose \(\mu\) to lower the average cost. Relative entropy penalizes changes from the reference distribution \(\gamma\).</p>
+        </div>
+      </div>
+      <p>A smaller step size \(\eta>0\) makes change more costly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kl-divergence">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>KL divergence</h2>
+      <p>The <strong>Kullback–Leibler</strong> (<strong>KL</strong>) divergence is also called <strong>relative entropy</strong>. Let \(p\) be the density of \(\mu\) and \(q\) the density of the reference \(\gamma\).</p>
+      <p class="presentation-math">\[
+        D_{\rm KL}(\mu\Vert\gamma)=\int_{\mathbb R}p(x)\log\!\frac{p(x)}{q(x)}\,dx.
+      \]</p>
+    </div>
+    {% include presentations/optimization-figure.html demo='kl'
+      label='Two normal densities. The solid curve has adjustable mean and standard deviation. The dashed reference has mean zero and standard deviation one.'
+      control='kl-mean' control_label='Mean' symbol='m' min='-2' max='2' value='1' %}
+  </div>
+</section>
+
+<section id="gibbs" data-chapter="The Gibbs variational inequality">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>How much weight should a low point receive?</h2>
+      <p>By the <strong>Gibbs variational inequality</strong>, the minimizer of the regularized problem has the Gibbs density.</p>
+      <div class="optimization-result optimization-formula-highlight">
+        <p><strong>Gibbs distribution</strong></p>
+        <p class="presentation-math">\[\mu^*(dy)\propto e^{-\eta G(y)}\,\gamma(dy).\]</p>
+      </div>
+      <p><strong>Laplace principle</strong></p>
+      <p class="presentation-math">\[
+        \lim_{\eta\to\infty}-\frac{1}{\eta}\log\!\int_{\mathbb R^d} e^{-\eta G(y)}\,\gamma(dy)=\min G.
+      \]</p>
+      <p>The Gibbs distribution concentrates near the global minimizer \(x_*\).</p>
+    </div>
+    {% include presentations/optimization-figure.html demo='gibbs'
+      panel_title='The same landscape \(G\)' second_title='Reference and Gibbs densities'
+      label='The original two-valley landscape'
+      second_label='The Gaussian reference density centered at the start and its Gibbs reweighting'
+      control='gibbs-eta' control_label='Step size' symbol='\eta' min='0.5' max='16.67' value='4'
+      shared_eta=true %}
+  </div>
+</section>
+
+<section id="gibbs-mode" data-transition="none">
+  <div class="presentation-slide optimization-text-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>Generalized Bayes and MAP</h2>
+      <p>Use \(\gamma\) as the prior distribution and \(G\) as a loss that measures how poorly \(y\) fits the data. Generalized Bayes gives the <strong>Gibbs posterior</strong></p>
+      <p class="presentation-math">\[
+        \mu^*(dy)\propto e^{-\eta G(y)}\,\gamma(dy).
+      \]</p>
+      <p>With the negative log-likelihood \(G(y)=-\log p(\mathcal D\mid y)\) and \(\eta=1\), we recover the usual Bayesian posterior.</p>
+      <div class="optimization-result optimization-formula-highlight">
+        <p>A <strong>maximum a posteriori (MAP) estimate</strong> is a parameter value where the posterior density is highest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gaussian-reference" data-transition="none">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>The proximal point reappears</h2>
+      <p>Choose the Gaussian reference \(\gamma=\mathcal N(x_0,I)\). Its density is proportional to \(e^{-\|y-x_0\|^2/2}\).</p>
+      <p>The Gaussian contributes the squared-distance penalty.</p>
+      <p class="presentation-math">\[
+        p^*(y)\propto \exp\!\left[-\eta\left(G(y)+\frac{\|y-x_0\|^2}{2\eta}\right)\right].
+      \]</p>
+      <p>The density peaks where the proximal objective is smallest.</p>
+      <div class="optimization-result optimization-formula-highlight">
+        <p>A <strong>Gibbs mode</strong> is a <strong>proximal point</strong> and is a <strong>MAP estimate</strong> when \(p^*\) is used as a posterior.</p>
+      </div>
+    </div>
+    {% include presentations/optimization-figure.html demo='mode'
+      panel_title='Proximal objective &ensp; \(G(y)+\frac{\|y-x_0\|^2}{2\eta}\)'
+      second_title='Gibbs density &ensp; \(p^*(y)\propto e^{-\eta G(y)-\|y-x_0\|^2/2}\)'
+      label='Landscape height plus the quadratic movement cost, with its minimum marked'
+      second_label='Gibbs density whose peak lines up with the marked minimum above'
+      control='mode-eta' control_label='Step size' symbol='\eta' min='0.5' max='16.67' value='4'
+      shared_eta=true %}
+  </div>
+</section>
+
+<section id="stochastic-control" data-chapter="Stochastic control">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>The stochastic optimal control approach</h2>
+      <p>Bring back the moving particle. Its motion now combines a steering velocity \(u_t\) and random motion \(W_t\).</p>
+      <p class="presentation-math">\[dX_t=u_t\,dt+dW_t,\qquad X_0=x_0.\]</p>
+      <p>Choose \(u\) to minimize the expected total cost.</p>
+      <div class="presentation-math optimization-cost-functional" role="math" aria-label="Minimize over u the expected sum of the destination cost G of X one and the steering cost, one over two eta times the integral from zero to one of the squared norm of u t.">
+        <span>\(\displaystyle\min_u\mathbb E\!\Biggl[\)</span>
+        <span class="optimization-update-cost">\(\displaystyle\underbrace{G(X_1)}_{\text{destination cost}}\)</span>
+        <span>\(+\)</span>
+        <span class="optimization-update-penalty">\(\displaystyle\underbrace{\frac{1}{2\eta}\int_0^1\|u_t\|^2\,dt}_{\text{steering cost}}\)</span>
+        <span>\(\Biggr].\)</span>
+      </div>
+      <p>Noise helps <strong>exploration</strong> by spreading paths across the landscape. A larger \(\eta\) favors <strong>exploitation</strong> by making it cheaper to steer toward lower-cost destinations.</p>
+    </div>
+    {% include presentations/optimization-figure.html demo='random-paths' panel_title='Objective \(G\) and illustrative paths \(X_t\)'
+      label='All particles start at x zero at the bottom. Time moves upward and the terminal positions line up with the objective curve above.'
+      playback='random-path-time' playback_name='random paths' %}
+  </div>
+</section>
+
+<section id="solve-stochastic-control">
+  <div class="presentation-slide optimization-text-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>How to solve the control problem</h2>
+      <p>Let \(V(t,y)\) be the minimum expected remaining cost from \(X_t=y\).</p>
+      <ol class="optimization-control-steps">
+        <li>
+          <div class="optimization-control-transition">
+            <span aria-hidden="true">↓</span>
+            <span>Dynamic programming principle (DPP)</span>
+          </div>
+          <div class="optimization-control-step">
+            <strong>HJB</strong>
+            <div class="optimization-control-equations">
+              <span>\(\partial_t V+\tfrac12\Delta V-\tfrac{\eta}{2}\|\nabla V\|^2=0,\)</span>
+              <span>\(V(1,y)=G(y).\)</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="optimization-control-transition">
+            <span aria-hidden="true">↓</span>
+            <span>Cole–Hopf transform \(H=e^{-\eta V}\)</span>
+          </div>
+          <div class="optimization-control-step">
+            <strong>Heat equation</strong>
+            <div class="optimization-control-equations">
+              <span>\(\partial_t H+\tfrac12\Delta H=0,\)</span>
+              <span>\(H(1,y)=e^{-\eta G(y)}.\)</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="optimization-control-transition">
+            <span aria-hidden="true">↓</span>
+            <span>Feynman–Kac formula</span>
+          </div>
+          <div class="optimization-control-step optimization-formula-highlight">
+            <strong>Final solution</strong>
+            <div class="optimization-control-equations">
+              <span>\(H(t,y)=\mathbb E\!\left[e^{-\eta G(y+W_{1-t})}\right],\)</span>
+              <span>\(V(t,y)=-\tfrac{1}{\eta}\log H(t,y),\)</span>
+              <span>\(u^*(t,y)=\nabla_y\log H(t,y).\)</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="heat">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>Two approaches, the same Gibbs law</h2>
+      <p>With no steering, the endpoint has the Gaussian reference law \(\gamma=\mathcal N(x_0,I)\).</p>
+      <div class="optimization-result optimization-formula-highlight">
+        <p><strong>With optimal steering</strong></p>
+        <p class="presentation-math">\[X_1^*\sim\mu^*,\qquad \mu^*(dy)\propto e^{-\eta G(y)}\,\gamma(dy).\]</p>
+      </div>
+      <p>With optimal steering, the endpoint distribution is the Gibbs distribution.</p>
+      <p>Move the time slider to see how the slope at the dot determines which way to steer.</p>
+    </div>
+    {% include presentations/optimization-figure.html demo='heat'
+      label='Terminal Gibbs weights and their heat average as the time remaining changes. A dot marks the average at the starting location.'
+      control='heat-time' control_label='Time remaining' min='0' max='1' value='0.5' %}
+  </div>
+</section>
+
+<section id="steering-lab">
+  <div class="presentation-slide optimization-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>Particle steering lab</h2>
+      <p>Release 12 particles from \(x_0\). Each follows the heat-based steering rule and gets its own random pushes.</p>
+      <p>Change \(\eta\) and replay with the same noise. The Gibbs density shows where endpoints tend to land.</p>
+      <dl class="optimization-lab-result" aria-live="polite">
+        <div>
+          <dt>Best endpoint</dt>
+          <dd data-lab-best>—</dd>
+        </div>
+        <div>
+          <dt>Objective gap</dt>
+          <dd data-lab-gap>—</dd>
+        </div>
+      </dl>
+    </div>
+    {% include presentations/optimization-figure.html demo='steering-lab'
+      label='The two-valley landscape and the Gibbs endpoint density above twelve particle paths. Time moves upward to the density baseline. At the end, a marker highlights the lowest-cost endpoint.'
+      playback='steering-lab-time' playback_name='steered particles' %}
+  </div>
+</section>
+
+<section id="nash" data-chapter="Two-player Nash equilibrium">
+  <div class="presentation-slide optimization-text-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>The Nash equilibrium problem</h2>
+      <p>Two players each minimize their own cost. Player 1 steers \(X_t\) with \(u_1\) and pays endpoint cost \(G_1(X_1,Y_1)\). Player 2 steers \(Y_t\) with \(u_2\) and pays endpoint cost \(G_2(X_1,Y_1)\).</p>
+      <p class="presentation-math">\[
+        \begin{cases}
+          dX_t=u_1(t,X_t,Y_t)\,dt+dW_t^1,\\
+          dY_t=u_2(t,X_t,Y_t)\,dt+dW_t^2.
+        \end{cases}
+      \]</p>
+      <p>Each steering rule uses both current positions, so we solve the equations together. At a <strong>Nash equilibrium</strong>, neither player can lower their cost by changing their choice alone.</p>
+      <p class="optimization-credit">Joint work with Jinniao Qiu and Adam Smyl, <cite>Stochastic Control Methods for Two-Player Nash Equilibrium</cite>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="closing" data-chapter="Recap">
+  <div class="presentation-slide optimization-text-slide optimization-intro">
+    <div class="presentation-copy">
+      <h2>From deterministic to stochastic</h2>
+      <figure class="optimization-method-map optimization-recap-map" role="img" aria-label="Deterministic control steers a path to a proximal point by minimizing the endpoint cost plus a squared-distance penalty. Stochastic control adds Brownian noise and uses the heat equation to steer. Its Gibbs endpoint law minimizes the expected endpoint cost plus a relative entropy penalty. With a Gaussian reference centered at the current iterate, a mode of the Gibbs density gives a proximal point.">
+        <div class="optimization-method-band optimization-method-band-dynamics"></div>
+        <span class="optimization-method-band-label optimization-method-time-label">Continuous time</span>
+        <div class="optimization-method-node optimization-method-control">
+          <strong>Deterministic control</strong>
+          <span class="optimization-method-equation">\(\dot X_t=u_t\)</span>
+        </div>
+        <div class="optimization-method-node optimization-method-stochastic">
+          <strong>Stochastic control</strong>
+          <span class="optimization-method-equation">\(dX_t=u_t\,dt+dW_t\)</span>
+        </div>
+        <div class="optimization-method-edge optimization-method-route"><span>Optimize path and endpoint</span></div>
+        <div class="optimization-method-edge optimization-method-heat"><span>Steer via the heat equation</span></div>
+        <div class="optimization-method-band optimization-method-band-steps"></div>
+        <span class="optimization-method-band-label optimization-method-steps-label">Endpoint optimization</span>
+        <div class="optimization-method-node optimization-method-step optimization-method-proximal">
+          <strong>Proximal point</strong>
+          <span class="optimization-method-equation">\(\arg\min_y\)<wbr>\(\bigl\{G(y)+\tfrac{\|y-x_k\|^2}{2\eta}\bigr\}\)</span>
+        </div>
+        <div class="optimization-method-node optimization-method-step optimization-method-gibbs">
+          <strong>Gibbs endpoint law</strong>
+          <span class="optimization-method-equation">\(\arg\min_\mu\bigl\{\mathbb E_\mu[G]+\)<wbr>\(\tfrac1\eta D_{\rm KL}(\mu\Vert\gamma)\bigr\}\)</span>
+          <span class="optimization-method-equation">\(\mu^*(dy)\propto\)<wbr>\(e^{-\eta G(y)}\gamma(dy)\)</span>
+        </div>
+        <div class="optimization-method-condition">
+          <svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M75 0v10q0 10-2 10H27q-2 0-2-10V2"/>
+          </svg>
+          <span>Gibbs mode for \(\gamma=\mathcal N(x_k,I)\)</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="thank-you" data-chapter="Questions">
+  <div class="presentation-slide optimization-cover optimization-intro">
+    <div class="presentation-copy">
+      <h2>Thank you</h2>
+      <p>Questions?</p>
+    </div>
+  </div>
+</section>

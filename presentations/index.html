@@ -1,0 +1,30 @@
+---
+layout: default
+title: Presentations
+section: presentations
+description: Talks and interactive mathematics slides.
+search: true
+---
+<div class="page-wrap">
+  <header class="page-heading">
+    <h1>{{ page.title }}</h1>
+    <p class="page-description">{{ page.description }}</p>
+  </header>
+  <div class="presentation-list">
+    {% assign talks = site.presentations | reverse %}
+    {% for talk in talks %}
+    <article>
+      <a class="presentation-card" href="{{ talk.url | relative_url }}" data-full-navigation>
+        {% if talk.image %}<img src="{{ talk.image | relative_url }}" alt="" aria-hidden="true" width="176" height="116">{% endif %}
+        <div>
+          <h2>{{ talk.title | escape }}</h2>
+          <p>{{ talk.description | escape }}</p>
+          {% if talk.event or talk.event_date %}
+          <p class="presentation-meta">{% if talk.event %}{{ talk.event | escape }}{% endif %}{% if talk.event and talk.event_date %} · {% endif %}{% if talk.event_date %}<time datetime="{{ talk.event_date | date: '%Y-%m-%d' }}">{{ talk.event_date | date: '%B %-d, %Y' }}</time>{% endif %}</p>
+          {% endif %}
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</div>

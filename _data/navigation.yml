@@ -10,6 +10,10 @@
   url: /learning/
   key: learning
   icon: learning
+- title: Presentations
+  url: /presentations/
+  key: presentations
+  icon: presentation
 - title: Puzzles
   url: /puzzles/
   key: puzzles

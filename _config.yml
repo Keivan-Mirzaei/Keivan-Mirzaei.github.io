@@ -14,6 +14,9 @@ paginate_path: /notes/page/:num/
 feed:
   excerpt_only: true # Keep solutions out of feed previews.
 collections:
+  presentations:
+    output: true
+    permalink: /presentations/:name/
   research:
     output: true
     permalink: /research/:name/
@@ -31,6 +34,11 @@ plugins:
   - jekyll-sitemap
 
 defaults:
+  - scope:
+      path: ""
+      type: presentations
+    values:
+      layout: presentation
   - scope:
       path: "learning"
     values:

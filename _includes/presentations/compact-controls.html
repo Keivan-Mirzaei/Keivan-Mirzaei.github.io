@@ -1,0 +1,26 @@
+<div class="presentation-slide-dock" data-presentation-controls hidden>
+  <button class="presentation-slide-index" type="button" data-slide-index popovertarget="presentation-slide-menu" aria-label="Open slide navigation">
+    <svg viewBox="0 0 44 44" aria-hidden="true" class="presentation-index-ring">
+      <circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="22" cy="22" r="18" pathLength="100" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" data-slide-progress transform="rotate(-90 22 22)"/>
+    </svg>
+    <span data-slide-position></span>
+  </button>
+  <nav class="presentation-slide-menu" id="presentation-slide-menu" data-slide-menu popover aria-label="Slide navigation">
+    <select data-slide-select aria-label="Jump to slide"></select>
+    <div class="presentation-step-buttons">
+      <button type="button" data-slide-back>Previous</button>
+      <button type="button" data-slide-next>Next</button>
+    </div>
+    {% if page.theme_previews %}{% include presentations/theme-picker.html %}{% endif %}
+    <a href="{{ '/presentations/' | relative_url }}">All presentations</a>
+  </nav>
+</div>
+<div class="presentation-lecture-timer" data-lecture-timer="{{ page.timer_minutes }}" role="group" aria-label="Lecture timer" hidden>
+  <button type="button" data-timer-toggle aria-label="Start lecture timer">
+    <span data-timer-play>{% include icon.html name='play' %}</span>
+    <span data-timer-pause hidden>{% include icon.html name='pause' %}</span>
+    <span class="presentation-timer-readout" data-timer-readout role="timer">{{ page.timer_minutes }}:00</span>
+  </button>
+  <button type="button" data-timer-reset aria-label="Reset lecture timer" title="Reset lecture timer" hidden>{% include icon.html name='restart' %}</button>
+</div>

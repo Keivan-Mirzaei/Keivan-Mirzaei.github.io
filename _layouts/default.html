@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/historical-notes.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/sliders.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/quick-search.css' | relative_url }}">
+  {% if page.section == 'presentations' %}<link data-page-style rel="stylesheet" href="{{ '/assets/css/presentation-list.css' | relative_url }}">{% endif %}
   {% if page.section == 'puzzles' or page.section == 'applications' %}<link data-page-style rel="stylesheet" href="{{ '/assets/css/puzzles.css' | relative_url }}">{% endif %}
   {% if page.product == 'laser-pointer' %}<link data-page-style rel="stylesheet" href="{{ '/assets/css/laser-pointer.css' | relative_url }}">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/gadget-dock.css' | relative_url }}">

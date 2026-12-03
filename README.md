@@ -8,6 +8,7 @@ A Jekyll website for mathematical problems, explorations, research, puzzles, and
 | --- | --- |
 | A problem or exploration | `_posts/` — find the dated filename matching its title |
 | Research | `_research/` |
+| Presentations | `_presentations/` — copy the example and add a `<section>` per slide |
 | Biography or contact details | `about.md`, `_config.yml` |
 | Homepage | `index.html`, `_data/home_sections.yml` |
 | Learning topics | `learning/`, `_layouts/learning-topic.html` — see [the learning guide](docs/learning-roadmap.md) and [starter](docs/templates/learning-topic.md) |

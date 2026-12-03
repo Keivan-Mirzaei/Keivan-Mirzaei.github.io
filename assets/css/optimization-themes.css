@@ -1,0 +1,284 @@
+[data-lecture-theme="research"] {
+  --paper: #f7faff;
+  --sidebar: #ecf2fb;
+  --ink: #182944;
+  --muted: #4e6078;
+  --line: #c9d7e9;
+  --green: #214d87;
+  --serif: var(--sans);
+  --lecture-accent: #152d51;
+  --lecture-curve: #1c589c;
+  --lecture-comparison: #a14019;
+  --lecture-third: #136c5f;
+  --lecture-axis: #485e7c;
+  --lecture-grid: #d3ddec;
+  --lecture-panel: #e7effa;
+}
+[data-lecture-theme="research"] .presentation-slide.optimization-cover {
+  justify-items: start;
+  text-align: start;
+}
+[data-lecture-theme="research"] .optimization-cover .presentation-copy {
+  padding-inline-start: clamp(14px, 3vw, 38px);
+  border-inline-start: 5px solid var(--lecture-curve);
+}
+[data-lecture-theme="research"] .optimization-cover h1 {
+  font-size: clamp(32px, 5.5vw, 78px);
+  font-weight: 650;
+}
+[data-lecture-theme="research"] .optimization-intro h2 { font-weight: 650; }
+
+[data-lecture-theme="chalkboard"] {
+  color-scheme: dark;
+  --paper: #172e28;
+  --sidebar: #223d33;
+  --ink: #faf1db;
+  --muted: #c1d3c4;
+  --line: #426253;
+  --green: #efce87;
+  --lecture-accent: #f3d28d;
+  --lecture-comparison: #a6d1ef;
+  --lecture-third: #eeb49f;
+  --lecture-axis: #b4cdbd;
+  --lecture-grid: #3c574d;
+  --lecture-panel: #2b473b;
+}
+[data-lecture-theme="chalkboard"] .presentation-stage.reveal {
+  background: radial-gradient(ellipse at 42% 15%, #29453a, var(--paper) 74%);
+}
+[data-lecture-theme="chalkboard"] .presentation-controls [data-slide-next]:not(:disabled) { color: #172e28; }
+
+[data-lecture-theme="blackboard"] {
+  color-scheme: dark;
+  --paper: #181818;
+  --sidebar: #252422;
+  --ink: #f6efdf;
+  --muted: #c6c0b3;
+  --line: #504b43;
+  --green: #ebd19a;
+  --lecture-accent: #f6efdf;
+  --lecture-comparison: #9fcbdc;
+  --lecture-third: #ebd19a;
+  --lecture-axis: #c6c0b3;
+  --lecture-grid: #494640;
+  --lecture-panel: #302d27;
+}
+[data-lecture-theme="blackboard"] .presentation-stage.reveal {
+  background:
+    radial-gradient(ellipse at 26% 15%, #ffffff0b, transparent 58%),
+    radial-gradient(ellipse at 84% 70%, #ffffff07, transparent 49%),
+    var(--paper);
+}
+[data-lecture-theme="blackboard"] .optimization-intro h2,
+[data-lecture-theme="blackboard"] .optimization-cover h1 {
+  font-family: "Chalkboard SE", var(--serif);
+}
+[data-lecture-theme="blackboard"] .presentation-controls [data-slide-next]:not(:disabled) { color: var(--paper); }
+
+[data-lecture-theme="cinematic"] {
+  --paper: #fcf7ed;
+  --sidebar: #f2e8d9;
+  --line: #dfd2c1;
+  --green: #70364c;
+}
+[data-lecture-theme="cinematic"] .slides > section[data-chapter] {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 95% 0%, #623548, #321b27 55%, var(--paper) 100%);
+  --paper: #291720;
+  --sidebar: #38232e;
+  --ink: #fff4e8;
+  --muted: #dac4be;
+  --line: #644753;
+  --green: #f6ce94;
+  --lecture-accent: #f6ce94;
+  --lecture-curve: var(--lecture-accent);
+  --lecture-comparison: #b9d5e8;
+  --lecture-third: #eeb1aa;
+  --lecture-axis: #d8c0be;
+  --lecture-grid: #674c59;
+  --lecture-panel: #4b313e;
+}
+
+[data-lecture-theme="graph-paper"] {
+  --paper: #f8fbf9;
+  --sidebar: #eaf3ef;
+  --ink: #193735;
+  --muted: #486965;
+  --line: #bed5ce;
+  --green: #1e625c;
+  --lecture-accent: #174f4d;
+  --lecture-comparison: #81512d;
+  --lecture-third: #534e87;
+  --lecture-axis: #486965;
+  --lecture-grid: #c8dcd7;
+  --lecture-panel: #e6f1eb;
+}
+[data-lecture-theme="graph-paper"] .presentation-stage.reveal {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(#91b2aa36 1px, transparent 1px),
+    linear-gradient(90deg, #91b2aa36 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+[data-lecture-theme="graph-paper"] .optimization-cover .presentation-copy {
+  padding: clamp(14px, 3vw, 42px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+[data-lecture-theme="print"] {
+  --paper: #fff;
+  --sidebar: #f3f2ef;
+  --ink: #1b1b1b;
+  --muted: #55514c;
+  --line: #c9c6bf;
+  --green: #922e1f;
+  --lecture-accent: #922e1f;
+  --lecture-curve: #1b1b1b;
+  --lecture-comparison: #a43827;
+  --lecture-third: #315470;
+  --lecture-axis: #55514c;
+  --lecture-grid: #dfdcd6;
+  --lecture-panel: #f5efeb;
+}
+[data-lecture-theme="print"] .optimization-intro h2,
+[data-lecture-theme="print"] .optimization-cover h1 { color: var(--ink); }
+[data-lecture-theme="print"] .optimization-cover .optimization-event { color: var(--lecture-accent); }
+[data-lecture-theme="print"] .optimization-cover .presentation-copy {
+  border-block-start: 3px solid var(--ink);
+  padding-block-start: 20px;
+}
+
+[data-lecture-theme="midnight"] {
+  color-scheme: dark;
+  --paper: #0c172b;
+  --sidebar: #13243c;
+  --ink: #edf5ff;
+  --muted: #bdcce4;
+  --line: #3a5373;
+  --green: #9ce9f2;
+  --serif: var(--sans);
+  --lecture-accent: #b0eff7;
+  --lecture-comparison: #ffa997;
+  --lecture-third: #bcaeff;
+  --lecture-axis: #b3c4dd;
+  --lecture-grid: #304766;
+  --lecture-panel: #192e49;
+}
+[data-lecture-theme="midnight"] .presentation-stage.reveal {
+  background: radial-gradient(ellipse at 88% 8%, #213b5c, var(--paper) 68%);
+}
+[data-lecture-theme="midnight"] .optimization-intro h2 { font-weight: 650; }
+[data-lecture-theme="midnight"] .presentation-controls [data-slide-next]:not(:disabled) { color: #0c172b; }
+
+[data-lecture-theme="color-block"] {
+  --paper: #fff9ed;
+  --sidebar: #f6ebd0;
+  --ink: #1c2750;
+  --muted: #525777;
+  --line: #dcceb2;
+  --green: #2446c5;
+  --serif: var(--sans);
+  --lecture-accent: #243db0;
+  --lecture-curve: #2446c5;
+  --lecture-comparison: #9a3b29;
+  --lecture-third: #256658;
+  --lecture-axis: #4d5775;
+  --lecture-grid: #dedbea;
+  --lecture-panel: #f8e4a1;
+}
+[data-lecture-theme="color-block"] .optimization-intro h2 { font-weight: 750; }
+[data-lecture-theme="color-block"] #opening {
+  color: #fff9ed;
+  background: #263fae;
+  --lecture-accent: #fff0bc;
+  --muted: #eee9ff;
+}
+[data-lecture-theme="color-block"] .optimization-cover h1 { font-weight: 750; }
+
+[data-lecture-theme="classic-beamer"] {
+  --paper: #fff;
+  --sidebar: #f3f5fa;
+  --ink: #1c2230;
+  --muted: #4f586c;
+  --line: #d4d9e6;
+  --green: #293e80;
+  --serif: var(--sans);
+  --lecture-accent: #293e80;
+  --lecture-curve: #285b46;
+  --lecture-comparison: #a67936;
+  --lecture-third: #617a9a;
+  --lecture-axis: #686e66;
+  --lecture-grid: #e0e6dc;
+  --lecture-panel: #eaf0fa;
+  --lecture-legend: #edf1e9;
+}
+[data-lecture-theme="classic-beamer"] .optimization-intro h2,
+[data-lecture-theme="classic-beamer"] .optimization-cover h1 {
+  padding: .28em .42em;
+  background: var(--lecture-accent);
+  color: #fff;
+  font-weight: 550;
+}
+[data-lecture-theme="classic-beamer"] :is(.optimization-slide, .optimization-text-slide) h2 {
+  font-size: clamp(25px, 2.9vw, 43px);
+}
+[data-lecture-theme="classic-beamer"] .optimization-cover .presentation-copy h1 {
+  font-size: clamp(27px, 4.75vw, 67px);
+}
+
+[data-lecture-theme="plain-white"] {
+  --paper: #fff;
+  --sidebar: #f6f7f9;
+  --ink: #1b1c1e;
+  --muted: #515860;
+  --line: #d5d9de;
+  --green: #284e77;
+  --serif: var(--sans);
+  --lecture-accent: #1b1c1e;
+  --lecture-curve: #295b97;
+  --lecture-comparison: #995021;
+  --lecture-third: #3d725d;
+  --lecture-axis: #515860;
+  --lecture-grid: #dde0e5;
+  --lecture-panel: #f2f4f6;
+}
+[data-lecture-theme="plain-white"] .optimization-intro h2,
+[data-lecture-theme="plain-white"] .optimization-cover h1 { font-weight: 650; }
+[data-lecture-theme="plain-white"] .optimization-guide { color: var(--green); }
+
+[data-lecture-theme="simple-dark"] {
+  color-scheme: dark;
+  --paper: #17191c;
+  --sidebar: #212428;
+  --ink: #f4f6f9;
+  --muted: #bfc8d4;
+  --line: #484e59;
+  --green: #aed0f8;
+  --serif: var(--sans);
+  --lecture-accent: #f4f6f9;
+  --lecture-curve: #aed0f8;
+  --lecture-comparison: #efba87;
+  --lecture-third: #a9d8c0;
+  --lecture-axis: #bfc8d4;
+  --lecture-grid: #3d434d;
+  --lecture-panel: #262a30;
+}
+[data-lecture-theme="simple-dark"] .optimization-intro h2,
+[data-lecture-theme="simple-dark"] .optimization-cover h1 { font-weight: 600; }
+[data-lecture-theme="simple-dark"] .presentation-controls [data-slide-next]:not(:disabled) { color: var(--paper); }
+
+@media (max-width: 720px) {
+  [data-lecture-theme] .presentation-bar:has(.presentation-tools) { gap: 8px; padding-inline: 10px; }
+  [data-lecture-theme] .presentation-tools { min-width: 0; gap: 6px; }
+  [data-lecture-theme] .presentation-tools select { min-width: 0; max-width: 35vw; }
+  [data-lecture-theme] .presentation-tools [data-chapter-select] { max-width: 29vw; }
+}
+
+@media (min-width: 520px) and (max-width: 720px) {
+  [data-lecture-theme] #minimum .presentation-slide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-inline: 18px;
+    align-content: center;
+  }
+}

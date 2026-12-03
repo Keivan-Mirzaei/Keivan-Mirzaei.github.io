@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <title>Descent toward a minimum on a contour map</title>
+  <rect width="480" height="320" fill="#e5ece2"/>
+  <path d="M0 240H480M0 160H480M0 80H480M80 0V320M160 0V320M240 0V320M320 0V320M400 0V320" stroke="#d5dfd3"/>
+  <g transform="translate(250 160) rotate(-23)">
+    <g stroke="#285b46" stroke-width="3">
+      <ellipse rx="155" ry="108.5" fill="#dbe7da" stroke-opacity=".42"/>
+      <ellipse rx="130" ry="91" fill="#d1e0d0" stroke-opacity=".50"/>
+      <ellipse rx="105" ry="73.5" fill="#c8d9c6" stroke-opacity=".60"/>
+      <ellipse rx="80" ry="56" fill="#bbd1b9" stroke-opacity=".68"/>
+      <ellipse rx="55" ry="38.5" fill="#afc8ad" stroke-opacity=".76"/>
+      <ellipse rx="30" ry="21" fill="#a4bea2" stroke-opacity=".88"/>
+    </g>
+    <path d="M-149 -72 -101.54 -25.2 -69.2 -8.82 -47.16 -3.09 -32.14 -1.08 -21.91 -.38 0 0" fill="none" stroke="#9b5e2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#9b5e2e" stroke="#f3f5ee" stroke-width="2.5">
+      <circle cx="-149" cy="-72" r="8"/>
+      <circle cx="-101.54" cy="-25.20" r="6.5"/>
+      <circle cx="-69.20" cy="-8.82" r="6.5"/>
+      <circle cx="-47.16" cy="-3.09" r="6.5"/>
+      <path d="M0 -10 10 0 0 10 -10 0Z" fill="#285b46"/>
+    </g>
+  </g>
+</svg>

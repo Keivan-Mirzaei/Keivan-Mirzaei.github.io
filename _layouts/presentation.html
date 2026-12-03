@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% include site-icons.html %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% for style in page.styles %}
+  <link rel="stylesheet" href="{{ '/assets/css/' | append: style | append: '.css' | relative_url }}">
+  {% endfor %}
+  <link rel="stylesheet" href="{{ '/assets/css/presentation.css' | relative_url }}">
+  <script defer src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+  {% if page.script %}<script type="module" src="{{ page.script | relative_url }}"></script>{% endif %}
+  <script type="module" src="{{ '/assets/js/presentation.js' | relative_url }}"></script>
+</head>
+<body class="presentation-view"{% if page.theme_previews %} data-lecture{% endif %}{% if page.lecture_theme %} data-lecture-theme="{{ page.lecture_theme | escape }}"{% endif %}{% if page.timer_minutes %} data-compact-presentation{% endif %}>
+  {% unless page.timer_minutes %}
+  <header class="presentation-bar">
+    <a href="{{ '/presentations/' | relative_url }}">{% include icon.html name='presentation' %} Presentations</a>
+    {% if page.chapter_navigation or page.speaker_notes or page.theme_previews %}
+    <div class="presentation-tools" data-presentation-tools>
+      {% if page.theme_previews %}
+      {% include presentations/theme-picker.html %}
+      {% endif %}
+      <select data-chapter-select aria-label="Jump to chapter" hidden></select>
+      {% if page.speaker_notes %}<a href="?speaker=1" target="_blank" rel="noopener" data-speaker-link>Speaker notes</a>{% endif %}
+    </div>
+    {% else %}
+    <span>{{ site.title | escape }}</span>
+    {% endif %}
+  </header>
+  {% endunless %}
+  <main id="main" class="presentation-stage"{% if page.math %} data-presentation-math{% endif %}>
+    <div class="slides">
+      {{ content }}
+    </div>
+  </main>
+  {% if page.speaker_notes %}<main class="presentation-speaker" data-speaker-view hidden aria-label="Speaker notes"></main>{% endif %}
+  {% if page.timer_minutes %}
+  {% include presentations/compact-controls.html %}
+  {% else %}
+  <nav class="presentation-bar presentation-controls" data-presentation-controls aria-label="Slide navigation" hidden>
+    <span data-slide-position aria-live="polite"></span>
+    <div>
+      <button type="button" data-slide-back>Previous</button>
+      <button type="button" data-slide-next>Next</button>
+    </div>
+  </nav>
+  {% endif %}
+</body>
+</html>

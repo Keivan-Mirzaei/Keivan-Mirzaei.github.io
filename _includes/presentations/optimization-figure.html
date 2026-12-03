@@ -1,0 +1,82 @@
+<figure class="optimization-figure{% if include.second_label %} optimization-paired-figure{% endif %}" data-demo="{{ include.demo }}">
+  {% capture legend %}
+    {% case include.demo %}
+      {% when 'guess' %}
+        <span><i class="applications-legend-dot optimization-key-dot" aria-hidden="true"></i>Example draws</span>
+      {% when 'limitations' %}
+        <span><i class="applications-legend-dot optimization-key-dot" aria-hidden="true"></i>Higher local minimum</span>
+        <span><i class="applications-legend-dot optimization-key-landscape-point" aria-hidden="true"></i>Global minimum</span>
+      {% when 'kl' %}
+        <span><i class="applications-legend-key optimization-key-primary" aria-hidden="true"></i>\(\mu=\mathcal N(m,\sigma^2)\)</span>
+        <span><i class="applications-legend-key optimization-key-secondary" aria-hidden="true"></i>\(\gamma=\mathcal N(0,1)\)</span>
+      {% when 'gibbs' %}
+        <span><i class="applications-legend-key optimization-key-secondary" aria-hidden="true"></i>Reference</span>
+        <span><i class="applications-legend-key optimization-key-primary" aria-hidden="true"></i>Gibbs</span>
+      {% when 'heat' %}
+        <span><i class="applications-legend-key optimization-key-secondary" aria-hidden="true"></i>Terminal weights</span>
+        <span><i class="applications-legend-key optimization-key-primary" aria-hidden="true"></i>Heat average</span>
+      {% when 'steering-lab' %}
+        <span><i class="applications-legend-dot optimization-key-target" aria-hidden="true"></i>Global minimum</span>
+        <span><i class="applications-legend-dot optimization-key-dot" aria-hidden="true"></i>Best endpoint</span>
+    {% endcase %}
+  {% endcapture %}
+  {% assign legend = legend | strip %}
+  {% if legend != '' %}<div class="applications-legend optimization-legend" role="group" aria-label="Graph legend">{{ legend }}</div>{% endif %}
+  {% if include.panel_title %}<div class="optimization-path-title">{{ include.panel_title }}</div>{% endif %}
+  <div class="optimization-plot" data-plot role="img" aria-label="{{ include.label | escape }}"></div>
+  {% if include.second_label %}
+    <div class="optimization-path-title">{{ include.second_title }}</div>
+    <div class="optimization-plot" data-second-plot role="img" aria-label="{{ include.second_label | escape }}"></div>
+  {% endif %}
+  {% if include.demo == 'random-paths' %}
+    <fieldset class="optimization-figure-choices">
+      <legend>Choose a steering option</legend>
+      <label><input type="radio" name="random-motion" value="free" checked><span>No steering</span></label>
+      <label><input type="radio" name="random-motion" value="left"><span>Steer left</span></label>
+      <label><input type="radio" name="random-motion" value="right"><span>Steer right</span></label>
+    </fieldset>
+  {% endif %}
+  {% if include.demo == 'flow' %}
+    {% include presentations/optimization-playback.html control='flow-time' name='gradient flow' max='5' %}
+  {% elsif include.playback %}
+    {% include presentations/optimization-playback.html control=include.playback name=include.playback_name max='1' %}
+  {% elsif include.control %}
+    <div class="optimization-controls">
+      <label for="{{ include.control }}">{{ include.control_label }}{% if include.symbol %} \({{ include.symbol }}\){% endif %}</label>
+      <output for="{{ include.control }}" data-readout></output>
+      <input id="{{ include.control }}" class="optimization-range" data-range{% if include.shared_eta %} data-shared-eta{% endif %} type="range" min="{{ include.min }}" max="{{ include.max }}" step="{{ include.step | default: 'any' }}" value="{{ include.value }}">
+      {% if include.demo == 'kl' %}
+        <label for="kl-spread">Spread \(\sigma\)</label>
+        <output for="kl-spread" data-readout></output>
+        <input id="kl-spread" class="optimization-range" data-range type="range" min="0.5" max="1.5" step="any" value="1">
+      {% endif %}
+      <output for="{{ include.control }}{% if include.demo == 'kl' %} kl-spread{% endif %}" data-detail></output>
+    </div>
+  {% elsif include.steps %}
+    <div class="optimization-step-controls" data-step-controls="{{ include.steps }}" role="group" aria-label="{{ include.step_label | default: 'Gradient descent steps' }}">
+      <div class="optimization-step-navigation">
+        <button type="button" class="optimization-icon-button" data-step-back aria-label="Previous step" title="Previous step" aria-disabled="true">{% include icon.html name='chevron-right' %}</button>
+        <output data-step-position>0 / {{ include.steps }}</output>
+        <button type="button" class="optimization-icon-button" data-step-next aria-label="Next step" title="Next step">{% include icon.html name='chevron-right' %}</button>
+      </div>
+      <label class="optimization-step-size">
+        <span aria-hidden="true">\(\eta\)</span>
+        <input id="{{ include.demo }}-step-size" class="optimization-range" data-step-size type="range" min="0.1" max="0.9" step="any" value="0.5" aria-label="Step size eta" title="Step size">
+        <output for="{{ include.demo }}-step-size" data-step-size-readout aria-live="off">0.50</output>
+      </label>
+    </div>
+  {% endif %}
+  {% if include.demo == 'heat' %}
+    <figcaption>Gibbs step size \(\eta=\)<output data-eta-value>4.00</output></figcaption>
+  {% endif %}
+  {% if include.demo == 'steering-lab' %}
+    <div class="optimization-lab-controls">
+      <label class="optimization-step-size" for="steering-lab-eta">
+        <span>\(\eta\)</span>
+        <input id="steering-lab-eta" class="optimization-range" data-shared-eta type="range" min="0.5" max="16.67" step="any" value="4" aria-label="Steering parameter eta">
+        <output for="steering-lab-eta" data-eta-value aria-live="off">4.00</output>
+      </label>
+      <button type="button" data-lab-resample>New paths</button>
+    </div>
+  {% endif %}
+</figure>
