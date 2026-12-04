@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="408" viewBox="0 0 1104 408" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Estimating area from an incomplete wall trace</title>
+  <desc id="figure-description">Three views of a synthetic L-shaped footprint. The first shows walls with gaps and stray marks. The second draws segments from seven exterior reference points to the center of one grid cell. Five segments cross the observed trace once and two cross zero times, so the vote labels the cell inside. The final view shades all forty cells classified as inside in this illustration.</desc>
+  <defs>
+    <pattern id="cell-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#d8e2d9" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="inside-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#83ae96" stroke-width="1.4"/>
+    </pattern>
+    <path id="footprint" d="M48 48H240V120H144V216H48Z"/>
+    <path id="wall-trace" d="M48 102V48H114M142 48H240V72M240 96V120H144V216H82M65 216H48V126"/>
+    <path id="stray-marks" d="M74 27H94M260 103H270M205 150H220M113 135H128M177 193V210"/>
+    <path id="odd-rays" d="M18 32L108 108M18 193L108 108M108 237V108M260 187L108 108M204 15L108 108"/>
+    <path id="even-rays" d="M18 108H108M272 82L108 108"/>
+  </defs>
+
+  <rect width="1104" height="408" rx="22" fill="#edf1e9"/>
+  <g fill="#fcfcf8" stroke="#d6e1d7" stroke-width="2">
+    <rect x="24" y="20" width="328" height="368" rx="16"/>
+    <rect x="388" y="20" width="328" height="368" rx="16"/>
+    <rect x="752" y="20" width="328" height="368" rx="16"/>
+  </g>
+  <g fill="none" stroke="#648475" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 207H380M373 200L380 207L373 214"/>
+    <path d="M724 207H744M737 200L744 207L737 214"/>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <g fill="#263e33" font-size="26" font-weight="650">
+      <text x="44" y="65">Wall trace</text>
+      <text x="408" y="65">Crossing votes</text>
+      <text x="772" y="65">Inside cells</text>
+    </g>
+  </g>
+
+  <g transform="translate(44 86)">
+    <rect width="288" height="248" rx="10" fill="#f2f5ef"/>
+    <rect width="288" height="248" rx="10" fill="url(#cell-grid)"/>
+    <use href="#stray-marks" fill="none" stroke="#936a3e" stroke-width="3" stroke-linecap="round"/>
+    <use href="#wall-trace" fill="none" stroke="#285b46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(408 86)">
+    <rect width="288" height="248" rx="10" fill="#f2f5ef"/>
+    <rect width="288" height="248" rx="10" fill="url(#cell-grid)"/>
+    <rect x="96" y="96" width="24" height="24" rx="3" fill="#c5decb" stroke="#7aa48a" stroke-width="1.5"/>
+    <use href="#odd-rays" fill="none" stroke="#387b58" stroke-width="2.6" stroke-linecap="round"/>
+    <use href="#even-rays" fill="none" stroke="#9f652d" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+    <use href="#stray-marks" fill="none" stroke="#936a3e" opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+    <use href="#wall-trace" fill="none" stroke="#456756" opacity=".72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#387b58" stroke="#fcfcf8" stroke-width="1.8">
+      <circle cx="18" cy="32" r="6"/>
+      <circle cx="18" cy="193" r="6"/>
+      <circle cx="108" cy="237" r="6"/>
+      <circle cx="260" cy="187" r="6"/>
+      <circle cx="204" cy="15" r="6"/>
+    </g>
+    <g fill="#9f652d" stroke="#fcfcf8" stroke-width="1.8">
+      <circle cx="18" cy="108" r="6"/>
+      <circle cx="272" cy="82" r="6"/>
+    </g>
+    <g fill="#fcfcf8" stroke="#387b58" stroke-width="1.8">
+      <circle cx="48" cy="57.333" r="3.4"/>
+      <circle cx="48" cy="164.667" r="3.4"/>
+      <circle cx="108" cy="216" r="3.4"/>
+      <circle cx="144" cy="126.711" r="3.4"/>
+      <circle cx="169.935" cy="48" r="3.4"/>
+    </g>
+    <circle cx="108" cy="108" r="5.5" fill="#243e33" stroke="#fcfcf8" stroke-width="1.8"/>
+  </g>
+
+  <g transform="translate(772 86)">
+    <rect width="288" height="248" rx="10" fill="#f2f5ef"/>
+    <rect width="288" height="248" rx="10" fill="url(#cell-grid)"/>
+    <use href="#footprint" fill="#cee3d3"/>
+    <rect x="96" y="96" width="24" height="24" fill="#99c1a7"/>
+    <use href="#footprint" fill="url(#inside-grid)" stroke="#285b46" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="108" cy="108" r="5" fill="#243e33" stroke="#fcfcf8" stroke-width="1.6"/>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="570">
+    <text x="188" y="367" text-anchor="middle" fill="#58645c">Gaps and stray marks</text>
+    <circle cx="478" cy="360" r="5" fill="#387b58"/>
+    <text x="490" y="367" fill="#285b46">5 odd</text>
+    <circle cx="562" cy="360" r="5" fill="#9f652d"/>
+    <text x="574" y="367" fill="#80521f">2 even</text>
+    <text x="916" y="367" text-anchor="middle" fill="#285b46">40 inside cells</text>
+  </g>
+</svg>

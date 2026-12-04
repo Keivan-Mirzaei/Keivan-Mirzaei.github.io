@@ -19,7 +19,16 @@ description: My research interests include stochastic analysis, probability theo
     {% endfor %}
   </section>
   {% endif %}
-  {% assign other_work = site.research | where_exp: 'project', 'project.kind != "Paper"' %}
+  {% assign industry_projects = site.research | where: 'kind', 'Industry project' %}
+  {% if industry_projects.size > 0 %}
+  <section aria-labelledby="research-industry">
+    <div class="section-heading"><h2 id="research-industry">Industrial research</h2></div>
+    {% for project in industry_projects %}
+      {% include research-card.html project=project level=3 %}
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% assign other_work = site.research | where_exp: 'project', 'project.kind != "Paper"' | where_exp: 'project', 'project.kind != "Industry project"' %}
   {% if other_work.size > 0 %}
   <section aria-labelledby="research-work">
     <div class="section-heading"><h2 id="research-work">Thesis &amp; other research</h2></div>

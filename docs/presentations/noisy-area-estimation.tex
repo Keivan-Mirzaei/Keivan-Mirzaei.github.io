@@ -1,0 +1,320 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{pine}{HTML}{1B4739}
+\definecolor{teal}{HTML}{236952}
+\definecolor{mint}{HTML}{EAF2EC}
+\definecolor{paper}{HTML}{FAFBF8}
+\definecolor{ink}{HTML}{182E29}
+\definecolor{muted}{HTML}{53665E}
+\definecolor{linegray}{HTML}{BECFC4}
+\definecolor{ochre}{HTML}{955817}
+\definecolor{sand}{HTML}{FAEFE0}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=pine,bg=paper}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{footer}{fg=muted,bg=paper}
+\setbeamerfont{footer}{size=\scriptsize}
+\setbeamertemplate{frametitle}{\vspace{.18cm}\insertframetitle\par\vspace{.13cm}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.7ex,dp=1.6ex,leftskip=9mm,rightskip=9mm]{footer}%
+    \usebeamerfont{footer}\insertshorttitle\hfill\insertframenumber
+  \end{beamercolorbox}%
+}
+\setbeamercolor{callout}{fg=pine,bg=mint}
+\setbeamercolor{warning}{fg=ochre,bg=sand}
+\newcommand{\callout}[1]{%
+  \begin{beamercolorbox}[sep=2.3mm,wd=\linewidth]{callout}#1\end{beamercolorbox}}
+\newcommand{\warning}[1]{%
+  \begin{beamercolorbox}[sep=2.3mm,wd=\linewidth]{warning}#1\end{beamercolorbox}}
+\newcommand{\creditlink}[2]{{\color{teal}\href{#1}{\underline{#2}}}}
+\newcommand{\captiontext}[1]{{\small\color{muted}#1\par}}
+\newcommand{\outline}{(0,0)--(4,0)--(4,4)--(8,4)--(8,7)--(0,7)--cycle}
+\newcommand{\noisywalls}{%
+  \draw[wall] (1.42,0)--(4,0)--(4,4)--(8,4)--(8,5) (8,6)--(8,7)--(3.92,7)
+    (2.75,7)--(0,7)--(0,4.75) (0,3.75)--(0,0)--(.71,0);
+  \draw[debris] (1.083,7.875)--(1.917,7.875) (8.833,4.708)--(9.25,4.708)
+    (6.542,2.75)--(7.167,2.75) (2.708,3.375)--(3.333,3.375)
+    (5.375,.958)--(5.375,.25);
+}
+\newcommand{\draftplan}{%
+  \fill[mint] \outline;
+  \draw[wall] \outline;
+  \draw[partition] (0,2.6)--(1.64,2.6) (2.6,2.6)--(4,2.6)
+    (0,5.15)--(2.95,5.15) (3.95,5.15)--(8,5.15)
+    (4.05,5.15)--(4.05,7) (5.9,5.15)--(5.9,7);
+  \draw[detail] (1.64,2.6)--(1.64,3.49) arc[start angle=90,end angle=0,radius=.89]
+    (2.95,5.15)--(2.95,6.06) arc[start angle=90,end angle=0,radius=.91];
+  \draw[detail] (.48,.45) rectangle (2.22,1.45)
+    (5.18,5.63) rectangle (5.55,6.52)
+    (6.48,5.86) rectangle (7.58,6.55)
+    (.6,5.62) rectangle (2.27,6.55)
+    (1.03,3.32) rectangle (2.74,4.38);
+  \draw[detail] (.48,.8)--(2.22,.8) (.82,5.62)--(.82,6.55) (1.5,5.62)--(1.5,6.55);
+  \draw[detail] (.12,-.52)--(.12,-.92) (7.88,3.55)--(7.88,3.19);
+}
+\tikzset{
+  wall/.style={pine,line width=1.75pt,line cap=round,line join=round},
+  partition/.style={teal,line width=.85pt,line cap=round},
+  detail/.style={muted!65,line width=.45pt},
+  debris/.style={ochre!70,line width=.8pt,line cap=round},
+  odd/.style={teal,line width=.9pt},
+  even/.style={ochre,line width=.9pt,dash pattern=on 2.4pt off 2pt},
+  flowarrow/.style={muted,-{Latex[length=2mm]},line width=.65pt},
+  outside/.style={circle,draw=muted,fill=paper,inner sep=1.2pt,line width=.65pt},
+  sample/.style={circle,fill=pine,inner sep=1.9pt},
+  crossing/.style={circle,draw=teal,fill=paper,inner sep=1.5pt,line width=.85pt}
+}
+
+\title[Building area from noisy floor plans]{Estimating building area from noisy floor plans}
+\author{Keivan Mirzaei}
+\date{Math to Power Industry, 2024}
+
+\begin{document}
+\begin{frame}[plain]
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      {\color{teal}\small\bfseries Math to Power Industry \textperiodcentered\ 2024\par}
+      \vspace{.33cm}
+      {\fontsize{28}{30}\selectfont\bfseries\color{pine}
+        Estimating building area from noisy floor plans\par}
+      \vspace{.35cm}
+      Keivan Mirzaei\par
+      {\small\color{muted}Industry partner CompliLogic\par}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \centering
+      \begin{tikzpicture}[x=.66cm,y=.66cm]
+        \fill[mint,rounded corners=4mm] (-.72,-.73) rectangle (8.8,7.73);
+        \draw[linegray!70,line width=.3pt,step=.66cm] (0,0) grid (8,7);
+        \draftplan
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Read the footprint from the exterior walls}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.42\textwidth}
+      The input is a set of floor plans for the levels above grade. Each plan mixes exterior walls with doors, interior walls, and annotations.
+      \vspace{.32cm}
+
+      We align the plans using common landmarks and use a grid with a known physical spacing. This lets us estimate and compare the footprint of each level.
+    \end{column}
+    \begin{column}{.53\textwidth}
+      \centering
+      \begin{tikzpicture}[x=.37cm,y=.37cm]
+        \begin{scope}[shift={(1.2,1.2)}]
+          \draw[linegray,line width=1.2pt,fill=paper]
+            (0,0)--(6,0)--(6,4)--(8,4)--(8,7)--(0,7)--cycle;
+        \end{scope}
+        \begin{scope}[shift={(.6,.6)}]
+          \draw[muted!70,line width=1.2pt,fill=paper]
+            (0,0)--(5,0)--(5,4)--(8,4)--(8,7)--(0,7)--cycle;
+        \end{scope}
+        \draftplan
+        \draw[flowarrow] (8.58,7.92)--(9.48,7.92) node[right,font=\small,text=pine]{Upper level};
+        \draw[flowarrow] (4.1,1.4)--(9.45,1.4) node[right,font=\small,text=pine]{Lower level};
+      \end{tikzpicture}\par\medskip
+      \captiontext{Illustrative floor plans aligned to a common reference.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Filter the drawing for exterior walls}
+  \centering
+  \begin{tikzpicture}[x=.46cm,y=.46cm]
+    \begin{scope}
+      \draftplan
+      \node[below,font=\small\bfseries,text=pine] at (4,-.66) {Original drawing};
+    \end{scope}
+    \draw[pine,-{Latex[length=2.7mm]},line width=.95pt] (9,3.5)--(11.1,3.5);
+    \begin{scope}[shift={(12.1,0)}]
+      \noisywalls
+      \node[below,font=\small\bfseries,text=pine] at (4,-.66) {Retained strokes};
+    \end{scope}
+  \end{tikzpicture}
+  \vspace{.28cm}
+
+  \begin{minipage}{.83\textwidth}
+    Average each pixel with its neighbors, then keep pixels in dense, dark regions. This preserves bold walls and suppresses many thin marks.
+    \vspace{.12cm}
+
+    {\small\color{muted}The resulting outline can still have gaps and stray marks.}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{A clean outline takes one crossing test}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.54\textwidth}
+      \centering
+      \begin{tikzpicture}[x=.62cm,y=.62cm]
+        \fill[mint] \outline;
+        \draw[wall] \outline;
+        \draw[odd] (-1.1,4.55)--(2.5,5.8);
+        \draw[even] (-1.1,4.55)--(9.1,4.55);
+        \node[outside,label={[text=muted,font=\small]below left:$R$}] at (-1.1,4.55) {};
+        \node[sample,label={[text=pine,font=\small]right:$P$}] at (2.5,5.8) {};
+        \node[outside,label={[text=muted,font=\small]right:$Q$}] at (9.1,4.55) {};
+        \node[crossing] at (0,4.93) {};
+        \node[crossing,draw=ochre] at (0,4.55) {};
+        \node[crossing,draw=ochre] at (8,4.55) {};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.40\textwidth}
+      Draw a segment from a known exterior point $R$ to the cell center. Each crossing of a closed wall switches between inside and outside.
+      \vspace{.3cm}
+
+      \callout{\textbf{Odd} means inside. The path to $P$ crosses once.}
+      \vspace{.13cm}
+
+      \warning{\textbf{Even} means outside. The path to $Q$ crosses twice.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A gap can flip a vote}
+  \centering
+  \begin{tikzpicture}[x=.5cm,y=.5cm]
+    \begin{scope}
+      \fill[mint] \outline;
+      \draw[wall] \outline;
+      \draw[odd] (-1.25,4.5)--(2.5,4.5);
+      \node[outside] at (-1.25,4.5) {};
+      \node[sample] at (2.5,4.5) {};
+      \node[crossing] at (0,4.5) {};
+      \node[below,text=teal,font=\small\bfseries] at (3.5,-.45) {1 crossing \textperiodcentered\ Inside};
+    \end{scope}
+    \begin{scope}[shift={(11.5,0)}]
+      \noisywalls
+      \draw[even] (-1.25,4.5)--(2.5,4.5);
+      \node[outside] at (-1.25,4.5) {};
+      \node[sample] at (2.5,4.5) {};
+      \node[below,text=ochre,font=\small\bfseries] at (3.5,-.45) {0 crossings \textperiodcentered\ Outside};
+    \end{scope}
+  \end{tikzpicture}
+  \vspace{.29cm}
+
+  The same segment reaches the same cell. When it passes through a gap, the wall crossing disappears and the parity test misclassifies the cell.
+\end{frame}
+
+\begin{frame}{Several directions vote on each cell}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.55\textwidth}
+      \centering
+      \begin{tikzpicture}[x=.63cm,y=.56cm]
+        \noisywalls
+        \coordinate (samplepoint) at (2.5,4.5);
+        \foreach \position in {(-1.25,7.667),(-1.25,.958),(2.5,-.875),(8.833,1.208),(6.5,8.375)} {
+          \draw[odd] \position--(samplepoint);
+          \node[outside,draw=teal] at \position {};
+        }
+        \foreach \position in {(-1.25,4.5),(9.333,5.583)} {
+          \draw[even] \position--(samplepoint);
+          \node[outside,draw=ochre] at \position {};
+        }
+        \foreach \position in {(0,6.611),(0,2.139),(2.5,0),(4,3.72),(5.081,7)} {
+          \node[crossing] at \position {};
+        }
+        \node[sample,label={[text=pine,font=\small]above right:$P$}] at (samplepoint) {};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.39\textwidth}
+      Run the crossing test from several known exterior points. Each segment casts one vote for inside or outside.
+      \vspace{.35cm}
+
+      \callout{\textbf{5 odd} votes for inside}
+      \vspace{.13cm}
+
+      \warning{\textbf{2 even} votes for outside}
+      \vspace{.25cm}
+
+      The majority classifies $P$ as \textbf{inside}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Count the inside cells to estimate area}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.45\textwidth}
+      Give each square grid cell a side length $h$ in physical units. Classify its center using the majority vote.
+      \vspace{.18cm}
+
+      \callout{\centering $\displaystyle\widehat A=h^2\,N_{\mathrm{inside}}$\par}
+      \vspace{.2cm}
+
+      In this synthetic example, 40 cells vote inside, giving an area estimate of $40h^2$.
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \centering
+      \begin{tikzpicture}[x=.49cm,y=.49cm]
+        \fill[mint] \outline;
+        \draw[linegray,line width=.45pt,step=.49cm] (-2,-1) grid (10,9);
+        \noisywalls
+        \foreach \x in {0,...,3}{\foreach \y in {0,...,6}{
+          \fill[teal,opacity=.72] (\x+.5,\y+.5) circle[radius=1.25pt];
+        }}
+        \foreach \x in {4,...,7}{\foreach \y in {4,...,6}{
+          \fill[teal,opacity=.72] (\x+.5,\y+.5) circle[radius=1.25pt];
+        }}
+        \draw[muted,{Latex[length=1.25mm]}-{Latex[length=1.25mm]}] (7,-1.55)--(8,-1.55)
+          node[midway,below,font=\small] {$h$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Project outcome}
+  \callout{The combinatorial method gave highly accurate area estimates on noisy floor plans in the project.}
+  \vspace{.33cm}
+
+  The majority vote makes the area estimate less sensitive to individual gaps and stray marks. Scaling the grid to physical units turns those votes into a floor-area estimate.
+  \vspace{.4cm}
+
+  \textbf{Math to Power Industry Student Stipend Award}\par
+  Keivan Mirzaei, 2024
+  \vspace{.31cm}
+
+  {\small\color{muted}Joint work with Mathew Lewis, Ashna Wright, and Akina Kuperus. Industry partner CompliLogic.\par}
+  \vspace{.14cm}
+
+  {\small
+    \creditlink{https://m2pi.ca/project/2024/compilogic/}{Project record}
+    \hspace{.36cm}
+    \creditlink{https://science.ucalgary.ca/mathematics-statistics/about/history/eric-milner-biography/scholarship-and-prizes-2026}{Award record}
+  }
+\end{frame}
+
+\begin{frame}{When a radial method fits}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.44\textwidth}
+      The project also explored estimating a boundary radius $r(\theta)$ in each direction, interpolating gaps and smoothing the resulting profile.
+      \vspace{.32cm}
+
+      A single radial profile needs a center from which every wall point is visible. The example has such a center. Some floor plans have no such point.
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \centering
+      \begin{tikzpicture}[x=.55cm,y=.55cm]
+        \fill[mint] \outline;
+        \draw[wall] \outline;
+        \coordinate (centerpoint) at (2.15,5.1);
+        \foreach \position in {(0,3.8),(0,6.4),(2.05,7),(4.15,7),(6.75,7),(8,5.8),(6.45,4),(4,2.85),(3.15,0),(.9,0)} {
+          \draw[teal!56,line width=.6pt] (centerpoint)--\position;
+        }
+        \draw[odd,-{Latex[length=2mm]}] (centerpoint)--(7.05,7)
+          node[pos=.79,above,font=\small,text=teal] {$r(\theta)$};
+        \node[sample] at (centerpoint) {};
+      \end{tikzpicture}\par\medskip
+      \captiontext{One outward wall crossing per direction from the marked center.}
+    \end{column}
+  \end{columns}
+\end{frame}
+\end{document}
