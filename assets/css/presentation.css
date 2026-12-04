@@ -132,26 +132,30 @@
   bottom: var(--presentation-bottom);
   z-index: 4;
 }
-.presentation-slide-dock {
-  left: var(--presentation-corner);
+.presentation-slide-dock { left: var(--presentation-corner); }
+.presentation-slide-dock, .presentation-slide-controls, .presentation-navigation-buttons {
   display: flex;
   align-items: center;
-  gap: 4px;
-}
-.presentation-navigation-buttons {
-  display: flex;
   gap: 4px;
 }
 .presentation-navigation-buttons button, .presentation-back-link {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: 24px;
   color: var(--ink);
   background: var(--paper);
+}
+.presentation-navigation-buttons button { padding: 0; }
+.presentation-back-link {
+  display: inline-flex;
+  gap: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
 }
 .presentation-navigation-buttons [data-slide-back] .icon, .presentation-back-link .icon { transform: rotate(180deg); }
 .presentation-navigation-buttons button:disabled { opacity: .4; cursor: default; }
@@ -159,9 +163,9 @@
 @media (hover: hover) {
   :is(.presentation-navigation-buttons button:not(:disabled), .presentation-back-link):hover { background: var(--sidebar); color: var(--green); }
 }
-@media (max-width: 360px) {
+@media (max-width: 460px) {
   [data-compact-presentation] .presentation-slide { padding-bottom: calc(102px + var(--presentation-bottom)); }
-  .presentation-back-link { position: absolute; bottom: calc(100% + 4px); }
+  .presentation-slide-dock { flex-direction: column; align-items: flex-start; }
 }
 .presentation-lecture-timer {
   right: var(--presentation-corner);
