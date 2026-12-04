@@ -20,13 +20,12 @@
       </button>
     </div>
     <nav class="presentation-slide-menu" id="presentation-slide-menu" data-slide-menu popover aria-label="Slide navigation">
-      <select data-slide-select aria-label="Jump to slide"></select>
-      <div class="presentation-step-buttons">
-        <button type="button" data-slide-back>Previous</button>
-        <button type="button" data-slide-next>Next</button>
+      <div class="presentation-outline-header">
+        <h2>Jump to slide</h2>
+        <span data-slide-count></span>
       </div>
+      <div class="presentation-slide-outline" data-slide-outline role="region" aria-label="Slides by chapter" tabindex="0"></div>
       {% if page.theme_previews %}{% include presentations/theme-picker.html %}{% endif %}
-      <a href="{{ '/presentations/' | relative_url }}">All presentations</a>
     </nav>
   </div>
 </div>
