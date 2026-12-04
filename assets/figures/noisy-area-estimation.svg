@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1104" height="408" viewBox="0 0 1104 408" role="img" aria-labelledby="figure-title figure-description">
   <title id="figure-title">Estimating area from an incomplete wall trace</title>
-  <desc id="figure-description">Three views of a synthetic L-shaped footprint. The first shows walls with gaps and stray marks. The second draws segments from seven exterior reference points to the center of one grid cell. Five segments cross the observed trace once and two cross zero times, so the vote labels the cell inside. The final view shades all forty cells classified as inside in this illustration.</desc>
+  <desc id="figure-description">Three views of a synthetic L-shaped footprint. The first shows walls with gaps, a stray dimension line, and fragments of other drawing marks. The second draws segments from seven exterior reference points to the center of one grid cell. Five segments cross the observed trace once and two cross zero times, so the vote labels the cell inside. The final view shades all forty cells classified as inside in this illustration.</desc>
   <defs>
     <pattern id="cell-grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0H0V24" fill="none" stroke="#d8e2d9" stroke-width="1.3"/>
@@ -10,7 +10,12 @@
     </pattern>
     <path id="footprint" d="M48 48H240V120H144V216H48Z"/>
     <path id="wall-trace" d="M48 102V48H114M142 48H240V72M240 96V120H144V216H82M65 216H48V126"/>
-    <path id="stray-marks" d="M74 27H94M260 103H270M205 150H220M113 135H128M177 193V210"/>
+    <path id="stray-marks" fill="none" stroke="#936a3e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="
+      M66 27H99 M70 31L77 23 M89 31L96 23
+      M255 112L262 104H271
+      M201 150L209 142 M207 153L218 142 M217 153L223 147
+      M114 132L120 136H129
+      M180 188H171V200 M171 207V212"/>
     <path id="odd-rays" d="M18 32L108 108M18 193L108 108M108 237V108M260 187L108 108M204 15L108 108"/>
     <path id="even-rays" d="M18 108H108M272 82L108 108"/>
   </defs>
@@ -37,7 +42,7 @@
   <g transform="translate(44 86)">
     <rect width="288" height="248" rx="10" fill="#f2f5ef"/>
     <rect width="288" height="248" rx="10" fill="url(#cell-grid)"/>
-    <use href="#stray-marks" fill="none" stroke="#936a3e" stroke-width="3" stroke-linecap="round"/>
+    <use href="#stray-marks"/>
     <use href="#wall-trace" fill="none" stroke="#285b46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
@@ -47,7 +52,7 @@
     <rect x="96" y="96" width="24" height="24" rx="3" fill="#c5decb" stroke="#7aa48a" stroke-width="1.5"/>
     <use href="#odd-rays" fill="none" stroke="#387b58" stroke-width="2.6" stroke-linecap="round"/>
     <use href="#even-rays" fill="none" stroke="#9f652d" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 5"/>
-    <use href="#stray-marks" fill="none" stroke="#936a3e" opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+    <use href="#stray-marks" opacity=".72"/>
     <use href="#wall-trace" fill="none" stroke="#456756" opacity=".72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <g fill="#387b58" stroke="#fcfcf8" stroke-width="1.8">
       <circle cx="18" cy="32" r="6"/>
