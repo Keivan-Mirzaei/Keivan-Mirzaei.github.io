@@ -142,7 +142,7 @@
   display: flex;
   gap: 4px;
 }
-.presentation-navigation-buttons button {
+.presentation-navigation-buttons button, .presentation-back-link {
   display: grid;
   place-items: center;
   width: 44px;
@@ -153,11 +153,15 @@
   color: var(--ink);
   background: var(--paper);
 }
-.presentation-navigation-buttons [data-slide-back] .icon { transform: rotate(180deg); }
+.presentation-navigation-buttons [data-slide-back] .icon, .presentation-back-link .icon { transform: rotate(180deg); }
 .presentation-navigation-buttons button:disabled { opacity: .4; cursor: default; }
-.presentation-navigation-buttons button:active:not(:disabled) { background: var(--sidebar); }
+:is(.presentation-navigation-buttons button:not(:disabled), .presentation-back-link):active { background: var(--sidebar); }
 @media (hover: hover) {
-  .presentation-navigation-buttons button:hover:not(:disabled) { background: var(--sidebar); color: var(--green); }
+  :is(.presentation-navigation-buttons button:not(:disabled), .presentation-back-link):hover { background: var(--sidebar); color: var(--green); }
+}
+@media (max-width: 360px) {
+  [data-compact-presentation] .presentation-slide { padding-bottom: calc(102px + var(--presentation-bottom)); }
+  .presentation-back-link { position: absolute; bottom: calc(100% + 4px); }
 }
 .presentation-lecture-timer {
   right: var(--presentation-corner);
