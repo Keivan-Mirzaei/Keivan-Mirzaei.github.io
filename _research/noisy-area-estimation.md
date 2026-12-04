@@ -6,8 +6,6 @@ institution: "CompliLogic · Math to Power Industry"
 year: 2024
 tags: [computational geometry, combinatorics, image processing, floor plans]
 links:
-  - label: Beamer slides
-    url: /assets/presentations/noisy-area-estimation.pdf
   - label: M2PI project
     url: https://m2pi.ca/project/2024/compilogic/
 ---
