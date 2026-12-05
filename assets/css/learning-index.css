@@ -2,7 +2,7 @@
 .learning-home .course { display: block; align-self: start; overflow: hidden; background: #f1f3ec; border-radius: 8px; text-decoration: none; }
 .learning-home .course:hover { color: inherit; background: #edf1e7; }
 .learning-home-thumbnail { height: 170px; display: grid; place-items: center; background: #e9eee2; }
-.learning-home-thumbnail svg { width: 210px; height: 135px; fill: none; stroke: var(--green); stroke-width: 1.5; }
+.learning-home-thumbnail svg { fill: none; stroke: var(--green); stroke-width: 1.5; }
 .learning-home .course h2 { padding: 23px; margin: 0; text-align: center; font: 400 25px/1.25 var(--serif); }
 @media(max-width:1000px) { .learning-home-courses { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .learning-home-courses { grid-template-columns: 1fr; } }

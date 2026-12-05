@@ -20,6 +20,8 @@ A Jekyll website for mathematical problems, explorations, research, puzzles, and
 
 The [directory map](docs/site-map.md) explains the remaining folders and shared code. The [writing guide](docs/writing.md) has copyable examples. The [design standards](docs/element-standards.md) collect the writing, artwork, and interaction conventions.
 
+Use the interactive web deck with the axis-free path comparison on slide 7 as the current version of “One Optimization Problem, Several Ways to See It” for the Eric Milner Prize Lecture. Use the shared `my-next-talk(2).pdf` as the reference for the mathematical presentation. [Lecture source](_presentations/one-optimization-problem.html)
+
 ## Preview
 
 Install Ruby 3.3 or newer and Bundler, then run from this folder:
