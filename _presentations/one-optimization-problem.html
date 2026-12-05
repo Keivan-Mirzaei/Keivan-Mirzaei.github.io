@@ -1,6 +1,6 @@
 ---
 title: One Optimization Problem, Several Ways to See It
-description: A lecture on optimization through gradient flow, proximal points, stochastic control, and Nash equilibrium.
+description: A lecture on optimization through gradient flow, proximal points, and stochastic control.
 event: Eric Milner’s Prize Lecture
 event_date: 2026-12-03
 image: /assets/images/exploration-thumbnails/optimization-landscape.svg
@@ -28,8 +28,8 @@ script: /assets/js/presentation-optimization.js
   <div class="presentation-slide optimization-slide optimization-intro">
     <div class="presentation-copy">
       <h2>The optimization problem</h2>
-      <p>We usually call \(G\colon\mathbb R^d\to\mathbb R\) the <strong>cost function</strong>. Assuming it attains a minimum, solve</p>
       <p class="presentation-math">\[\min_{x\in\mathbb R^d}G(x).\]</p>
+      <p>The function \(G\colon\mathbb R^d\to\mathbb R\) is usually called the <strong>cost function</strong>. We assume it attains a minimum.</p>
       <p><button type="button" class="optimization-guide" data-minimum-guide="input" aria-pressed="false" aria-controls="minimum-graph">A minimizer</button> is an input that gives the lowest value.</p>
       <p class="presentation-math">\[x_*\in\operatorname*{arg\,min}_{x\in\mathbb R^d}G(x).\]</p>
       <p><button type="button" class="optimization-guide" data-minimum-guide="value" aria-pressed="false" aria-controls="minimum-graph">The minimum value</button> is the height \(G(x_*)\) at that input.</p>
@@ -579,23 +579,6 @@ script: /assets/js/presentation-optimization.js
     {% include presentations/optimization-figure.html demo='steering-lab'
       label='The two-valley landscape and the Gibbs endpoint density above twelve particle paths. Time moves upward to the density baseline. At the end, a marker highlights the lowest-cost endpoint.'
       playback='steering-lab-time' playback_name='steered particles' %}
-  </div>
-</section>
-
-<section id="nash" data-chapter="Two-player Nash equilibrium">
-  <div class="presentation-slide optimization-text-slide optimization-intro">
-    <div class="presentation-copy">
-      <h2>The Nash equilibrium problem</h2>
-      <p>Two players each minimize their own cost. Player 1 steers \(X_t\) with \(u_1\) and pays endpoint cost \(G_1(X_1,Y_1)\). Player 2 steers \(Y_t\) with \(u_2\) and pays endpoint cost \(G_2(X_1,Y_1)\).</p>
-      <p class="presentation-math">\[
-        \begin{cases}
-          dX_t=u_1(t,X_t,Y_t)\,dt+dW_t^1,\\
-          dY_t=u_2(t,X_t,Y_t)\,dt+dW_t^2.
-        \end{cases}
-      \]</p>
-      <p>Each steering rule uses both current positions, so we solve the equations together. At a <strong>Nash equilibrium</strong>, neither player can lower their cost by changing their choice alone.</p>
-      <p class="optimization-credit">Joint work with Jinniao Qiu and Adam Smyl, <cite>Stochastic Control Methods for Two-Player Nash Equilibrium</cite>.</p>
-    </div>
   </div>
 </section>
 
