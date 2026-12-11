@@ -7,7 +7,7 @@
   chrome_url: https://chromewebstore.google.com/detail/laser-pointer/hgpmmkcigobpphhedjgnfighlhohicae
   firefox_url: https://addons.mozilla.org/en-CA/firefox/addon/laser-pointer/
   edge_url: https://microsoftedge.microsoft.com/addons/detail/laser-pointer/jchjghiccoilojlbgnoipkcilebppjbl
-  price: "US$0.99"
+  price: Free
   image: /assets/images/applications/laser-pointer.svg
   image_alt: A graphite ring with a red laser point on a pale square.
   platforms:
@@ -23,14 +23,14 @@
       note: For Microsoft Edge on macOS, Windows, and Linux.
     - id: safari
       name: Safari (macOS & iPadOS)
-      subtitle: Universal native app bundle
+      subtitle: Safari extension for Mac and iPad
       status: coming-soon
       status_label: Coming soon
-      price: "US$0.99"
-      price_note: One-time universal purchase
+      price: Free
+      price_note: Free download
       store_label: View on the App Store
       url:
-      note: One purchase for Mac and iPad. Requires macOS 12+ with Safari 17.5+, or iPadOS 17.5+ with Apple Pencil.
+      note: Requires macOS 14 or later with Safari 17.5 or later, or iPadOS 17.5 or later with a compatible Apple Pencil.
     - id: chrome
       name: Google Chrome
       subtitle: Desktop browser extension
