@@ -22,7 +22,7 @@
   padding-inline-start: clamp(14px, 3vw, 38px);
   border-inline-start: 5px solid var(--lecture-curve);
 }
-[data-lecture-theme="research"] .optimization-cover h1 {
+[data-lecture-theme="research"] .optimization-cover :is(h1, :where(h2.presentation-closing-heading)) {
   font-size: clamp(32px, 5.5vw, 78px);
   font-weight: 650;
 }
@@ -70,7 +70,7 @@
     var(--paper);
 }
 [data-lecture-theme="blackboard"] .optimization-intro h2,
-[data-lecture-theme="blackboard"] .optimization-cover h1 {
+[data-lecture-theme="blackboard"] .optimization-cover :is(h1, :where(h2.presentation-closing-heading)) {
   font-family: "Chalkboard SE", var(--serif);
 }
 [data-lecture-theme="blackboard"] .presentation-controls [data-slide-next]:not(:disabled) { color: var(--paper); }
@@ -142,7 +142,7 @@
   --lecture-panel: #f5efeb;
 }
 [data-lecture-theme="print"] .optimization-intro h2,
-[data-lecture-theme="print"] .optimization-cover h1 { color: var(--ink); }
+[data-lecture-theme="print"] .optimization-cover :is(h1, :where(h2.presentation-closing-heading)) { color: var(--ink); }
 [data-lecture-theme="print"] .optimization-cover .optimization-event { color: var(--lecture-accent); }
 [data-lecture-theme="print"] .optimization-cover .presentation-copy {
   border-block-start: 3px solid var(--ink);
@@ -194,7 +194,7 @@
   --lecture-accent: #fff0bc;
   --muted: #eee9ff;
 }
-[data-lecture-theme="color-block"] .optimization-cover h1 { font-weight: 750; }
+[data-lecture-theme="color-block"] .optimization-cover :is(h1, :where(h2.presentation-closing-heading)) { font-weight: 750; }
 
 [data-lecture-theme="classic-beamer"] {
   --paper: #fff;
@@ -214,7 +214,7 @@
   --lecture-legend: #edf1e9;
 }
 [data-lecture-theme="classic-beamer"] .optimization-intro h2,
-[data-lecture-theme="classic-beamer"] .optimization-cover h1 {
+[data-lecture-theme="classic-beamer"] .optimization-cover :is(h1, :where(h2.presentation-closing-heading)) {
   padding: .28em .42em;
   background: var(--lecture-accent);
   color: #fff;
@@ -223,7 +223,7 @@
 [data-lecture-theme="classic-beamer"] :is(.optimization-slide, .optimization-text-slide) h2 {
   font-size: clamp(25px, 2.9vw, 43px);
 }
-[data-lecture-theme="classic-beamer"] .optimization-cover .presentation-copy h1 {
+[data-lecture-theme="classic-beamer"] .optimization-cover .presentation-copy :is(h1, :where(h2.presentation-closing-heading)) {
   font-size: clamp(27px, 4.75vw, 67px);
 }
 
@@ -244,7 +244,7 @@
   --lecture-panel: #f2f4f6;
 }
 [data-lecture-theme="plain-white"] .optimization-intro h2,
-[data-lecture-theme="plain-white"] .optimization-cover h1 { font-weight: 650; }
+[data-lecture-theme="plain-white"] .optimization-cover :is(h1, :where(h2.presentation-closing-heading)) { font-weight: 650; }
 [data-lecture-theme="plain-white"] .optimization-guide { color: var(--green); }
 
 [data-lecture-theme="simple-dark"] {
@@ -265,7 +265,7 @@
   --lecture-panel: #262a30;
 }
 [data-lecture-theme="simple-dark"] .optimization-intro h2,
-[data-lecture-theme="simple-dark"] .optimization-cover h1 { font-weight: 600; }
+[data-lecture-theme="simple-dark"] .optimization-cover :is(h1, :where(h2.presentation-closing-heading)) { font-weight: 600; }
 [data-lecture-theme="simple-dark"] .presentation-controls [data-slide-next]:not(:disabled) { color: var(--paper); }
 
 @media (max-width: 720px) {
