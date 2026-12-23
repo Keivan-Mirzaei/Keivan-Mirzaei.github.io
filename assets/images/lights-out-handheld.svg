@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" role="img" aria-label="Lights Out handheld game">
+<defs>
+<linearGradient id="case" x2="1" y2="1"><stop stop-color="#f5f3ef"/><stop offset=".52" stop-color="#c7c6ca"/><stop offset="1" stop-color="#92929c"/></linearGradient>
+<linearGradient id="dim" x2="0" y2="1"><stop stop-color="#9690aa"/><stop offset="1" stop-color="#514a68"/></linearGradient>
+<radialGradient id="lit"><stop stop-color="#ff9dd0"/><stop offset=".53" stop-color="#f22d83"/><stop offset="1" stop-color="#a70a58"/></radialGradient>
+<g id="off"><rect width="32" height="32" rx="3" fill="#34313f"/><rect x="2" y="2" width="28" height="27" rx="2" fill="url(#dim)" stroke="#b6b2be"/><path d="M4 5h24" stroke="#ddd9e2" opacity=".55"/></g>
+<g id="on"><rect width="32" height="32" rx="3" fill="#34313f"/><rect x="2" y="2" width="28" height="27" rx="2" fill="url(#lit)" stroke="#ed86ad"/><path d="M4 5h24" stroke="#ffd5e8" opacity=".7"/></g>
+</defs>
+<path d="M20 18 Q20 7 34 7 H186 Q200 7 200 18 V267 Q200 282 185 286 Q111 298 35 286 Q20 283 20 267 Z" fill="#55545d"/>
+<path d="M23 15 Q23 5 36 5 H184 Q197 5 197 15 V265 Q197 278 184 282 Q110 293 36 282 Q23 279 23 265 Z" fill="url(#case)" stroke="#777680" stroke-width="2"/>
+<rect x="25" y="18" width="170" height="170" rx="3" fill="#45414d"/>
+<use href="#off" x="27" y="20"/><use href="#off" x="61" y="20"/><use href="#on" x="95" y="20"/><use href="#on" x="129" y="20"/><use href="#off" x="163" y="20"/>
+<use href="#off" x="27" y="54"/><use href="#on" x="61" y="54"/><use href="#off" x="95" y="54"/><use href="#off" x="129" y="54"/><use href="#off" x="163" y="54"/>
+<use href="#off" x="27" y="88"/><use href="#off" x="61" y="88"/><use href="#on" x="95" y="88"/><use href="#off" x="129" y="88"/><use href="#on" x="163" y="88"/>
+<use href="#on" x="27" y="122"/><use href="#off" x="61" y="122"/><use href="#on" x="95" y="122"/><use href="#off" x="129" y="122"/><use href="#off" x="163" y="122"/>
+<use href="#off" x="27" y="156"/><use href="#on" x="61" y="156"/><use href="#off" x="95" y="156"/><use href="#off" x="129" y="156"/><use href="#on" x="163" y="156"/>
+<text x="37" y="210" fill="#f9f7f5" font-family="sans-serif" font-weight="700" font-size="13" letter-spacing="1">LIGHTS</text>
+<text x="66" y="223" fill="#b28d30" font-family="sans-serif" font-weight="700" font-size="11">OUT</text>
+<rect x="39" y="235" width="49" height="19" rx="9" fill="#373148" stroke="#777382"/>
+<rect x="42" y="238" width="43" height="12" rx="6" fill="#625879"/>
+<text x="53" y="263" fill="#55535a" font-family="sans-serif" font-size="6">SELECT</text>
+<g fill="#d9b64b" stroke="#70613a" stroke-width="2">
+<rect x="125" y="198" width="23" height="9" rx="4"/><rect x="125" y="216" width="23" height="9" rx="4"/>
+<rect x="125" y="234" width="23" height="9" rx="4"/><rect x="125" y="252" width="23" height="9" rx="4"/>
+</g>
+<g fill="#55535a" font-family="sans-serif" font-size="5"><text x="153" y="205">ON/OFF</text><text x="153" y="223">START</text><text x="153" y="241">SOUND</text><text x="153" y="259">HELP</text></g>
+<text x="139" y="275" fill="#a64042" font-family="sans-serif" font-style="italic" font-weight="700" font-size="9">TIGER</text>
+</svg>

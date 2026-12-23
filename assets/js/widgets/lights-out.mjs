@@ -16,13 +16,13 @@ export const EXPLORATION_BOARDS = {
   ...BOARDS,
 };
 
-export function initializeLightsOutExploration(game, { random = Math.random } = {}) {
+export function initializeLightsOutExploration(game, { random = Math.random, initialKey = 'path-6', initialAllOn = false } = {}) {
   const get = name => game.querySelector(`[data-lo-${name}]`);
   const events = new AbortController();
   const listen = (element, type, handler, options = {}) => element.addEventListener(type, handler, { ...options, signal: events.signal });
   const disposePanels = initializeWidgetPanels(game);
-  let key = 'path-6', graph = EXPLORATION_BOARDS[key];
-  let start = pressEffect(graph, (1 << 0) | (1 << 3));
+  let key = EXPLORATION_BOARDS[initialKey] ? initialKey : 'path-6', graph = EXPLORATION_BOARDS[key];
+  let start = initialAllOn ? graph.all : pressEffect(graph, (1 << 0) | (1 << 3));
   let lights = start, goal = 'off', moves = [], editing = false, showing = false, plan = null;
   let baseline = solvePresses(graph, start);
   const target = () => goal === 'off' ? 0 : start ^ graph.all;

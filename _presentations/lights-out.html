@@ -1,0 +1,161 @@
+---
+title: "The Lights Out Problem: A New Proof"
+description: "An inductive proof for Lights Out on graphs, and a parity-invariance result."
+image: /assets/images/exploration-thumbnails/lights-out.svg
+math: true
+chapter_navigation: true
+lecture_theme: classic-beamer
+theme_previews: true
+timer_minutes: 30
+styles: [optimization-presentation, optimization-themes, activities, graph-lights-out, lights-out, widget-frame]
+---
+<style>
+[data-lecture-theme="classic-beamer"] { --paper:#fcfcf9; --sidebar:#edf2ea; --ink:#282e29; --muted:#53665b; --line:#e0e4dc; --green:#285b46; --lecture-accent:#285b46; --lecture-curve:#285b46; --lecture-comparison:#3d729e; --lecture-third:#86577f; --lecture-axis:#a6b7ac; --lecture-grid:#dfe5dc; --lecture-panel:#edf2ea; --lecture-legend:#edf2ea; }
+.lo-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center}.lo-card{background:#eaf2f7;border-radius:12px;padding:1rem 1.3rem}.lo-card h3{margin:.1em 0 .5em;color:#3d729e}.lo-small{font-size:.82em}.lo-center{text-align:center}.lo-figure{display:flex;justify-content:center;align-items:center}.lo-widget{max-width:620px;margin:0 auto;font-size:.62em}.lo-widget .graph-widget{padding:.65rem}.lo-widget .glo-board-wrap{max-width:265px;margin:.3rem auto}.lo-widget .lo-proof-board{max-width:410px}.lo-widget p{margin:.3em 0}.lo-widget button,.lo-widget select{font-size:.8em}.lo-widget .widget-controls{gap:.3rem}.lo-widget h3{font-size:1.1em;margin:.1em 0}.lo-badge{display:inline-block;border-radius:50%;background:#e8bb5c;color:#285b46;padding:.35em;font-size:2.5em;font-weight:700;min-width:1.7em}.lo-note{font-size:.72em;color:var(--muted)}@media(max-width:700px){.lo-cols{grid-template-columns:1fr}.lo-widget .glo-board-wrap{max-width:210px}}
+#play .lo-legend, #play .lo-status, #play .widget-controls > :not([data-lo-restart]), #induction-widget [data-widget-panel-trigger] { display: none !important; } #play .glo-board-wrap { max-width: 340px; }
+#play .lo-widget { max-width: none; margin: 0; font-size: 1em; }
+#play .graph-widget { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: center; padding: 0; border: 0; background: transparent; box-shadow: none; }
+#play .graph-heading { grid-column: 1; grid-row: 1; display: block; }
+#play .graph-heading h3 { font: inherit; font-weight: 600; margin: 0 0 .5em; }
+#play .activity-badge { display: none; }
+#play .lo-caption { grid-column: 1; grid-row: 2; font: inherit; font-size: .85em; line-height: 1.5; color: inherit; margin: 0; }
+#play .lo-stage { grid-column: 2; grid-row: 1 / span 3; }
+#play .glo-board-wrap { max-width: 360px; background: transparent; box-shadow: none; }
+#play .widget-controls { grid-column: 1; grid-row: 3; justify-content: flex-start; margin-top: 1em; }
+#play .widget-controls button { font: inherit; font-size: .75em; }
+@media (max-width: 700px) { #play .graph-widget { grid-template-columns: 1fr; } #play .lo-stage, #play .graph-heading, #play .lo-caption, #play .widget-controls { grid-column: 1; grid-row: auto; } #play .glo-board-wrap { max-width: 240px; } }
+#play .graph-widget { font-family: inherit; font-size: 23px; }
+#play .lo-caption { font-size: .95em; }
+@media (min-width: 701px) {
+#play .graph-widget { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; position: relative; min-height: 360px; }
+#play .graph-heading, #play .lo-caption, #play .widget-controls { max-width: 46%; }
+#play .lo-stage { position: absolute; width: 45%; right: 0; top: 50%; transform: translateY(-50%); }
+#play .graph-widget { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr auto; }
+#play .graph-heading, #play .lo-caption, #play .widget-controls { max-width: none; }
+#play .graph-heading { align-self: end; }
+#play .lo-caption { align-self: start; }
+#play .lo-stage { position: static; width: auto; transform: none; grid-row: 1 / span 2; }
+#play .widget-controls { grid-column: 2; grid-row: 3; justify-content: center; margin-top: .5em; }
+}
+@media (max-width: 700px) { #play .graph-widget { font-size: 17px; } }
+.lo-card { background: transparent; border-radius: 0; padding: 0; }
+.lo-proof-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2em; margin: 2em 0; }
+.lo-pair-visual { display: flex; justify-content: space-around; align-items: center; gap: 1em; margin: 2em 0; }
+.lo-proof-steps strong, .lo-pair-visual strong { display: block; font-size: 2em; font-weight: 600; line-height: 1.2; color: var(--green); white-space: nowrap; }
+.lo-proof-steps div > span, .lo-pair-visual div > span { display: block; margin-top: .65em; font-size: .85em; color: var(--muted); }
+.lo-operator { color: var(--muted); font-size: 1.15em; }
+@media (max-width: 700px) { .lo-proof-steps { gap: .7em; } .lo-proof-steps strong, .lo-pair-visual strong { font-size: 1.35em; } .lo-pair-visual { gap: .5em; } }
+</style>
+<section id="opening" data-chapter="Opening"><div class="presentation-slide optimization-cover"><div class="presentation-copy"><h1>The Lights Out Problem</h1><p>A new proof</p><p class="optimization-author">Keivan Mirzaei<br><span>January, 2026</span></p></div></div></section>
+<section id="remembering" data-chapter="Opening"><div class="presentation-slide optimization-cover"><div class="presentation-copy lo-center"><h2>In memory of the Iranians who lost their lives in the protests.</h2></div></div></section>
+<section id="outline" data-chapter="Outline"><div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy"><h2>Contents</h2><ul><li>The statement of the problem</li><li>The origin of the problem</li><li>Two useful observations</li><li>The conventional linear-algebraic method</li><li>The new proof</li><li>Yet another interesting result</li></ul></div></div></section>
+<section id="statement" data-chapter="The Problem"><div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy"><h2>The statement of the problem</h2><div class="lo-cols"><div><p>We are given a simple graph whose vertices represent lights and whose edges represent connections.</p><p class="fragment">Pressing a vertex toggles that light and all of its neighboring lights.</p></div><div class="lo-card fragment"><h3>The goal</h3><p>Starting from all lights on, find a set of presses that turns every light off.</p></div></div></div></div></section>
+<section id="play" data-chapter="The Problem"><div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy"><h2>Try a graph</h2><div class="lo-widget">{% capture game_widget %}{% include widgets/lights-out-game.html %}{% endcapture %}{{ game_widget | replace: '<section', '<div' | replace: '</section>', '</div>' }}</div></div></div></section>
+<section id="origin" data-chapter="Background">
+    <div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy">
+        <h2>The origin of the problem</h2><div class="lo-cols"><div>
+        <p>The Lights Out problem started as a commercial handheld puzzle: Tiger Electronics released “Lights Out” in 1995.</p>
+        <p>On a 5×5 grid, pressing a light toggles it and its orthogonal neighbors. The goal is to turn all lights off.</p>
+        </div><div class="lo-figure"><img src="{{ '/assets/images/lights-out-handheld.svg' | relative_url }}" alt="Vector illustration of the original Lights Out handheld game" width="235"></div></div></div></div>
+        </section>
+<section id="twenty" data-chapter="Background">
+    <div class="presentation-slide optimization-cover"><div class="presentation-copy lo-center">
+    <h2>I made 20 CAD solving it!</h2>
+    <div aria-label="20 Canadian dollars" style="font-size:5em;font-weight:700;color:#285b46;line-height:1.1">$20</div>
+    </div></div></section>
+    <section id="observations" data-chapter="Background"><div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy"><h2>Two useful observations</h2><div class="lo-cols"><div class="lo-card"><h3>Order</h3><p>The order of presses does not matter: each press toggles a fixed set, and only the parity of the number of toggles matters.</p></div><div class="lo-card fragment"><h3>Repetition</h3><p>Pressing the same light twice has no net effect. Thus an optimal description presses each light at most once.</p></div></div></div></div></section>
+<section id="linear" data-chapter="Background"><div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy"><h2>The conventional linear-algebraic method</h2><p>The main proof uses linear algebra over the field of two elements. One forms a linear equation using the graph adjacency matrix and proves it has a solution using rank–nullity and other techniques.</p></div></div></section>
+<section id="new-proof" data-chapter="The New Proof"><div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy"><h2>The new proof</h2><p>This proof is purely inductive and combinatorial, avoiding linear-algebraic machinery. It obtains the result by elementary arguments.</p><div class="lo-card fragment"><h3>Theorem</h3><p>Let <em>G</em> be a simple graph with <em>n</em> vertices. From any initial configuration, a sequence of operations can reach its complementary configuration, where each operation toggles a vertex and all of its neighbors.</p></div></div></div></section>
+<section id="induction" data-chapter="The New Proof">
+    <div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy">
+    <h2>Proof: induction</h2>
+    <p>For <em>n</em> = 1 the claim is immediate. Assume it holds for graphs on <em>k</em> vertices.</p>
+    <div class="lo-proof-steps">
+    <div><strong><em>k</em> → <em>k</em> + 1</strong><span>Inductive step</span></div>
+    <div class="fragment"><strong><em>G</em><sub>i</sub> = <em>G</em> − <em>v</em><sub>i</sub></strong><span>Remove a vertex and its edges</span></div>
+    <div class="fragment"><strong><em>P</em><sub>i</sub></strong><span>Complements the remaining graph</span></div>
+    </div>
+    <p class="fragment">Restore <em>v</em><sub>i</sub> and make the same presses in <em>G</em>. If it flips, we are done; otherwise only <em>v</em><sub>i</sub> stays fixed.</p>
+    </div></div></section>
+    <section id="induction-diagram" data-chapter="The New Proof">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>The induction step</h2>
+            <p>By induction, a sequence <em>P</em><sub>i</sub> flips every vertex of <em>G</em><sub>i</sub> = <em>G</em> − <em>v</em><sub>i</sub>. If it also flips <em>v</em><sub>i</sub>, we are done.</p>
+            <svg viewBox="0 0 1000 350" role="img" aria-label="The sequence P i flips the vertices of G i while v i remains unchanged" style="display:block;width:100%;height:auto;margin:1.5rem auto 0">
+                <defs>
+                <g id="induction-graph">
+                <ellipse cx="190" cy="222" rx="178" ry="83" fill="#f8fafc" stroke="#d6e0e8" stroke-width="2"/>
+                <path d="M40 215 L190 50 L190 205 L340 215 M40 215 L110 250 L190 205 L270 250 L340 215 M40 215 Q190 320 340 215 M110 250 Q190 155 270 250" fill="none" stroke="#81909b" stroke-width="2"/>
+                <circle cx="190" cy="50" r="19" fill="#fff4ca" stroke="#5c6670" stroke-width="2"/>
+                <text x="190" y="17" text-anchor="middle" font-size="23" fill="#303943" font-style="italic">vᵢ</text>
+                <text x="340" y="315" font-size="24" fill="#303943" font-style="italic">Gᵢ</text>
+                </g>
+                </defs>
+                <g transform="translate(25 0)">
+                    <use href="#induction-graph"/>
+                    <g fill="#fff4ca" stroke="#5c6670" stroke-width="2">
+                    <circle cx="40" cy="215" r="19"/><circle cx="110" cy="250" r="19"/><circle cx="190" cy="205" r="19"/><circle cx="270" cy="250" r="19"/><circle cx="340" cy="215" r="19"/>
+                    </g></g>
+                    <g transform="translate(595 0)">
+                    <use href="#induction-graph"/>
+                    <g fill="#d5dce1" stroke="#5c6670" stroke-width="2">
+                        <circle cx="40" cy="215" r="19"/><circle cx="110" cy="250" r="19"/><circle cx="190" cy="205" r="19"/><circle cx="270" cy="250" r="19"/><circle cx="340" cy="215" r="19"/>
+                        </g></g>
+                        <path d="M450 185 H548 M535 172 L550 185 L535 198" fill="none" stroke="#526d80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="500" y="160" text-anchor="middle" font-size="27" font-style="italic" fill="#303943">Pᵢ</text>
+                        </svg>
+                    </div></div></section>
+<section id="pairs" data-chapter="The New Proof">
+    <div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy">
+    <h2>Flip any pair</h2>
+    <p>Suppose each <em>P</em><sub>i</sub> flips every vertex except <em>v</em><sub>i</sub>.</p>
+    <div class="lo-pair-visual">
+    <div><strong><em>P</em><sub>i</sub></strong><span>all except <em>v</em><sub>i</sub></span></div>
+    <span class="lo-operator">then</span>
+    <div><strong><em>P</em><sub>j</sub></strong><span>all except <em>v</em><sub>j</sub></span></div>
+    <span class="lo-operator fragment" data-fragment-index="0">→</span>
+    <div class="fragment" data-fragment-index="0"><strong><em>v</em><sub>i</sub>, <em>v</em><sub>j</sub></strong><span>each flips once</span></div>
+    </div>
+    <p class="fragment" data-fragment-index="0">Every other vertex flips twice and remains unchanged.</p>
+    </div></div></section>
+<section id="complete" data-chapter="The New Proof">
+    <div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy">
+    <h2>Complete the induction</h2>
+    <div class="lo-proof-steps" style="grid-template-columns: repeat(2, 1fr)">
+    <div><strong>odd degrees → pairs</strong><span>There are an even number of odd-degree vertices. Flip each pair, leaving the others unchanged.</span></div>
+    <div class="fragment"><strong>1 + deg(<em>v</em>)</strong><span>Press every vertex. Even-degree vertices flip; odd-degree vertices stay fixed.</span></div>
+    </div>
+    <p class="fragment">Together, the two steps flip every vertex.</p>
+    </div></div></section>
+   <section id="parity" data-chapter="Parity Invariance"><div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy"><h2>Yet another interesting result</h2><div class="lo-card"><h3>Proposition · Parity invariance</h3><p>For any attainable configuration, the parity of the number of button presses is uniquely determined by that configuration. In particular, any two solutions differ by an even number of presses.</p></div></div></div></section>
+<section id="parity-idea" data-chapter="Parity Invariance">
+    <div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy">
+    <h2>Compare two routes</h2>
+    <p>Suppose the same configuration is reached by an even and an odd number of presses.</p>
+    <div class="lo-pair-visual">
+    <div><strong>even</strong><span>first route</span></div>
+    <span class="lo-operator">+</span>
+    <div><strong>odd</strong><span>second route</span></div>
+    <span class="lo-operator fragment" data-fragment-index="0">→</span>
+    <div class="fragment" data-fragment-index="0"><strong>odd</strong><span>return to start</span></div>
+    </div>
+    <p class="fragment" data-fragment-index="1">It is enough to show that every return sequence has even length.</p>
+    </div></div></section>
+<section id="quiet" data-chapter="Parity Invariance">
+    <div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy">
+    <h2>Why every quiet sequence is even</h2>
+    <p>Cancel repeated presses in pairs. Let <em>S</em> be the vertices pressed once, and suppose the configuration is unchanged.</p>
+    <div class="lo-proof-steps">
+    <div><strong><em>S</em></strong><span>pressed vertices</span></div>
+    <div class="fragment"><strong style="font-size:1.45em">1 + deg<sub>G[S]</sub>(<em>v</em>)</strong><span>is even for every <em>v</em> in <em>S</em>; every degree in <em>G</em>[<em>S</em>] is odd</span></div>
+    <div class="fragment"><strong>|<em>S</em>| is even</strong><span>by the handshaking lemma</span></div>
+    </div>
+    <p class="fragment">Therefore the original sequence has even length.</p>
+    </div></div></section>
+    <section id="references" data-chapter="References"><div class="presentation-slide optimization-text-slide optimization-intro"><div class="presentation-copy lo-small"><h2>References</h2><ol><li>Marlow Anderson and Todd Feil. “Turning lights out with linear algebra.” <em>Mathematics Magazine</em>, 71(4):300–303, 1998.</li><li>Abraham Berman, Franziska Borer, and Norbert Hungerbühler. “Lights out on graphs.” <em>Mathematische Semesterberichte</em>, 68(2):237–255, 2021.</li></ol></div></div></section>
+<section id="questions" data-chapter="Questions"><div class="presentation-slide optimization-cover"><div class="presentation-copy lo-center"><h1>Thanks for listening</h1><p>Questions?</p></div></div></section>
+<script type="module">
+import { initializeLightsOutExploration, initializeLightsOutProof } from '{{ "/assets/js/widgets/lights-out.mjs" | relative_url }}';
+initializeLightsOutExploration(document.querySelector('[data-lights-out]'), { initialKey: 'network-8-1', initialAllOn: true });
+</script>

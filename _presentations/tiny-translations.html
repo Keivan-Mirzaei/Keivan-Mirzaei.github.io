@@ -1,0 +1,128 @@
+---
+title: Tiny Translations that Flip a Set to its Complement
+description: A construction of a set that is flipped to its complement by arbitrarily small translations.
+image: /assets/images/exploration-thumbnails/tiny-translations.svg
+math: true
+chapter_navigation: true
+lecture_theme: classic-beamer
+theme_previews: true
+timer_minutes: 15
+styles: [optimization-presentation, optimization-themes]
+---
+<style>/* Calgary palette from MathWidgets */ [data-lecture-theme="classic-beamer"] { --paper: #fcfcf9; --sidebar: #edf2ea; --ink: #282e29; --muted: #53665b; --line: #e0e4dc; --green: #285b46; --lecture-accent: #285b46; --lecture-curve: #285b46; --lecture-comparison: #3d729e; --lecture-third: #86577f; --lecture-axis: #a6b7ac; --lecture-grid: #dfe5dc; --lecture-panel: #edf2ea; --lecture-legend: #edf2ea; }</style>
+
+<section id="opening" data-chapter="Opening">
+    <div class="presentation-slide optimization-cover">
+        <div class="presentation-copy">
+            <h1>Tiny Translations that Flip a Set to its Complement</h1>
+            <p class="optimization-author">Keivan Mirzaei<br><span>Department of Mathematics and Statistics<br>University of Calgary</span></p>
+        </div>
+    </div>
+</section>
+
+<section id="problem" data-chapter="The problem">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>The problem</h2>
+            <p>For \(S\subset\mathbb R\) and \(a\in\mathbb R\), write</p>
+            <p class="presentation-math">\[S+a:=\{s+a:s\in S\},\qquad \mathbb R\setminus S:=\{x\in\mathbb R:x\notin S\}.\]</p>
+            <p><strong>Question.</strong> Does there exist \(S\subset\mathbb R\) such that</p>
+            <p class="presentation-math">\[\inf\{a>0:S+a=\mathbb R\setminus S\}=0?\]</p>
+            <p>Equivalently, is there a sequence \(a_n>0\) with \(a_n\to0\) such that</p>
+            <p class="presentation-math">\[S+a_n=\mathbb R\setminus S\quad\text{for all }n?\]</p>
+            <p>So each \(a_n\) should <em>toggle</em> membership in \(S\).</p>
+        </div>
+    </div>
+</section>
+
+<section id="history" data-chapter="History">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>History of the problem</h2>
+            <ul>
+                <li class="fragment">I first encountered this problem in the book <em>Problems in Mathematical Analysis</em> by Piotr Biler and Alfred Witkowski (CRC Press, 1990). It appears as Problem 1.32 in Chapter 1 (<em>Real and complex numbers</em>).</li>
+                <li class="fragment">The book is a collection of mostly nonstandard, often difficult problems, many of them influenced by the Wrocław school of analysis;</li>
+                <li class="fragment">The origin of the problem, however, is AMM 75 (1968), problem 5513.</li>
+                <li class="fragment">In 2014, I posted the question on <em>Math StackExchange</em>, explicitly referencing Biler–Witkowski. One solution (H. von Eitzen) used a group-theoretic construction with a countable direct sum of copies of \(\mathbb Z\) embedded in \(\mathbb R\). That I really didn’t understand but I had to accept it as correct since it looked very fancy.</li>
+                <li class="fragment">This talk is devoted to a different solution that I later posted (and which, as of December 2026, has a score of 1). Maybe the curse is finally broken!</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="independent-sequence" data-chapter="A rationally independent sequence">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>Step 1: a rationally independent sequence</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start"><div><p style="margin:0"><strong>Define.</strong></p><p class="presentation-math">\[a_n:=e^{-n},\quad n\in\mathbb N,\quad A:=\{a_n:n\in\mathbb N\}.\]</p></div><div><p style="margin:0"><strong>Claim.</strong></p><p>\(A\) is linearly independent over \(\mathbb Q\).</p></div></div><div style="background:#f1f4fb;padding:.8em 1em;margin-top:.7em"><p style="margin:0 0 .4em"><strong>Proof.</strong></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start"><div><p style="margin:0">Suppose a nontrivial finite relation</p><p class="presentation-math">\[\sum_{k=1}^m q_k e^{-n_k}=0,\quad q_k\in\mathbb Q.\]</p></div><div><p style="margin:0">Let \(N=\max n_k\) and multiply by \(e^N\):</p><p class="presentation-math">\[\sum_{k=1}^m q_k e^{N-n_k}=0.\]</p><p style="margin:0">This nonzero polynomial in \(e\) with rational coefficients contradicts the transcendence of \(e\).</p></div></div></div>
+       </div>
+    </div>
+</section>
+
+<section id="hamel-basis" data-chapter="Hamel basis and coordinates">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>Step 2: Hamel basis and coordinates</h2>
+            <p>A <em>Hamel basis</em> for \(\mathbb R\) over \(\mathbb Q\) is a set \(H\subset\mathbb R\) such that:</p>
+            <ul>
+                <li class="fragment">\(H\) is linearly independent over \(\mathbb Q\);</li>
+                <li class="fragment">every \(x\in\mathbb R\) has a unique <em>finite</em> expansion            <p class="presentation-math">\[x=\sum_{\alpha\in H}q_\alpha\,\alpha,\quad q_\alpha\in\mathbb Q.\]</p></li>
+            </ul>
+
+            <p class="fragment">Now, we can extend \(A\) to a Hamel basis \(H\) of \(\mathbb R\) over \(\mathbb Q\). We represent the coefficients of \(x\) in this basis by \(q_\alpha(x)\) for \(\alpha\in H\).</p>
+        </div>
+    </div>
+</section>
+
+<section id="parity-map" data-chapter="The parity map and the set S">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>Step 3: the parity map and the set \(S\)</h2>
+            <p>Define a <em>parity map</em> \(\pi:\mathbb R\to\{0,1\}\) by</p>
+            <p class="presentation-math">\[\pi(x)\equiv\sum_{\alpha\in A}\lfloor q_\alpha(x)\rfloor\pmod 2,\]</p>
+            <p>where \(\lfloor\cdot\rfloor\) is the floor function.</p>
+            <p>This is well-defined because only finitely many \(q_\alpha(x)\) are nonzero.</p>
+            <p>Now define</p>
+            <p class="presentation-math">\[S:=\{x\in\mathbb R:\pi(x)=0\}.\]</p>
+        </div>
+    </div>
+</section>
+<style>#parity-flip .presentation-copy p { margin: 0.2em 0; } #parity-flip mjx-container[display="true"] { margin: 0.3em 0 !important; }</style>
+<style>.tiny-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; } .tiny-panel { background: var(--lecture-panel); padding: 1em; } @media (max-width: 700px) { .tiny-columns { grid-template-columns: 1fr; } }</style>
+
+<section id="parity-flip" data-chapter="Adding a_n flips the parity">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>Step 4: adding \(a_n\) flips the parity</h2>
+<p>Fix \(n\) and \(x\in\mathbb R\).</p><div class="tiny-columns" style="background:#f1f4fb;padding:.8em 1em"><div><p><strong>Coordinates.</strong></p><p class="presentation-math">\[\begin{aligned}x&=\sum_{\alpha\in H}q_\alpha(x)\,\alpha,\\ x+a_n&=\sum_{\alpha\in H}q'_\alpha(x)\,\alpha,\end{aligned}\]</p><p>where</p><p class="presentation-math">\[q'_\alpha(x)=\begin{cases}q_\alpha(x),&\alpha\ne a_n,\\ q_{a_n}(x)+1,&\alpha=a_n.\end{cases}\]</p></div><div><p><strong>Parity.</strong></p><p>Hence</p><p class="presentation-math">\[\sum_{\alpha\in A}\lfloor q'_\alpha(x)\rfloor=\sum_{\alpha\in A}\lfloor q_\alpha(x)\rfloor+1,\]</p><p>so</p><p class="presentation-math">\[\pi(x+a_n)\equiv\pi(x)+1\pmod 2.\]</p></div></div>
+        </div>
+    </div>
+</section>
+<style>#infimum .presentation-copy p { margin: .35em 0; } #infimum .tiny-columns + .tiny-columns { margin-top: 1em; } @media (min-width: 901px) { #infimum .tiny-wide-right { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); } } @media (max-width: 900px) { #infimum .tiny-columns { grid-template-columns: 1fr; } }</style>
+
+<section id="infimum" data-chapter="Flipping S and taking the infimum">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>Step 5: flipping \(S\) and taking the infimum</h2>
+<p>From the previous slide: \(\pi(x+a_n)\equiv\pi(x)+1\pmod 2\).</p><div class="tiny-columns" style="background:#f1f4fb;padding:.8em 1em"><div><p><strong>Flipping \(S\).</strong></p><p class="presentation-math">\[\begin{aligned}x\in S &amp;\iff \pi(x)=0\\ &amp;\iff \pi(x+a_n)=1\\ &amp;\iff x+a_n\notin S.\end{aligned}\]</p><p>So for every \(n\):</p><p class="presentation-math">\[S+a_n=\mathbb R\setminus S.\]</p></div><div><p><strong>Infimum.</strong></p><p>Recall \(a_n=e^{-n}&gt;0\) and \(a_n\to0\), hence</p><p class="presentation-math">\[\{a_n:n\in\mathbb N\}\subset\{a&gt;0:S+a=\mathbb R\setminus S\}.\]</p><p>Thus</p><p class="presentation-math">\[\inf\{a&gt;0:S+a=\mathbb R\setminus S\}=0.\]</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="remarks" data-chapter="Remarks">
+    <div class="presentation-slide optimization-text-slide optimization-intro">
+        <div class="presentation-copy">
+            <h2>Remarks</h2>
+            <ul>
+                <li class="fragment">The construction is highly non-constructive:
+                    <ul>
+                        <li class="fragment">existence of the Hamel basis uses the Axiom of Choice;</li>
+                        <li class="fragment">\(S\) is extremely wild (in particular, not Lebesgue measurable).</li>
+                    </ul>
+                </li>
+                <li class="fragment">The particular choice \(a_n=e^{-n}\) is convenient but not essential; any rationally independent sequence tending to \(0\) would do.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section id="thanks" data-chapter="Closing"><div class="presentation-slide optimization-cover"><div class="presentation-copy"><h1>Thank you!</h1></div></div></section>
