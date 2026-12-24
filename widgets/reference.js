@@ -1,42 +1,57 @@
-// The topic list follows the active section on desktop and collapses on mobile.
-const index = document.querySelector('.api-index');
-const topics = [...index.querySelectorAll('nav a')].map(link => ({
-  link, section: document.getElementById(link.hash.slice(1))
-}));
-let compact;
-function sizeIndex() {
-  // The sidebar can open or close without changing the viewport width.
-  const narrow = index.parentElement.clientWidth < 760;
-  if (compact === narrow) return;
-  compact = narrow;
-  index.open = !compact;
-}
-sizeIndex();
-new ResizeObserver(sizeIndex).observe(index.parentElement);
-index.addEventListener('click', event => {
-  if (compact && event.target.closest('a')) index.open = false;
-});
+// Pair the Learning timeline with the API sections on this page.
+function setupTopicNavigation({ alignTopicTrack, focusTopic, enableProblemNumberStrip }) {
+  const chain = document.querySelector('.api-index .topic-chain');
+  const links = [...chain.querySelectorAll('.topic-chain-link')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  let current;
+  let threshold;
 
-let current;
-function showTopic() {
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  const active = atEnd ? topics.at(-1) :
-    topics.findLast(item => item.section.getBoundingClientRect().top <= (compact ? 180 : 112)) ?? topics[0];
-  if (active === current) return;
-  current?.link.removeAttribute('aria-current');
-  current = active;
-  active.link.setAttribute('aria-current', 'location');
-  if (!compact) {
-    const { top, bottom } = active.link.getBoundingClientRect();
-    const bounds = index.getBoundingClientRect();
-    if (top < bounds.top || bottom > bounds.bottom) {
-      index.scrollTop += top - bounds.top - index.clientHeight / 2;
-    }
+  alignTopicTrack(chain);
+  const reveal = enableProblemNumberStrip(chain, () => chain.querySelector('a:focus-visible') ?? current);
+  chain.addEventListener('dragstart', event => event.preventDefault());
+  chain.addEventListener('focusin', event => {
+    if (event.target.matches('a:focus-visible')) reveal();
+  });
+  chain.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const i = links.indexOf(event.target === chain ? current : event.target);
+    const next = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: links.length - 1 }[event.key];
+    if (i < 0 || next === undefined) return;
+    event.preventDefault();
+    links[next]?.focus();
+  });
+
+  function showTopic() {
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const i = atEnd ? links.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+    const active = links[Math.max(0, i)];
+    if (active === current) return;
+    current?.removeAttribute('aria-current');
+    current = active;
+    current.setAttribute('aria-current', 'location');
+    focusTopic(chain, current);
+    reveal();
   }
+
+  function resize() {
+    const root = document.documentElement;
+    root.style.setProperty('--api-timeline-height', chain.offsetHeight + 'px');
+    threshold = parseFloat(getComputedStyle(root).scrollPaddingTop) + 1;
+    showTopic();
+  }
+  addEventListener('scroll', showTopic, { passive: true });
+  addEventListener('hashchange', showTopic);
+  new ResizeObserver(resize).observe(chain);
+  resize();
 }
-addEventListener('scroll', showTopic, { passive: true });
-addEventListener('resize', showTopic);
-showTopic();
+
+// The portable guide embeds the same modules for use without a web server.
+if (document.body.hasAttribute('data-site-shell')) {
+  Promise.all([
+    import('../assets/js/lib/path-rails.mjs'),
+    import('../assets/js/lib/problem-number-strip.mjs')
+  ]).then(([rails, strip]) => setupTopicNavigation({ ...rails, ...strip }));
+}
 
 MathWidgets.scene('rms-demo', s => {
   const x = s.slider('x', { min: 1, max: 12, step: 1, value: 3 });

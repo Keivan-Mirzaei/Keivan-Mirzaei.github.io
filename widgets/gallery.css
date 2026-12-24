@@ -66,23 +66,28 @@
 }
 .sample { max-width: 27rem; padding-block: 1.1rem; }
 
-.reference {
-  display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); align-items: start;
-  gap: clamp(1.75rem, 4cqi, 3rem);
+/* The API uses the Learning reading dock, pinned beneath the site header. */
+html:has(.api-index) {
+  --api-timeline-height: 160px;
+  scroll-padding-top: calc(var(--site-header-height) + var(--api-timeline-height) + 1rem);
 }
-.api-index {
-  position: sticky; top: calc(var(--site-header-height) + 1rem);
-  max-height: calc(100dvh - var(--site-header-height) - 2rem); overflow-y: auto;
-  scrollbar-width: thin; scrollbar-color: var(--rule) transparent; overscroll-behavior: contain;
+.reference :target { scroll-margin-top: 0; }
+.mw-docs:has(.reference) { max-width: 60rem; }
+.mw-docs:has(.reference) .page-heading { margin-bottom: 0; }
+.mw-docs:has(.reference) .page-description { max-width: none; text-wrap: balance; }
+.api-index.learning-page {
+  position: sticky; top: var(--site-header-height); z-index: 2;
+  padding: 0; margin: 0 0 1.5rem; background: var(--paper);
 }
-.api-index summary { display: none; }
-.api-index nav { display: grid; gap: 1px; padding-right: 1rem; font-size: 14px; }
-.api-index strong { margin: 1.15rem 0 .36rem .65rem; font-size: 13px; font-weight: 600; }
-.api-index strong:first-child { margin-top: 0; }
-.api-index a { padding: 4px .65rem; border-radius: 5px; line-height: 1.5; text-decoration: none; color: var(--muted); }
-.api-index a:hover { background: var(--soft); }
-.api-index a[aria-current] { background: var(--tint); color: var(--accent); font-weight: 500; }
-.reference article { min-width: 0; max-width: 48rem; }
+.api-index #reading-dock { max-width: 680px; margin: auto; }
+.api-index .topic-chain [role=group] { display: contents; }
+.topbar-hidden:not(:focus-within) ~ main .api-index { top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .api-index { transition: top .38s cubic-bezier(.22, 1, .36, 1); }
+}
+@media print {
+  .api-index { display: none; }
+}
 .reference section + section { padding-top: 2.5rem; margin-top: 3rem; border-top: 1px solid var(--rule); }
 .reference h2 { font-size: clamp(1.7rem, 3.6cqi, 2.1rem); letter-spacing: -.035em; text-wrap: balance; }
 .reference h3 { font-size: 1.45rem; margin-top: 2rem; letter-spacing: -.025em; }
@@ -110,21 +115,6 @@
   background: none; font: inherit; color: var(--muted); cursor: pointer;
 }
 .legend-picker button[aria-pressed=true] { border-color: currentColor; color: var(--accent); font-weight: 500; }
-@container docs (width < 760px) {
-  .reference { display: block; }
-  .reference :is(#scenes, h2, h3) { scroll-margin-top: 2rem; }
-  .api-index {
-    top: var(--site-header-height); z-index: 2; background: var(--paper);
-    margin-bottom: 1.6rem; border-bottom: 1px solid var(--rule);
-  }
-  .topbar-hidden ~ main .api-index { top: 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .api-index { transition: top .38s cubic-bezier(.22, 1, .36, 1); }
-  }
-  .api-index summary { display: list-item; padding: 11px 0; font-size: 14px; font-weight: 500; }
-  .api-index nav { padding-bottom: 1.25rem; }
-  .api-index a { padding-block: 7px; }
-}
 @container docs (max-width: 560px) {
   .first-example { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .reference pre { font-size: 12.5px; padding: .8rem; }

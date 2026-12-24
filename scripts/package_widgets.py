@@ -67,6 +67,14 @@ def portable_bytes(source):
     title = next(line[7:] for line in front.splitlines() if line.startswith("title: "))
     html = html.replace('href="../learning/mathwidgets/', 'href="https://keivan-mirzaei.com/learning/mathwidgets/')
     template = (STUDIO / "standalone.html").read_text()
+    if source.name == "reference.html":
+        # An inline module works over file:// without fetching the site's assets.
+        css = (ROOT / "assets/css/learning.css").read_text()
+        rails = (ROOT / "assets/js/lib/path-rails.mjs").read_text()
+        strip = (ROOT / "assets/js/lib/problem-number-strip.mjs").read_text()
+        template = template.replace("</style>", css + "</style>")
+        html += (f'<script type="module">\n{rails}\n{strip}\n'
+                 'setupTopicNavigation({ alignTopicTrack, focusTopic, enableProblemNumberStrip });\n</script>\n')
     return template.replace("<!-- TITLE -->", title).replace("<!-- CONTENT -->", html).encode()
 
 

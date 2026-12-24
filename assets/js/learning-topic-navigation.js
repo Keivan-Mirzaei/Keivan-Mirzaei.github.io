@@ -1,4 +1,4 @@
-import { alignCoursePath, alignTopicTrack } from './lib/path-rails.mjs';
+import { alignCoursePath, alignTopicTrack, focusTopic } from './lib/path-rails.mjs';
 import { enableProblemNumberStrip } from './lib/problem-number-strip.mjs';
 
 // Remember the reading position so the course path can identify its current stop.
@@ -20,14 +20,8 @@ try {
 for (const chain of document.querySelectorAll('.topic-chain')) {
   const current = chain.querySelector('[aria-current]');
   if (chain.closest('#reading-dock')) alignTopicTrack(chain);
-  const links = [...chain.querySelectorAll('.topic-chain-link')];
-  const activeIndex = links.indexOf(current);
-  if (activeIndex >= 0) links.forEach((link, index) => {
-    const distance = Math.abs(index - activeIndex);
-    link.style.setProperty('--topic-focus', .28 + .72 * Math.exp(-.26 * distance * distance));
-  });
+  focusTopic(chain, current);
   const reveal = enableProblemNumberStrip(chain, () => current);
-  if (current) chain.scrollLeft = current.offsetLeft - (chain.clientWidth - current.offsetWidth) / 2;
   reveal();
   const dialog = chain.closest('dialog');
   if (dialog) new MutationObserver(() => { if (dialog.open) reveal(); }).observe(dialog, { attributes: true, attributeFilter: ['open'] });

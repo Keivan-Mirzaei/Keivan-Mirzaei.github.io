@@ -49,3 +49,16 @@ export function alignTopicTrack(track) {
   track.classList.add('path-track');
   watchLayout([track], () => measureTrack(track, false));
 }
+
+// A lesson has one current topic. The API guide changes it as the reader scrolls.
+export function focusTopic(track, current) {
+  const links = [...track.querySelectorAll('.topic-chain-link')];
+  const active = links.indexOf(current);
+  if (active < 0) return;
+  links.forEach((link, index) => {
+    const distance = index - active;
+    link.style.setProperty('--topic-focus', .28 + .72 * Math.exp(-.26 * distance * distance));
+  });
+  track.scrollLeft = current.offsetLeft - (track.clientWidth - current.offsetWidth) / 2;
+  if (track.classList.contains('path-track')) measureTrack(track, false);
+}

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
+import { focusTopic } from '../assets/js/lib/path-rails.mjs';
 
 const source = readFileSync(new URL('../assets/js/lib/path-rails.mjs', import.meta.url), 'utf8').replaceAll('export function', 'function');
 function fixture(bottom = false) {
@@ -62,4 +63,24 @@ test('bottom topic navigation uses the same aligned spotlight rail with endpoint
   assert.equal(view.tracks[0].style.values.get('--rail-y'), '40.5px');
   view.tracks[0].scrollLeft = 120; view.resize(); view.flush();
   assert.equal(view.tracks[0].style.values.get('--rail-spot'), '180px');
+});
+
+test('changing reference sections moves the spotlight, recentres the topic and fades its neighbours', () => {
+  const view = fixture(true); view.flush();
+  const track = view.tracks[0];
+  track.clientWidth = 360;
+  track.classList.contains = name => name === 'path-track';
+  const links = track.nodes.map((node, i) => ({
+    offsetLeft: 10 + 180 * i, offsetWidth: 180,
+    style: { setProperty(key, value) { this[key] = value; } },
+  }));
+  track.querySelectorAll = selector => selector === '.topic-chain-link' ? links : track.nodes;
+  const active = links[2];
+  track.nodes.forEach((node, i) => { node.closest = () => links[i] === active ? active : null; });
+  focusTopic(track, active);
+  assert.equal(track.scrollLeft, 280);
+  assert.equal(track.style.values.get('--rail-spot'), '360px');
+  const opacity = links.map(link => link.style['--topic-focus']);
+  assert.equal(opacity[2], 1);
+  assert.ok(opacity[0] < opacity[1] && opacity[1] < opacity[2]);
 });
