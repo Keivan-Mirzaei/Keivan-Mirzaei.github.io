@@ -1,0 +1,137 @@
+{
+  "start-point": {
+    "lead": "Make an arrow follow a point as you drag it or move it with the arrow keys.",
+    "prompt": "Drag \\(P\\) or focus it with Tab and use the arrow keys. The tip follows \\(P\\) while the tail stays at \\((0,0)\\).",
+    "term": "A draggable point",
+    "definition": "Create P with `mw.point(-1, 0.5)`. Make it the tip of an arrow with `mw.arrow([0, 0], P)`. Attach the point and the arrow to the scene separately. Calling `.draggable()` on the point’s view enables dragging and keyboard movement. The arrow follows the point. Use `s.history()` to add Undo, Redo and Reset.",
+    "exampleTitle": "Two arrows, one tip",
+    "example": "The second arrow starts at \\(A=(1,0)\\). Passing the same point \\(P\\) to both arrows keeps their tips together.",
+    "snippet": "const A = mw.point(1, 0);\ns.attach(A, { label: 'A' });\ns.attach(mw.arrow(A, P));"
+  },
+  "start-control": {
+    "lead": "One slider controls a circle and the area shown above it.",
+    "prompt": "Doubling the radius from \\(1\\) to \\(2\\) increases the area from \\(\\pi\\) to \\(4\\pi\\).",
+    "term": "A live value",
+    "definition": "The Radius slider changes in steps of 0.1. The circle uses the slider as a live input. The formula reads `disk.radius` to calculate the area and updates whenever the slider moves.",
+    "exampleTitle": "Diameter and area",
+    "example": "A readout pairs a label with a value. The dollar signs in `'Diameter $d$'` typeset the symbol \\(d\\). The function supplies the current diameter \\(2r\\), so the number changes with the same slider.",
+    "snippet": "const diameter = () => 2 * r.value;\ns.readout('Diameter $d$', diameter);"
+  },
+  "thales-demo": {
+    "lead": "A point attached to a semicircle can move along the arc while the triangle keeps its right angle.",
+    "prompt": "Drag \\(C\\) or move the slider. Both change the angle \\(\\theta\\) that locates \\(C\\) on the arc.",
+    "term": "A constrained point",
+    "definition": "The semicircle `mw.semicircle(A, B)` has diameter AB. The point `arc.point(θ)` stays on the arc. Dragging C pauses playback and changes θ. By Thales’ theorem, angle ACB remains 90°.",
+    "exampleTitle": "The angle at the centre",
+    "example": "A dashed radius joins the centre \\(O=(0,0)\\) to \\(C\\). The central angle \\(\\angle BOC\\) equals \\(\\theta\\). At \\(\\theta=60^\\circ\\), the angle at \\(C\\) is still \\(90^\\circ\\).",
+    "snippet": "const O = mw.point(0, 0);\ns.attach(O, { label: 'O' });\ns.attach(mw.segment(O, C), { dash: true });"
+  },
+  "start-graph": {
+    "lead": "A function supplies the height of a point from its horizontal position.",
+    "prompt": "The point \\(P\\) follows the parabola through its lowest point at \\((0,0)\\).",
+    "term": "A point on a graph",
+    "definition": "Choose a domain when defining the function graph. The scene’s axes set the visible ranges. The point `f.point(1)` starts at (1, 1). Its height follows the function when you drag it.",
+    "exampleTitle": "Choose a coordinate",
+    "example": "`s.choice` shows both options side by side. The third argument selects `'y'` initially, so `P[axis.value]` reads `P.y`. Selecting `'x'` switches the readout to `P.x`. For a longer list, `s.select` takes the same arguments and displays a dropdown.",
+    "snippet": "const axis = s.choice('Coordinate', ['x', 'y'], 'y');\ns.readout('Value', () => P[axis.value].toFixed(2));"
+  },
+  "integral-lab": {
+    "lead": "The moving endpoint controls the shaded region and the integral above the graph.",
+    "prompt": "As \\(b\\) moves to the right, the total decreases wherever the curve lies below the horizontal axis.",
+    "term": "Signed area",
+    "definition": "The graph represents \\(f(x)=\\frac{x^2}{4}-1\\). The point \\(P\\) and the slider share the upper limit \\(b\\). Dragging \\(P\\) moves the boundary of the region shaded by `f.integral(-3, b)`. The formula reads `area.value` for the current estimate of \\(\\int_{-3}^{b} f(x)\\,dx\\).",
+    "exampleTitle": "The height at the moving edge",
+    "example": "The height `P.y` gives the rate at which the integral changes as \\(b\\) increases. At \\(b=-1\\), the readout shows \\(f(-1)=-0.75\\). A small move to the right adds a slice below the axis, reducing the total.",
+    "snippet": "s.readout('Height $f(b)$', () => P.y.toFixed(2));"
+  },
+  "rose-lab": {
+    "lead": "A rotating radius traces a flower as it grows, shrinks and changes sign.",
+    "prompt": "The frequency slider reshapes all ten curves, and Trace draws them together.",
+    "term": "A parametric curve",
+    "definition": "`mw.parametric` takes a function that maps an angle \\(t\\) in radians to a pair \\((x,y)\\). On the outer rose, the slider sets \\(n\\) in \\(r=\\cos(nt)\\). The function returns \\((r\\cos t,r\\sin t)\\). A negative radius places the point on the opposite side of the origin. The inner roses use smaller multiples of the same radius.",
+    "exampleTitle": "A fixed angle on a changing curve",
+    "example": "The point \\(A\\) stays at the parameter value \\(t=\\pi/2\\). When \\(n=4\\), the radius is \\(\\cos(2\\pi)=1\\), so \\(A\\) sits at the top of the rose. When \\(n=5\\), the radius is \\(\\cos(5\\pi/2)=0\\), so \\(A\\) moves to the centre.",
+    "snippet": "const A = outline.point(Math.PI / 2);\ns.attach(A, { label: 'A' });"
+  },
+  "field-lab": {
+    "lead": "A single dial turns a field of outward arrows into a whirlpool and then a sink.",
+    "prompt": "At \\(90^\\circ\\) the arrows circle the movable centre. At \\(180^\\circ\\) they point towards it.",
+    "term": "A vector at each grid point",
+    "definition": "At each grid point \\((x,y)\\), the function passed to `mw.vectorField` returns the displacement \\((x-a,y-b)\\) from the centre \\((a,b)\\). The `angle` control rotates each arrow counterclockwise by the same amount. In `s.play`, `dial: true` makes the control circular and `loop: true` repeats each full turn.",
+    "exampleTitle": "Reversing the flow",
+    "example": "Assigning to `angle.value` pauses playback and turns every arrow by \\(180^\\circ\\). The remainder operator `%` keeps the angle in range. Two clicks take the dial from \\(90^\\circ\\) to \\(270^\\circ\\) and back.",
+    "snippet": "s.button('Reverse', () => {\n  angle.value = (angle.value + 180) % 360;\n});"
+  },
+  "matrix-lab": {
+    "lead": "A shear slides the top and bottom of a square in opposite directions while preserving its area.",
+    "prompt": "The blue arrow stays at \\((1,0)\\) while the tip of the copper arrow moves to \\((k,1)\\).",
+    "term": "A horizontal shear",
+    "definition": "`mw.matrix([[1, k], [0, 1]])` uses the current slider value \\(k\\) to send \\((x,y)\\) to \\((x+ky,y)\\). `M.apply(p)` returns a live point, so each corner follows the slider. The arrows show the images of the two unit vectors. The determinant `M.det` stays at \\(1\\), so the area stays at \\(4\\).",
+    "exampleTitle": "Following one corner",
+    "example": "The upper right corner starts at \\((1,1)\\) in the dashed square. Passing `corner` to `s.attach` keeps \\(C\\) at its image \\((1+k,1)\\). When \\(k=0.5\\), the label follows the corner to \\((1.5,1)\\).",
+    "snippet": "const corner = M.apply([1, 1]);\ns.attach(corner, { label: 'C' });"
+  },
+  "space-lab": {
+    "lead": "A helix follows a circle in the horizontal plane while climbing at a steady rate.",
+    "prompt": "The point \\(P\\) rises by one unit per turn. From above, its path looks like a circle.",
+    "term": "A curve in three dimensions",
+    "definition": "The function `ring(t, z)` gives a point on the cylinder at height z and angle 2πt. Setting z = t − 1 gives the helix. A curve and a moving point use the same parameterization. Attaching both with `{ space: view }` puts them under one camera.",
+    "exampleTitle": "Two points one turn apart",
+    "example": "The points \\(A=(1,0,-1)\\) and \\(B=(1,0,0)\\) have the same horizontal coordinates. They overlap in the top view and sit one unit apart in the side view. The call `view.orbit` changes the viewing angle while the points stay fixed.",
+    "snippet": "const A = mw.point3d(helix(0)), B = mw.point3d(helix(1));\ns.attach(A, { space: view, label: 'A' });\ns.attach(B, { space: view, label: 'B' });"
+  },
+  "layout-lab": {
+    "lead": "The layout groups the controls, equation and measurements around the graph.",
+    "prompt": "The Frequency slider changes \\(k\\) in \\(y=a\\sin(kx)\\). Doubling \\(k\\) halves the period.",
+    "term": "Layout regions",
+    "definition": "Calgary normally places controls below the graph. The option `controls: 'right'` in `s.layout` moves the sliders and button to a sidebar on wider screens. The formula stays above the graph. The `results` region below it shows the coordinates of \\(P\\) and the period \\(\\frac{2\\pi}{k}\\).",
+    "exampleTitle": "Measurements above the graph",
+    "example": "A second call to `s.layout` changes only the regions it names. This line moves all three readouts above the equation. The controls keep their existing position.",
+    "snippet": "s.layout({ results: 'top' });"
+  },
+  "descent-lab": {
+    "lead": "An outline marks a single step of gradient descent. A solid fill marks a run of several steps.",
+    "prompt": "The dashed line previews the next step at learning rate \\(\\eta\\). The switch shows or hides the steps already taken.",
+    "term": "Named parts",
+    "definition": "`.class('single-step')` gives the Take one step button a name that CSS can use. `descent-lab::part(single-step)` applies the outline. The Run 5 steps button uses `.class('run-steps')` for its solid fill. Both keep the built-in name `button`, so `descent-lab::part(button)` reaches both.",
+    "exampleTitle": "One style for every run",
+    "example": "The Run 10 steps button shares the `run-steps` style. `.enabledWhen(canStep)` enables it when another step is possible. Starting at \\(x=1.4\\) with \\(\\eta=0.35\\), `runSteps(10)` stops after nine steps because the next move is too small.",
+    "snippet": "s.button('Run 10 steps', () => runSteps(10))\n  .class('run-steps').enabledWhen(canStep);"
+  },
+  "theme-lab": {
+    "lead": "A theme sets the colours, lettering and control styles for a whole widget.",
+    "prompt": "Drag \\(P\\), slide the half-width control or type a value. All three change the same coordinate \\(x\\).",
+    "term": "Choosing a stylesheet",
+    "definition": "Calgary comes with `math-widgets.js` and works offline. The line `s.theme('calgary')` is optional. The copper band highlights changes to the readouts, including the area \\(2x(2-x^2/2)\\). Set `--widget-font-size` on the widget to resize labels, numbers and formulas together.",
+    "exampleTitle": "Changing the curve colour",
+    "example": "Save `:host { --widget-curve: #2455ce; }` in `my-theme.css` beside `index.html`. The Custom button loads that stylesheet over Calgary and turns the parabola blue. The Calgary button restores the built-in colours without moving the slider.",
+    "snippet": "s.button('Custom', () => s.theme('./my-theme.css'));\ns.button('Calgary', () => s.theme('calgary'));"
+  },
+  "shortest-path": {
+    "lead": "Reflecting one endpoint turns a route with a bend into a straight line.",
+    "prompt": "The Find minimum button moves \\(P\\) to the crossing of the dashed line and the bank.",
+    "term": "Reflection across the bank",
+    "definition": "`bank.point` keeps \\(P\\) on the bank. The function `length` adds \\(AP\\) and \\(PB\\) as \\(P\\) moves. `mw.reflect(A, bank)` gives the mirror image \\(A^{\\prime}\\). Since \\(AP=A^{\\prime}P\\), both routes have the same length. The shortest one passes through the intersection of the bank and the straight segment \\(A^{\\prime}B\\).",
+    "exampleTitle": "The foot of the perpendicular",
+    "example": "`mw.project(A, bank)` gives the point \\(H\\) directly below \\(A\\). The bank crosses \\(AA^{\\prime}\\) at its midpoint \\(H\\) and forms a right angle. Every point on the bank is therefore equally far from \\(A\\) and \\(A^{\\prime}\\).",
+    "snippet": "const H = mw.project(A, bank);\ns.attach(H, { label: 'H' });\ns.attach(mw.segment(A, H), { dash: true });"
+  },
+  "tangent-lab": {
+    "lead": "A sequence of steps can reveal a curve, its tangent and the meaning of its slope.",
+    "prompt": "The tangent is horizontal at \\(x=\\pi/2\\), where \\(\\cos x=0\\).",
+    "term": "A step in a scene",
+    "definition": "Each `s.step` describes what the right chevron plays next. The first draws \\(y=\\sin x\\). The second returns an array of two moves, so the tangent and its slope appear together. The third moves \\(P\\) to the crest. As \\(P\\) moves, `line.slope` estimates the derivative \\(f^{\\prime}(x)=\\cos x\\).",
+    "exampleTitle": "Hiding two objects together",
+    "example": "A fourth step fades out the tangent and formula together. The graph stays visible. After the last step the forward button becomes Restart.",
+    "snippet": "s.step('Hide the guides', () => [\n  s.fadeOut(line), s.fadeOut(formula)\n]);"
+  },
+  "start-steps": {
+    "lead": "A short lesson can guide the reader through a figure while leaving its controls active.",
+    "prompt": "Once the point appears, it can move anywhere along the visible parabola.",
+    "term": "An interactive sequence",
+    "definition": "The graph determines the coordinates of `P = f.point(1)`. Attach the graph and the point, then define the steps. The first step draws the graph and the second fades in P. Enabling dragging on the attached view lets readers move the point between steps.",
+    "exampleTitle": "A step that moves the point",
+    "example": "`s.viewOf(P).moveTo(0)` sets the horizontal coordinate to \\(0\\). The graph supplies \\(y=0^2=0\\), so the point moves to the vertex. `s.steps.layout('names')` displays a button for each step using its label.",
+    "snippet": "s.step('Find the vertex', () => s.viewOf(P).moveTo(0));\ns.steps.layout('names');"
+  }
+}

@@ -1,0 +1,6 @@
+{%- comment -%}Keep TeX delimiters intact. Code spans are literal JavaScript or CSS.{%- endcomment -%}
+{%- assign parts = include.text | split: '`' -%}
+{%- for part in parts -%}
+  {%- assign code = forloop.index0 | modulo: 2 -%}
+  {%- if code == 1 -%}<code>{{ part | escape }}</code>{%- else -%}{{ part | escape }}{%- endif -%}
+{%- endfor -%}

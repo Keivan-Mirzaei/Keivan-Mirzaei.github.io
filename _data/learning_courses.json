@@ -337,5 +337,121 @@
         ]
       }
     ]
+  },
+  "mathwidgets": {
+    "title": "Learn MathWidgets",
+    "slug": "mathwidgets",
+    "modules": [
+      {
+        "slug": "first-scenes",
+        "title": "First scenes",
+        "url": "/learning/mathwidgets/first-scenes/",
+        "topics": [
+          {
+            "slug": "make-a-point-move",
+            "title": "Make a point move",
+            "url": "/learning/mathwidgets/first-scenes/make-a-point-move/"
+          },
+          {
+            "slug": "connect-a-slider",
+            "title": "Connect a slider",
+            "url": "/learning/mathwidgets/first-scenes/connect-a-slider/"
+          },
+          {
+            "slug": "constrain-movement",
+            "title": "Constrain movement",
+            "url": "/learning/mathwidgets/first-scenes/constrain-movement/"
+          }
+        ]
+      },
+      {
+        "slug": "curves-and-area",
+        "title": "Curves and area",
+        "url": "/learning/mathwidgets/curves-and-area/",
+        "topics": [
+          {
+            "slug": "plot-a-curve",
+            "title": "Plot a curve",
+            "url": "/learning/mathwidgets/curves-and-area/plot-a-curve/"
+          },
+          {
+            "slug": "measure-signed-area",
+            "title": "Measure signed area",
+            "url": "/learning/mathwidgets/curves-and-area/measure-signed-area/"
+          },
+          {
+            "slug": "use-a-parameter",
+            "title": "Use a parameter",
+            "url": "/learning/mathwidgets/curves-and-area/use-a-parameter/"
+          }
+        ]
+      },
+      {
+        "slug": "vectors-and-transformations",
+        "title": "Vectors and transformations",
+        "url": "/learning/mathwidgets/vectors-and-transformations/",
+        "topics": [
+          {
+            "slug": "rotate-a-vector-field",
+            "title": "Rotate a vector field",
+            "url": "/learning/mathwidgets/vectors-and-transformations/rotate-a-vector-field/"
+          },
+          {
+            "slug": "transform-a-basis",
+            "title": "Transform a basis",
+            "url": "/learning/mathwidgets/vectors-and-transformations/transform-a-basis/"
+          },
+          {
+            "slug": "explore-a-spatial-curve",
+            "title": "Explore a spatial curve",
+            "url": "/learning/mathwidgets/vectors-and-transformations/explore-a-spatial-curve/"
+          }
+        ]
+      },
+      {
+        "slug": "layout-and-style",
+        "title": "Layout and style",
+        "url": "/learning/mathwidgets/layout-and-style/",
+        "topics": [
+          {
+            "slug": "arrange-the-controls",
+            "title": "Arrange the controls",
+            "url": "/learning/mathwidgets/layout-and-style/arrange-the-controls/"
+          },
+          {
+            "slug": "style-individual-buttons",
+            "title": "Style individual buttons",
+            "url": "/learning/mathwidgets/layout-and-style/style-individual-buttons/"
+          },
+          {
+            "slug": "choose-a-theme",
+            "title": "Choose a theme",
+            "url": "/learning/mathwidgets/layout-and-style/choose-a-theme/"
+          }
+        ]
+      },
+      {
+        "slug": "building-a-lesson",
+        "title": "Building a lesson",
+        "url": "/learning/mathwidgets/building-a-lesson/",
+        "topics": [
+          {
+            "slug": "solve-a-geometric-problem",
+            "title": "Reflect a path",
+            "url": "/learning/mathwidgets/building-a-lesson/solve-a-geometric-problem/"
+          },
+          {
+            "slug": "reveal-an-idea-in-steps",
+            "title": "Reveal an idea in steps",
+            "url": "/learning/mathwidgets/building-a-lesson/reveal-an-idea-in-steps/"
+          },
+          {
+            "slug": "publish-a-mini-lesson",
+            "title": "Publish a mini lesson",
+            "url": "/learning/mathwidgets/building-a-lesson/publish-a-mini-lesson/"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -72,3 +72,6 @@ exclude:
   - scripts
   - tests
   - vendor
+  # Local development tools stay out of the published documentation.
+  - widgets/scenes.html
+  - widgets/math-widgets.zip

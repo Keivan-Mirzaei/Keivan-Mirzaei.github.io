@@ -1,0 +1,46 @@
+/*-- scss:defaults --*/
+$presentation-font-size-root: 31px;
+$presentation-h1-font-size: 2.2em;
+$presentation-h2-font-size: 1.42em;
+$presentation-heading-color: #283f78;
+$body-color: #1d293a;
+$link-color: #27539b;
+
+/*-- scss:rules --*/
+.reveal .slides section > h2 {
+  color: white;
+  background: $presentation-heading-color;
+  padding: .16em .45em .2em;
+  margin-bottom: .55em;
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .reveal-scroll .reveal {
+    font-size: clamp(18px, 4.5vw, 22px);
+  }
+
+  // Reveal still scrolls by slide. Lay out its content at the phone's actual width.
+  .reveal-scroll .scroll-page section {
+    --slide-width: calc(100% - 36px);
+    --slide-height: auto;
+    --slide-scale: 1;
+    box-sizing: border-box;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+
+  .reveal-scroll .columns { display: block; }
+  .reveal-scroll .columns > .column {
+    display: block;
+    width: 100% !important; // Quarto writes column widths as inline styles.
+  }
+  .reveal-scroll .reveal .slides .columns > .column > :not(ul, ol) {
+    margin-inline: 0; // Remove the gutters between desktop columns.
+  }
+
+  .reveal-scroll .mathslides-graph text { font-size: 20px; }
+  .reveal-scroll .mathslides-control input,
+  .reveal-scroll .mathslides-control select,
+  .reveal-scroll .mathslides-action,
+  .reveal-scroll .mathslides-play { min-height: 44px; }
+}

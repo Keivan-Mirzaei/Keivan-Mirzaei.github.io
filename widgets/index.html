@@ -1,0 +1,65 @@
+---
+layout: default
+title: MathWidgets examples
+breadcrumb: Examples
+description: Explore interactive MathWidgets figures and copy the HTML for your own page.
+permalink: /widgets/index.html
+section: applications
+mathwidgets_docs: true
+---
+<link data-page-style rel="stylesheet" href="gallery.css">
+<link data-page-style rel="stylesheet" href="examples/descent-lab.css">
+<link data-page-style rel="stylesheet" href="examples/field-lab.css">
+<script defer src="math-widgets.js"></script>
+<template id="formula-renderer"><script src="mathjax-svg.js"></script></template>
+<script defer src="gallery.js"></script>
+<div class="page-wrap mw-docs gallery">
+  <header class="page-heading">
+    <a class="examples-back" href="#gallery" data-full-navigation hidden>← All examples</a>
+    <h1 id="gallery-title" tabindex="-1">Examples</h1>
+    <p class="page-description" id="hint">Explore a figure, then copy the HTML to use it in your own page.</p>
+    <nav aria-label="MathWidgets resources">
+      <a href="../learning/mathwidgets/">Lessons</a>
+      <a href="reference.html">API reference</a>
+      <a href="https://github.com/Keivan-Mirzaei/MathWidgets">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <section id="gallery" aria-labelledby="gallery-title">
+    <noscript>Enable JavaScript to load these figures.</noscript>
+    <div class="gallery-tools">
+      <div role="group" aria-label="Filter by topic" id="topics">
+        <button aria-pressed="true">All</button>
+        <button aria-pressed="false">Geometry</button>
+        <button aria-pressed="false">Calculus</button>
+        <button aria-pressed="false">Curves</button>
+        <button aria-pressed="false">Puzzles</button>
+      </div>
+      <input type="search" aria-label="Search examples" placeholder="Search examples" id="search">
+    </div>
+    <div id="examples">
+      <a data-full-navigation id="rose-lab" href="#rose-lab" data-topic="Curves" data-hint="Change the frequency to vary the number of petals, then trace the nested curves.">Rose curves</a>
+      <a data-full-navigation id="field-lab" href="#field-lab" data-topic="Calculus" data-hint="Drag the center and turn the dial to change the flow from a source to a vortex or a sink.">Vector field</a>
+      <a data-full-navigation id="space-lab" href="#space-lab" data-topic="Geometry" data-hint="Drag to orbit the cylinder. Play the motion and compare the top and side views.">A helix in 3D</a>
+      <a data-full-navigation id="bezier-lab" href="#bezier-lab" data-topic="Curves" data-hint="Drag the four control points. Play the construction to see successive interpolations trace the curve.">Cubic Bézier curves</a>
+      <a data-full-navigation id="gaussian-kl" href="#gaussian-kl" data-topic="Calculus" data-hint="Drag the peak of the green curve and adjust its spread to compare the two directions of KL divergence.">Gaussian KL divergence</a>
+      <a data-full-navigation id="thales-demo" href="#thales-demo" data-topic="Geometry" data-hint="Drag C along the semicircle. The angle at C stays at 90° as the two sides change length.">Thales’ theorem</a>
+      <a data-full-navigation id="fourier-waves" href="#fourier-waves" data-topic="Curves" data-hint="Each rotating arrow contributes a sine wave. Add terms to see the sum approach the chosen signal.">Fourier series</a>
+      <a data-full-navigation id="matrix-lab" href="#matrix-lab" data-topic="Geometry" data-hint="Adjust the shear to move the square. The arrows show the images of the two basis vectors.">Shear a square</a>
+      <a data-full-navigation id="cups-scene" href="#cups-scene" data-topic="Puzzles" data-hint="Select two cups and flip them together. The scene keeps track of each move.">Three cups</a>
+      <a data-full-navigation id="integral-lab" href="#integral-lab" data-topic="Calculus" data-hint="Move the upper limit to see how the area below the axis subtracts from the integral.">Signed area</a>
+      <a data-full-navigation id="shortest-path" href="#shortest-path" data-topic="Geometry" data-hint="Drag the meeting point along the bank. The reflected path becomes a straight line at the minimum.">The shortest path</a>
+      <a data-full-navigation id="transform-lab" href="#transform-lab" data-topic="Geometry" data-hint="Drag a vertex and trace the three medians to locate the centroid.">Triangle transformations</a>
+      <a data-full-navigation id="descent-lab" href="#descent-lab" data-topic="Calculus" data-hint="Change the step size to see how a gradient descent step can cross the ridge between two valleys.">Gradient descent</a>
+      <a data-full-navigation id="tangent-lab" href="#tangent-lab" data-topic="Calculus" data-hint="Use the right chevron to draw the sine curve, reveal its tangent and move the point of contact.">Tangent to a sine curve</a>
+      <a data-full-navigation id="riemann-sums" href="#riemann-sums" data-topic="Calculus" data-hint="Increase the number of rectangles and compare lower and upper sums on each graph.">Riemann sums</a>
+    </div>
+    <p id="no-results" role="status" hidden>No matching examples. Try a different search or topic.</p>
+  </section>
+  <section id="detail" aria-labelledby="gallery-title" hidden>
+    <div id="demo"></div>
+    <h2>Use this example</h2>
+    <p>Save this as <code>index.html</code> beside <a href="math-widgets.js" download>math-widgets.js</a><span id="formula-download" hidden> and <a href="mathjax-svg.js" download>mathjax-svg.js</a></span>. Open the file in your browser.</p>
+    <div class="code-tools">index.html<button type="button" id="copy" aria-live="polite" disabled>Copy HTML</button></div>
+    <pre class="highlight" tabindex="0"><code id="source" class="language-html" data-lang="html"></code></pre>
+  </section>
+</div>

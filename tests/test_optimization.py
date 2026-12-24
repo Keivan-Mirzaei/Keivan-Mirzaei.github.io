@@ -33,6 +33,27 @@ class AssetVersions(unittest.TestCase):
             self.assertEqual(first[style], changed[style])
             self.assertNotIn(f"math.mjs?v={first[leaf]}", parent.read_text())
 
+    def test_gallery_versions_the_runtime_and_cards_without_changing_copyable_code(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            folder = root / "widgets"
+            (folder / "examples").mkdir(parents=True)
+            library = folder / "math-widgets.js"
+            example = folder / "examples/demo.js"
+            page = folder / "index.html"
+            library.write_text("var MathWidgets = {}")
+            example.write_text("MathWidgets.point(1, 2)")
+            page.write_text('<script src="math-widgets.js"></script>'
+                            '<template data-example-src="examples/demo.js">math-widgets.js</template>')
+            first = optimizer.optimize(root)
+            self.assertIn(f'src="math-widgets.js?v={first[library]}"', page.read_text())
+            self.assertIn(f'data-example-src="examples/demo.js?v={first[example]}"', page.read_text())
+            self.assertIn('>math-widgets.js</template>', page.read_text())
+            example.write_text("MathWidgets.point(1, 3)")
+            updated = optimizer.optimize(root)
+            self.assertNotIn(first[example], page.read_text())
+            self.assertEqual(first[library], updated[library])
+
     def test_modules_are_refreshed_transitively_and_html_urls_never_get_two_queries(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()

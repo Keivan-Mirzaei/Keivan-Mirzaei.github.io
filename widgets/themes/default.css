@@ -1,0 +1,148 @@
+
+:host { display: block; min-width: 0; max-width: 100%; color: inherit; }
+*, *::before, *::after { box-sizing: border-box; }
+.widget {
+  --accent: var(--widget-accent, var(--green, light-dark(#285b46, #a5d6b4)));
+  --rule: var(--widget-border, var(--line, color-mix(in srgb, currentColor 26%, transparent)));
+  font: 1rem/1.45 var(--widget-font, system-ui, sans-serif);
+  color: var(--widget-ink, inherit);
+  display: grid; gap: .75em; min-width: 0;
+  -webkit-user-select: none; user-select: none;
+}
+.widget :read-write { -webkit-user-select: text; user-select: text; }
+.views, .controls, .results { min-width: 0; }
+.views { display: grid; gap: .7em; }
+.views[data-formula=top] > [part~=formula] { order: -1; }
+.views[data-formula=bottom] > [part~=formula] { order: 1; }
+.widget:has(> [part~=layout-body]) { container: mw-layout / inline-size; }
+[part~=layout-body] { display: flex; gap: inherit; min-width: 0; align-items: center; }
+[part~=layout-body] > :not([part~=sidebar]) { flex: 1 1 0; min-width: 0; }
+[part~=sidebar] {
+  display: grid; gap: inherit; min-width: 0; width: var(--widget-sidebar, 12em);
+  max-width: 42%; grid-template-columns: minmax(0, 1fr);
+}
+[part~=layout-body][data-sides=both] > [part~=sidebar] { max-width: 29%; }
+[part~=sidebar]:not(:has(> :not(:empty))) { display: none; }
+[part~=sidebar] > :not(:empty) { display: grid; grid-template-columns: minmax(0, 1fr); }
+@container mw-layout (max-width: 42rem) {
+  [part~=layout-body][data-sides=both] { display: grid; }
+  [part~=layout-body][data-sides=both] > [part~=sidebar] { width: auto; max-width: none; }
+}
+@container mw-layout (max-width: 25rem) {
+  [part~=layout-body] { display: grid; }
+  [part~=layout-body] > [part~=sidebar] { width: auto; max-width: none; }
+}
+[part~=formula] {
+  min-width: 0; max-width: 100%; overflow-x: auto; padding-block: .25em;
+  font-size: 1.35em; color: var(--widget-math, inherit);
+}
+[part~=formula] math { width: max-content; margin-inline: auto; font-family: math; }
+.controls, .results { display: flex; flex-wrap: wrap; align-items: center; gap: .55em .9em; }
+[part~=history] { display: flex; flex-wrap: wrap; gap: inherit; max-width: 100%; }
+[part~=step-controls] {
+  flex: 1 1 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center; gap: .6em; padding-top: .8em; border-top: 1px solid var(--rule);
+}
+[part~=step-caption] { text-align: center; overflow-wrap: anywhere; font-weight: 550; }
+[part~=step-next] { color: var(--widget-button-ink, white); background: var(--widget-button, #116b59); }
+.controls:has(> [part~=step-controls]) { container: mw-controls / inline-size; }
+@container mw-controls (max-width: 20em) {
+  [part~=step-controls] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [part~=step-caption] { grid-column: 1 / -1; grid-row: 1; }
+}
+@container mw-controls (max-width: 11em) {
+  [part~=step-controls] { grid-template-columns: minmax(0, 1fr); }
+}
+.playback { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: .6em; min-width: 0; }
+.views:empty, .controls:empty, .results:empty { display: none; }
+.control {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .28em .5em;
+  min-width: 0; max-width: 100%;
+}
+.control:has(> input[type=range]) { flex: 1 1 13em; display: grid; grid-template-columns: minmax(0,1fr) auto; }
+.control:has(> input[type=range]) .control-value { grid-column: 2; grid-row: 1; }
+.control > input[type=range] { width: 100%; min-width: 0; margin: 0; grid-column: 1 / -1; grid-row: 2; }
+.control:has(> .dial) {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); flex: 1 1 11em;
+  gap: 0 1em; align-items: end; padding: 6px;
+}
+.control:has(> .dial) .control-value { align-self: start; }
+.dial, .playback button[part~=dial-button] {
+  --size: max(44px, var(--widget-dial-size, 52px));
+  width: var(--size); height: var(--size); border-radius: 50%;
+}
+.dial {
+  position: relative; grid-area: 1 / 1 / 3 / 2; align-self: start;
+  color: var(--widget-point, var(--accent));
+  touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle, currentColor 3px, transparent 3.5px) var(--widget-surface, Canvas);
+  box-shadow: 0 0 0 2px var(--mw-track, var(--rule));
+}
+.dial::before, .dial::after {
+  content: ""; position: absolute;
+  background: currentColor; transform: rotate(var(--dial-angle));
+}
+.dial::before {
+  top: calc(50% - 1px); left: 50%; width: 50%; height: 2px;
+  transform-origin: left center;
+}
+.dial::after {
+  top: calc(50% - 6px); right: -6px; width: 12px; height: 12px;
+  border-radius: 50%; transform-origin: calc(6px - var(--size) / 2) center;
+  box-shadow: 0 0 0 2px var(--widget-surface, Canvas);
+}
+.dial input[type=range] {
+  position: absolute; inset: 0; margin: 0; width: 100%; height: 100%;
+  opacity: 0; pointer-events: none;
+}
+.dial:active { cursor: grabbing; }
+.dial:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 7px; }
+.control { accent-color: var(--widget-accent, var(--accent)); }
+button, select { font: inherit; color: inherit; }
+button, select {
+  border: 1px solid var(--rule); border-radius: .3em; padding: .35em .75em;
+  background: var(--widget-surface, Canvas); color: var(--widget-ink, CanvasText);
+}
+button { cursor: pointer; }
+button:not(:disabled):hover { border-color: var(--accent); }
+button:disabled { cursor: default; opacity: .5; }
+.playback button { min-width: 5.25em; color: var(--widget-button-ink, white); background: var(--widget-button, #116b59); border-color: transparent; }
+.playback button[part~=dial-button] {
+  display: flex; align-items: center; justify-content: center;
+  flex: none; min-width: 0; padding: 0;
+}
+[part~=dial-button] svg {
+  width: 48%; height: 48%; pointer-events: none;
+  fill: currentColor; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drag-handle:focus-visible .point { stroke: var(--accent); stroke-width: 3; }
+/* A draggable point has a large invisible target. Show keyboard focus on its halo. */
+[part~=geometry-point][role=slider] { outline: none; -webkit-tap-highlight-color: transparent; }
+[part~=geometry-point]:focus-visible [part~=drag-halo] { stroke: var(--accent); stroke-width: 2; }
+.result { display: flex; gap: .5em; align-items: baseline; }
+.result-value { font-weight: 600; overflow-wrap: anywhere; }
+.result-value, .control-value { font-variant-numeric: tabular-nums; }
+.mw-grid { display: grid; width: min(100%, calc(var(--mw-columns) * 4.5em)); grid-template-columns: repeat(var(--mw-columns), minmax(0, 1fr)); gap: .2em; }
+.mw-cell { display: grid; justify-items: center; align-content: center; padding: .25em .12em; gap: .2em; }
+.mw-cell[aria-pressed]::before { content: ''; width: .65em; height: .65em; border: 1px solid currentColor; border-radius: 50%; }
+.mw-cell[aria-pressed=true] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--widget-surface, Canvas)); }
+.mw-cell[aria-pressed=true]::before { background: currentColor; }
+@media (pointer: coarse) {
+  button, select, input[type=range], .control:has(input[type=checkbox]) { min-height: 44px; }
+}
+.scene-layout { display: flex; flex-wrap: wrap; gap: .55em; min-width: 0; }
+.scene-layout[data-columns] { display: grid; grid-template-columns: repeat(var(--scene-columns), minmax(0, 1fr)); }
+.scene-layout > * { min-width: 0; max-width: 100%; }
+.scene-layout[part~=scene-column] { display: grid; grid-template-columns: minmax(0, 1fr); }
+.scene-layout[part~=scene-row]:not([data-columns]) { align-items: center; }
+.scene-layout[part~=scene-row] > :is(svg, .views) { flex: 2 1 14em; }
+.scene-layout[part~=scene-row] > :is(.scene-layout, .controls, .results) { flex: 1 1 10em; }
+.scene-layout[part~=scene-row] > :is(.controls, .results):not(:empty) { display: grid; grid-template-columns: minmax(0, 1fr); }
+.scene-choice { position: relative; min-height: 44px; min-width: 0; max-width: 100%; padding: .4em; touch-action: manipulation; }
+.scene-choice[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--widget-surface, Canvas)); box-shadow: inset 0 0 0 1px var(--accent); }
+.scene-choice[aria-pressed="true"]::after { content: '✓' / ''; position: absolute; inset: .1em .3em auto auto; color: var(--accent); font-weight: bold; }
+.scene-choice[aria-disabled="true"] { cursor: default; }
+@media (forced-colors: active) {
+  .scene-choice[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+}

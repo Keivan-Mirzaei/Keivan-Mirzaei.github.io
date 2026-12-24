@@ -1,0 +1,83 @@
+/* Keep the course readable even when Studio opens directly from disk. */
+body:has(:is(#learn, #reader):not([hidden])) { background: #fcfcf9; }
+#learn, #reader {
+  --paper: #fcfcf9;
+  --path: #dce2e6;
+  --current: #a66e24;
+  --green: #285b46;
+  margin-inline: auto;
+  padding: 26px 12px 42px;
+}
+#learn { max-width: 840px; }
+#resume { flex-shrink: 0; }
+#course { margin: 44px 0 34px; }
+#course section { position: relative; padding-left: 48px; }
+#course section:not(:last-child)::before {
+  content: ""; position: absolute; top: 16px; left: 12px; height: 100%; width: 1px; background: var(--path);
+}
+#course h3 { display: flex; gap: 14px; font: 400 26px/32px Georgia, serif; letter-spacing: -.025em; }
+#course h3 span { font: 500 15px/32px system-ui, sans-serif; color: var(--muted); }
+#course h3::before, #course i {
+  display: block; content: ""; width: 11px; height: 11px; border-radius: 50%;
+  background: #bdc8d0; box-shadow: 0 0 0 4px var(--paper);
+}
+#course h3::before { position: absolute; top: 10px; left: 7px; }
+#course nav { display: flex; max-width: 630px; padding: 16px 0 32px; }
+#course a {
+  display: flex; position: relative; flex-direction: column; align-items: center; justify-content: flex-end;
+  flex: 1; min-width: 0; gap: 12px; color: #485864; text-align: center; font-size: 14px; line-height: 1.4;
+}
+#course a span { display: flex; min-height: 40px; align-items: flex-end; padding: 0 8px; }
+#course a::before { content: ""; position: absolute; inset: auto 0 33px; height: 1px; background: var(--path); }
+#course a:first-child::before { left: 50%; }
+#course a:last-child::before { right: 50%; }
+#course i { position: relative; }
+#course small { line-height: 16px; font-size: 12px; }
+#course a[aria-current] { font-weight: 600; color: var(--current); }
+#course a[aria-current] i, #course .current h3::before {
+  border-radius: 0; transform: rotate(45deg) scale(.85); background: var(--current);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--current);
+}
+#course a:hover { color: var(--green); }
+#course a:hover i { background: var(--green); }
+.course-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: var(--green); }
+.course-links a:not(.primary):hover { text-decoration: underline; text-underline-offset: 4px; }
+#reader { max-width: 710px; }
+#reader > nav { justify-content: space-between; }
+#chapter, #reader figcaption { color: var(--muted); font-size: 13px; }
+#reader h2 { margin: 34px 0 14px; font-size: clamp(36px, 5vw, 48px); }
+#reader p { font: 18px/1.65 Georgia, serif; overflow-wrap: anywhere; }
+#reader #lead { color: #43534c; font-size: 21px; }
+#reader figure { margin: 25px 0 36px; }
+#reader-preview iframe { height: 300px; }
+#reader figcaption { margin-top: 12px; text-align: center; }
+#reader :is(section, aside) { margin-block: 28px; border-radius: 6px; padding: clamp(18px, 4vw, 28px); }
+#reader .definition { background: #edf3e7; }
+#reader .worked { background: #f1f2ef; }
+#reader :is(aside, section) > span {
+  float: right; margin: 0 0 10px 16px; color: var(--green);
+  display: table; padding: 4px 9px; border-radius: 3px; background: #285b4610;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px;
+}
+#reader h3 { font-size: 16px; margin-bottom: 16px; }
+#reader :is(.definition, .worked) h3::after {
+  content: ""; display: block; width: 28px; margin-top: 8px; border-bottom: 2px solid #285b4680;
+}
+#reader :is(.definition, .worked) p { font: 17px/1.85 Georgia, serif; }
+#reader code { font: 14px/1.65 var(--mono); }
+#reader pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 14px 16px; margin: 14px 0 0; }
+#reader details { border-top: 1px solid var(--rule); padding: 12px 0; }
+#reader summary { cursor: pointer; color: var(--green); font-size: 15px; }
+#reader math, #prompt math { font-size: 1.08em; }
+#open-lesson { margin-top: 10px; }
+#reader-nav { margin-top: 42px; }
+@media (max-width: 610px) {
+  #learn, #reader { padding-top: 8px; }
+  #learn .section-head { flex-wrap: wrap; gap: 16px; }
+  #course { margin-top: 28px; }
+  #course h3 { font-size: 22px; gap: 8px; }
+  #course section { padding-left: 32px; }
+  #course a { font-size: 12px; }
+  #course a span { padding: 0 3px; overflow-wrap: anywhere; }
+  #reader :is(aside, section) > span { float: none; margin: 0 0 9px; }
+}

@@ -1,0 +1,62 @@
+
+---
+# You may copy and adapt this example for your own presentations.
+title: "Comparing Gaussian distributions"
+format: mathslides-revealjs
+---
+
+## How much does shifting the mean cost?
+
+```mathplot
+define GaussianKL(startMean=1, startSpread=1)
+title: Gaussian densities
+x: -6.5 .. 6.5
+y: 0 .. 0.86
+mean = slider(-2, 2, startMean, 0.05)
+spread = slider(0.5, 1.5, startSpread, 0.05)
+scale = sqrt(2*pi)
+P(x) = exp(-((x-mean)/spread)^2/2) / (spread*scale)
+Q(x) = exp(-x^2/2) / scale
+shade(P)
+D = (mean^2 + spread^2 - 1 - 2*log(spread))/2
+readout("KL divergence (nats)", D)
+on button("Match reference") set mean = 0, spread = 1
+```
+
+:::: {.columns}
+
+::: {.column width="40%"}
+The solid density $P$ has mean $m$ and standard deviation $\sigma$. The dashed reference $Q$ is standard normal.
+
+$$
+D_{\mathrm{KL}}=\int P\log(P/Q)\,dx.
+$$
+
+Keep $\sigma=1$. Compare $m=1$ and $m=-1$. Does the direction matter?
+:::
+
+::: {.column width="60%"}
+```mathplot
+use GaussianKL()
+```
+:::
+
+::::
+
+## Is matching the mean enough?
+
+:::: {.columns}
+
+::: {.column width="40%"}
+Both means now equal zero. The solid density starts with half the reference’s standard deviation.
+
+Increase the spread from $0.5$ to $1$. What happens to the divergence? Press **Match reference** to check where it vanishes.
+:::
+
+::: {.column width="60%"}
+```mathplot
+use GaussianKL(startMean=0, startSpread=0.5)
+```
+:::
+
+::::

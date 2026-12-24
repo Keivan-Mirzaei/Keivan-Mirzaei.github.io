@@ -1,13 +1,16 @@
 """Exercise authoring and rendering without writing test content into the site."""
 
 import json
+from html import unescape
 from html.parser import HTMLParser
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from textwrap import indent
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +47,160 @@ class ProblemRows(HTMLParser):
 
 
 class ContentWorkflow(unittest.TestCase):
+    def check_widget_scripts(self, html, scene=None, prefix=""):
+        """The gallery defers the renderer. Individual scenes only need MathJax for formulas."""
+        expected = [prefix + "math-widgets.js"]
+        if scene is None or re.search(r"\b(?:s\.math|(?:mw|MathWidgets)\.matrix)\b|\$(?!\{)[^$\n]+\$", scene):
+            expected.append(prefix + "mathjax-svg.js")
+        scripts = re.findall(r'<script\b[^>]*\bsrc="([^"?]*(?:math-widgets|mathjax-svg)\.js)(?:\?[^"]*)?"', html)
+        self.assertEqual(scripts, expected)
+
+    def test_calgary_reference_matches_public_variables(self):
+        widgets = ROOT / "widgets"
+        reference = (widgets / "reference.html").read_text()
+        style_index = reference.split('id="calgary-variables"', 1)[1].split('</details>', 1)[0]
+        files = [widgets / "themes/calgary.css", *widgets.glob("src/*.mjs")]
+        variables = re.compile(r"--(?:widget|geometry)-[a-z-]+")
+        public = {name for path in files if path.name != "theme-css.mjs"
+                  for name in variables.findall(path.read_text())}
+        self.assertEqual(set(variables.findall(style_index)), public)
+
+    def check_widget_gallery(self, destination):
+        """Each card maps to a real browser example and its optional CSS."""
+        root = destination / "widgets"
+        gallery = (root / "index.html").read_text()
+        reference = (root / "reference.html").read_text()
+        for page in (gallery, reference):
+            self.check_widget_scripts(page)
+            self.assertIn('href="https://github.com/Keivan-Mirzaei/MathWidgets"', page)
+            self.assertNotIn("scenes.html", page)
+            self.assertNotIn("math-widgets.zip", page)
+            self.assertRegex(page, r'<a [^>]*href="math-widgets\.js"[^>]*download')
+            self.assertIn('data-page-reload="true"', page)
+            self.assertIn('aria-label="Site navigation"', page)
+            self.assertIn('href="/mathwidgets/">MathWidgets</a>', page)
+            self.assertIn('class="page-heading"', page)
+            self.assertNotIn('docs-header', page)
+            self.assertNotIn('counter-lab', page)
+            self.assertNotIn('lights-out-board', page)
+        cards = {}
+        self.assertIn('<template id="formula-renderer"><script src="mathjax-svg.js"></script></template>', gallery)
+
+        def collect(tag, attrs):
+            fields = dict(attrs)
+            if tag == "a" and "data-topic" in fields:
+                key = fields["id"]
+                self.assertNotIn(key, cards)
+                self.assertEqual(fields["href"], "#" + key)
+                self.assertIn("data-full-navigation", fields)
+                cards[key] = fields.get("data-tag", key)
+
+        parser = HTMLParser()
+        parser.handle_starttag = collect
+        parser.feed(gallery)
+        examples = root / "examples"
+        self.assertEqual(len(cards), 15)
+        self.assertEqual([key for key in cards if "cup" in key], ["cups-scene"])
+        self.assertFalse({"counter-lab", "lights-out", "manim-demo"}.intersection(cards))
+        self.assertTrue(set(cards) <= {p.stem for p in examples.glob("*.js")})
+        listings = dict(re.findall(r'<template id="code-([^"]+)" data-example-src="examples/\1[.]js">(.*?)</template>', gallery, re.S))
+        self.assertEqual(set(listings), set(cards))
+        for key, tag in cards.items():
+            script = (examples / (key + ".js")).read_text()
+            self.assertRegex(script, rf"""MathWidgets\.(?:scene|defineWidget)\(['"]{re.escape(tag)}['"]""")
+            self.assertNotIn("</script", script.lower())
+            self.assertIn('<span class="nt">', listings[key])
+            copied = unescape(re.sub(r"<[^>]+>", "", listings[key]))
+            self.check_widget_scripts(copied, script)
+            if key == "gaussian-kl":
+                self.assertIn(r"Mean $\\mu$", copied)
+                self.assertIn(r"$D_{\\mathrm{KL}}(P\\parallel Q)$", copied)
+                self.assertIn('<script src="mathjax-svg.js"></script>', copied)
+            if key == "cups-scene":  # JavaScript template substitutions alone are plain text.
+                self.assertNotIn("mathjax-svg.js", copied)
+            self.assertIn('<script src="math-widgets.js"></script>', copied)
+            self.assertIn(f'<{tag}></{tag}>', copied)
+            self.assertIn(f"<script>\n{indent(script.strip(), '  ')}\n</script>", copied)
+            sheet = examples / (key + ".css")
+            if sheet.exists():
+                self.assertIn(f'href="examples/{sheet.name}"', gallery)
+                self.assertIn(f"<style>\n{indent(sheet.read_text().strip(), '  ')}\n</style>", copied)
+
+        # Syntax markup must never change the text copied from the API reference.
+        original = (ROOT / "widgets/reference.html").read_text()
+        blocks = re.findall(r'<pre[^>]*><code>(.*?)</code></pre>', original, re.S)
+        formatted = re.findall(r'<pre class="highlight"[^>]*><code [^>]+>(.*?)</code></pre>', reference, re.S)
+        self.assertGreater(len(blocks), 0)
+        self.assertEqual(len(formatted), len(blocks))
+        for raw, highlighted in zip(blocks, formatted):
+            self.assertIn('<span class="', highlighted)
+            self.assertEqual(unescape(re.sub(r"<[^>]+>", "", highlighted)), unescape(raw))
+
+    def check_widget_course(self, source, destination):
+        """Each live lesson provides a complete page for the GitHub browser file."""
+        def highlighted_text(html, language):
+            """Read the highlighted code as plain text, retaining indentation."""
+            block = html.partition(f'data-lang="{language}">')[2].partition('</code>')[0]
+            self.assertIn('<span class="', block)
+            parts = []
+            parser = HTMLParser()
+            parser.handle_data = parts.append
+            parser.feed(block)
+            return ''.join(parts)
+
+        course = json.loads((source / "_data/learning_courses.json").read_text())["mathwidgets"]
+        lessons = json.loads((source / "widgets/_studio/lessons.json").read_text())
+        outline = (destination / "learning/mathwidgets/index.html").read_text()
+        self.assertEqual(len(course["modules"]), 5)
+        self.assertEqual(len(lessons), 15)
+        urls = {"/learning/mathwidgets/"}
+        seen = []
+        for chapter, module in enumerate(course["modules"], 1):
+            self.assertIn(f'id="{module["slug"]}"', outline)
+            self.assertEqual(len(module["topics"]), 3)
+            for number, topic in enumerate(module["topics"], 1):
+                url = topic["url"]
+                with self.subTest(topic=url):
+                    self.assertNotIn(url, urls)
+                    urls.add(url)
+                    self.assertIn(f'href="{url}"', outline)
+                    html = (destination / url.strip("/") / "index.html").read_text()
+                    self.assertIn(f'<span aria-current="page">{chapter}.{number} ', html)
+                    self.assertIn(f'href="{url}" aria-current="page"', html)
+                    self.assertIn('id="reading-dock"', html)
+                    self.assertIn('id="topic-map"', html)
+                    self.assertIn('src="/widgets/math-widgets.js', html)
+                    scene = html.partition("MathWidgets.scene('")[2].partition("'")[0]
+                    self.assertIn(scene, lessons)
+                    seen.append(scene)
+                    self.assertIn(f"MathWidgets.scene('{scene}'", html)
+                    self.assertIn(f'<{scene}>', html)
+                    self.assertIn('data-topic-math="true"', html)
+                    self.assertIn('\\(', html)
+                    self.assertIn('How it works', html)
+                    self.assertIn('Figure code', html)
+                    self.assertIn('href="https://github.com/Keivan-Mirzaei/MathWidgets"', html)
+                    self.assertIn('href="/widgets/math-widgets.js" download', html)
+                    self.assertNotIn('scenes.html', html)
+                    self.assertNotIn('Studio', html)
+                    self.assertIn('Copy HTML', html)
+                    worked, _, figure_code = html.partition('Figure code')
+                    self.assertEqual(highlighted_text(worked, 'javascript'), lessons[scene]['snippet'])
+                    copied = highlighted_text(figure_code, 'html')
+                    self.assertIn('<script src="math-widgets.js"></script>', copied)
+                    self.assertIn(f'<{scene}></{scene}>', copied)
+                    live_code = html.partition(f"<script>MathWidgets.scene('{scene}'")[2].partition('</script>')[0]
+                    self.check_widget_scripts(html, live_code, prefix="/widgets/")
+                    self.check_widget_scripts(copied, live_code)
+                    self.assertIn(indent(f"MathWidgets.scene('{scene}'{live_code.strip()}", "  "), copied)
+                    for asset in (source / 'widgets/examples').glob(f'{scene}.*'):
+                        self.assertIn(indent(asset.read_text().strip(), "  "), copied)
+                    self.assertNotIn('id="exercise-data"', html)
+                    self.assertNotIn('id="practice"', html)
+                    self.assertNotIn('Try it yourself', html)
+                    self.assertNotIn('Worked solution', html)
+        self.assertCountEqual(seen, lessons.keys())
+
     def test_templates_and_publication(self):
         with tempfile.TemporaryDirectory(prefix="notebook-test-") as directory:
             source = Path(directory) / "source"
@@ -201,6 +358,39 @@ For $$\lvert h\rvert \leq 1$$, the slice has radius $$\sqrt{1-h^2}$$.
             self.assertIn('type="importmap"', graph)
             self.assertIn('type="module"', graph)
             self.assertIn('stereographic-projection.mjs', graph)
+            # The product page shares the gallery's source and loads only on this page.
+            apps = (destination / "applications/index.html").read_text()
+            home = (destination / "mathwidgets/index.html").read_text()
+            demo = (destination / "assets/js/widgets/field-demo.mjs").read_text()
+            self.assertIn('href="/mathwidgets/"', apps)
+            self.assertIn('src="/widgets/mathwidgets.svg"', home)
+            icon = (destination / "assets/images/applications/mathwidgets.svg").read_text()
+            self.assertIn((source / "widgets/mathwidgets.svg").read_text().strip(), icon)
+            self.assertNotIn('field-demo.mjs', apps)
+            self.assertIn('data-widget-src="/assets/js/widgets/field-demo.mjs"', home)
+            self.assertIn('/widgets/index.html#field-lab', home)
+            self.assertIn('href="https://github.com/Keivan-Mirzaei/MathWidgets"', home)
+            self.assertIn('href="/widgets/math-widgets.js" download', home)
+            self.assertNotIn('scenes.html', home)
+            self.assertFalse((destination / "widgets/math-widgets.zip").exists())
+            self.assertNotIn('id="sources"', (destination / 'widgets/scenes.html').read_text())
+            self.check_widget_gallery(destination)
+            self.assertNotIn('<!doctype html>', demo.lower())
+            self.assertIn((source / "widgets/math-widgets.js").read_text().strip(), demo)
+            self.assertIn('<field-lab>', home)
+            self.assertNotIn('data-demo=', home)
+            self.assertNotIn("scene('rose-lab'", demo)
+            self.assertNotIn("scene('thales-demo'", demo)
+            example = (source / "widgets/examples/field-lab.js").read_text().strip()
+            self.assertIn(example, demo)
+            prefix = "const listing = "
+            listing = next(line for line in demo.splitlines() if line.startswith(prefix))
+            markup = json.loads(listing[len(prefix):].rstrip(";"))
+            content = []
+            parser = HTMLParser()
+            parser.handle_data = content.append
+            parser.feed(markup)
+            self.assertEqual("".join(content).strip(), example)
             # Absolute-value bars previously became Markdown table separators.
             polynomial = page("conservative-polynomials")
             self.assertNotIn('<table>', polynomial)
@@ -221,6 +411,8 @@ For $$\lvert h\rvert \leq 1$$, the slice has radius $$\sqrt{1-h^2}$$.
             self.assertIn("Calculus for Engineers and Scientists", catalogue)
             self.assertNotIn("275", catalogue)
             self.assertIn('class="course" href="/learning/calculus/"', catalogue)
+            self.assertIn('class="course" href="/learning/mathwidgets/"', catalogue)
+            self.check_widget_course(source, destination)
             self.assertNotIn('<details>', catalogue)
             self.assertTrue((destination / "learning/calculus/index.html").is_file())
             course = json.loads((source / "_data/learning_courses.json").read_text())["calculus"]

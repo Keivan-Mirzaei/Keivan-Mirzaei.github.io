@@ -30,7 +30,7 @@
   {% if page.gadget == 'pomodoro' %}<link data-page-style rel="stylesheet" href="{{ '/assets/css/puzzle-game.css' | relative_url }}">{% endif %}
   <script type="module" src="{{ '/assets/js/app.mjs' | relative_url }}"></script>
 </head>
-<body{% if page.course_key %} data-page-reload="true" data-topic-math="{{ page.math | default: false }}"{% endif %} data-site-shell data-page-gadget="{{ page.gadget }}" data-page-math="{{ page.math | default: false }}" data-page-search="{{ page.search_page | default: false }}" data-page-problem="{% if page.format == 'problem' or page.problem_disclosures %}true{% else %}false{% endif %}"{% if page.layout == 'puzzle' %} class="puzzle-page"{% endif %}>
+<body{% if page.course_key or page.mathwidgets_docs %} data-page-reload="true"{% endif %}{% if page.course_key %} data-topic-math="{{ page.math | default: false }}"{% endif %} data-site-shell data-page-gadget="{{ page.gadget }}" data-page-math="{{ page.math | default: false }}" data-page-search="{{ page.search_page | default: false }}" data-page-problem="{% if page.format == 'problem' or page.problem_disclosures %}true{% else %}false{% endif %}"{% if page.layout == 'puzzle' %} class="puzzle-page"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   <aside class="sidebar" id="sidebar" aria-label="Site navigation">
     <a class="identity" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
@@ -70,7 +70,7 @@
         {% if page.course_key %}
         {% include learning/topbar-breadcrumb.html %}
         {% else %}
-        <nav class="topbar-title" aria-label="Breadcrumb">
+        <nav class="topbar-title{% if page.mathwidgets_docs %} mw-breadcrumb{% endif %}" aria-label="Breadcrumb">
           {% if page.url == '/' %}
           <span class="topbar-current" aria-current="page">Home</span>
           {% else %}
@@ -81,6 +81,10 @@
           {% include icon.html name='chevron-right' %}
           {% elsif page.section == 'applications' and page.url != '/applications/' %}
           <a class="topbar-home" href="{{ '/applications/' | relative_url }}">Applications</a>
+          {% include icon.html name='chevron-right' %}
+          {% endif %}
+          {% if page.mathwidgets_docs %}
+          <a class="topbar-home" href="{{ '/mathwidgets/' | relative_url }}">MathWidgets</a>
           {% include icon.html name='chevron-right' %}
           {% endif %}
           <span class="topbar-current" aria-current="page" title="{{ page.breadcrumb | default: page.title | escape }}">{{ page.breadcrumb | default: page.title | escape }}</span>

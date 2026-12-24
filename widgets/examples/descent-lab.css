@@ -1,0 +1,15 @@
+descent-lab::part(single-step) {
+  background: transparent;
+  color: var(--widget-accent);
+  border-color: currentColor;
+}
+
+descent-lab::part(run-steps) {
+  color: var(--widget-button-ink);
+  background: var(--widget-button);
+  border-color: transparent;
+}
+
+descent-lab::part(run-steps):enabled:hover {
+  background: color-mix(in srgb, var(--widget-button), black 12%);
+}

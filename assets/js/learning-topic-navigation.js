@@ -3,16 +3,18 @@ import { enableProblemNumberStrip } from './lib/problem-number-strip.mjs';
 
 // Remember the reading position so the course path can identify its current stop.
 const outline = document.querySelector('.course-outline');
+const course = location.pathname.split('/learning/')[1]?.split('/')[0];
+const positionKey = 'learning:last-topic:' + course;
 try {
   if (outline) {
-    const lastTopic = localStorage.getItem('learning:last-topic');
+    const lastTopic = localStorage.getItem(positionKey) ?? localStorage.getItem('learning:last-topic');
     const links = [...outline.querySelectorAll('.topic-chain-link')];
     const link = links.find(link => new URL(link.href).pathname === lastTopic) || links[0];
     if (link) {
       link.setAttribute('aria-current', 'true');
       link.closest('.course-outline-module').dataset.current = 'true';
     }
-  } else if (document.querySelector('.topic-wrap')) localStorage.setItem('learning:last-topic', location.pathname);
+  } else if (document.querySelector('.topic-wrap')) localStorage.setItem(positionKey, location.pathname);
 } catch {}
 
 for (const chain of document.querySelectorAll('.topic-chain')) {

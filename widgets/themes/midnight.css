@@ -1,0 +1,33 @@
+@import "./controls.css";
+:host {
+  color-scheme: dark;
+  --widget-surface: #10192b;
+  --widget-ink: #f4f7ff;
+  --widget-accent: #69e5f0;
+  --widget-secondary: #b1a1ff;
+  --widget-border: #495c78;
+  --widget-button-ink: #0b2032;
+  --widget-point: #ffcb61;
+  --widget-axis: #8497b5;
+  --widget-grid: #2b3950;
+  --widget-curve-width: 3.6;
+  --mw-region: var(--widget-secondary);
+  --mw-label: #ccd8ed;
+  --mw-rail: 5px;
+  --mw-track: #627a9c;
+  --mw-grip: 21px;
+}
+.widget { border-radius: 14px; font-size: 16px; gap: 16px; }
+[part~=formula] { font-size: 1.5em; }
+text[part~=tick], text[part~=axis-label] { font-size: 14px; font-weight: 500; }
+line[part~=axis] { stroke-width: 1.4; }
+button, select { border-radius: 7px; font-weight: 600; }
+.control-value { color: var(--widget-point); }
+.results {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  justify-content: space-evenly;
+}
+.result { flex-direction: column; align-items: center; }
+.result-label { color: var(--mw-label); font-size: .85em; }
+.result-value { font: 500 1.3em/1.3 ui-monospace, monospace; }

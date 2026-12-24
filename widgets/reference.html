@@ -1,0 +1,1190 @@
+---
+layout: default
+title: MathWidgets API reference
+breadcrumb: API reference
+description: Write and style reusable interactive figures with the MathWidgets JavaScript API.
+section: applications
+permalink: /widgets/reference.html
+mathwidgets_docs: true
+---
+<link data-page-style rel="stylesheet" href="gallery.css">
+<link data-page-style rel="stylesheet" href="examples/field-lab.css">
+<script src="math-widgets.js"></script>
+<script defer src="mathjax-svg.js"></script>
+<script defer src="reference.js"></script>
+<div class="page-wrap mw-docs">
+  <header class="page-heading">
+    <h1>API reference</h1>
+    <p class="page-description">Create mathematical objects, combine them and choose how each scene displays them.</p>
+    <nav aria-label="MathWidgets resources">
+      <a href="index.html">Examples</a>
+      <a href="../learning/mathwidgets/">Lessons</a>
+      <a href="https://github.com/Keivan-Mirzaei/MathWidgets">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <div class="reference">
+    <details open class="api-index">
+      <summary>On this page</summary>
+      <nav aria-label="API topics">
+        <strong>Getting started</strong>
+        <a href="#scenes">Your first scene</a>
+        <a href="#attachments">Objects and views</a>
+        <a href="#files">Separate files</a>
+        <a href="#modules">ES modules</a>
+        <a href="#controls">State and controls</a>
+        <strong>Drawing</strong>
+        <a href="#geometry">Geometry</a>
+        <a href="#order">Drawing order</a>
+        <a href="#constraints">Constructions</a>
+        <a href="#math">Formulas</a>
+        <a href="#axes">Graphs and axes</a>
+        <a href="#plots">Plots</a>
+        <a href="#algebra">Vectors and matrices</a>
+        <a href="#vector-field">Vector fields</a>
+        <a href="#space">3D scenes</a>
+        <strong>Animation</strong>
+        <a href="#transformations">Transformations</a>
+        <a href="#motion">Playback and timing</a>
+        <a href="#steps">Guided steps</a>
+        <a href="#history">Undo, redo and reset</a>
+        <strong>Layout and style</strong>
+        <a href="#layout">Layout</a>
+        <a href="#objects">Groups and selection</a>
+        <a href="#themes">Calgary and themes</a>
+        <a href="#style">CSS and .class()</a>
+        <strong>Custom widgets</strong>
+        <a href="#first">Basic widgets</a>
+        <a href="#boards">Puzzle boards</a>
+        <a href="#custom">Custom views</a>
+        <strong>Sharing and teaching</strong>
+        <a href="#reuse">Embedding</a>
+        <a href="#quarto">Quarto slides</a>
+        <a href="#lesson">Teaching a lesson</a>
+        <a href="#manim">From Manim</a>
+        <a href="#scene-examples">More examples</a>
+      </nav>
+    </details>
+
+    <article>
+      <section id="scenes">
+        <h2 id="first-scene">Your first scene</h2>
+        <p>Start with a mathematical construction. Attach the objects you want to see and use their views to set labels, colors and interactions.</p>
+        <p>Download <a href="math-widgets.js" download>math-widgets.js</a> for the examples on this page. It includes the <a href="#themes">Calgary theme</a> and works offline. For the <a href="#math">MathJax typography</a> used in the gallery, add <a href="mathjax-svg.js" download>mathjax-svg.js</a>. The first example uses only the core file. The source is on <a href="https://github.com/Keivan-Mirzaei/MathWidgets">GitHub</a>.</p>
+        <div class="first-example">
+          <div>
+            <h3>An angle in a semicircle</h3>
+            <p>Drag <i>C</i> along the arc or press Play. The triangle changes shape, but the angle at <i>C</i> stays at 90°.</p>
+            <a href="index.html#thales-demo">View in gallery →</a>
+          </div>
+          <thales-demo></thales-demo>
+          <script src="examples/thales-demo.js"></script>
+        </div>
+        <p>Save the code below as <code>index.html</code> beside <code>math-widgets.js</code>, then open the page in a browser.</p>
+        <pre data-file="index.html"><code>&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Angle in a semicircle&lt;/title&gt;
+&lt;script src="math-widgets.js"&gt;&lt;/script&gt;
+&lt;thales-demo&gt;&lt;/thales-demo&gt;
+
+&lt;script&gt;
+  MathWidgets.scene('thales-demo', s =&gt; {
+    const mw = MathWidgets;
+    const A = mw.point(-1, 0);
+    const B = mw.point(1, 0);
+    const arc = mw.semicircle(A, B);
+    const θ = s.play('Arc BC', {
+      min: 20, max: 160, value: 55, step: 1, unit: '°'
+    });
+    const C = arc.point(θ);
+
+    s.bounds(-1.16, 1.16, -.15, 1.1);
+    s.attach(A, { label: 'A', dx: 0, dy: 16 });
+    s.attach(B, { label: 'B', dx: 0, dy: 16 });
+    s.attach(arc);
+    s.attach(C, { label: 'C' }).draggable();
+    s.attach(mw.triangle(A, C, B), mw.angle(A, C, B));
+  });
+&lt;/script&gt;</code></pre>
+        <p><code>MathWidgets.scene()</code> defines a new HTML tag. Give it a unique name with a hyphen. Each <code>&lt;thales-demo&gt;</code> gets its own scene, so you can add a second copy without sharing the slider.</p>
+        <p>The point <i>C</i> belongs to the semicircle. The slider and point share one angle. Dragging the point moves the slider, and playing the slider moves the point. The triangle follows automatically.</p>
+        <p>This guide uses <code>const mw = MathWidgets</code>. Put snippets that use <code>s</code> inside the setup function of a scene. Snippets that use <code>w</code> go inside <a href="#first">defineWidget</a> for basic controls and custom views.</p>
+      </section>
+
+      <section id="attachments">
+        <h2>Mathematical objects and their views</h2>
+        <p>A point has coordinates. A segment has endpoints and a length. You can combine them and read their properties before opening a scene.</p>
+        <pre><code>const mw = MathWidgets;
+const A = mw.point(0, 0);
+const B = mw.point(4, 0);
+const edge = mw.segment(A, B);
+const M = edge.midpoint();
+
+B.set(4, 3);
+console.log(edge.length, M.x, M.y);  // 5, 2, 1.5</code></pre>
+        <p>Keep those objects and add <code>&lt;edge-lab&gt;&lt;/edge-lab&gt;</code> to your page. Use the scene to draw the segment and label its midpoint. Drag <i>B</i> to update both.</p>
+        <pre><code>mw.scene('edge-lab', s =&gt; {
+  s.bounds(-1, 5, -1, 4);
+  s.attach(edge);
+  s.attach(M, { label: 'M' });
+  s.attach(B, { label: 'B' });
+  s.viewOf(B).draggable();
+  s.readout('Length', () =&gt; edge.length.toFixed(2));
+});</code></pre>
+        <p>Only attached objects get drawings. Here <i>A</i> supplies an endpoint without adding a dot. To give each copy of the widget its own points, move the construction inside setup. To share a construction across scenes, keep it outside as shown. Each scene can use its own labels, colors, drawing order and controls.</p>
+        <dl>
+          <dt><code>s.attach(P, options)</code> · <code>s.attach(A, B, C)</code></dt>
+          <dd>Return a view for one object or an array of views in argument order. Set options on a single attachment. Each object has one view per scene. A second <code>s.attach(P)</code> returns that same view.</dd>
+          <dt><code>s.viewOf(P)</code></dt>
+          <dd>Look up the current view. It is <code>undefined</code> until the object is attached. Use <code>s.viewOf(P).color('red')</code>, <code>s.viewOf(edge).dashed()</code> or <a href="#class"><code>.class()</code></a> to change the drawing. Read <code>.element</code> for its main element or <code>.elements</code> for all its nodes.</dd>
+          <dt><code>s.detach(P, Q)</code></dt>
+          <dd>Remove drawings and interactions from this scene. The objects and any other scenes keep working. Attach again to choose new initial options. To temporarily hide a drawing and keep its settings, use <code>s.hide(P)</code> and <code>s.show(P)</code>.</dd>
+          <dt><code>mw.state(initial)</code> · <code>mw.batch(update)</code></dt>
+          <dd>Use a shared input such as <code>const t = mw.state(0.5)</code> in <code>edge.point(t)</code>. Assigning <code>t.value = 0.25</code> updates every connected scene that reads it. To redraw once after multiple edits, write <code>mw.batch(() =&gt; { B.set(2, 3); t.value = 0.5; })</code>.</dd>
+        </dl>
+      </section>
+
+      <section id="files">
+        <h2>Keep the scene in a separate file</h2>
+        <p>To reuse the scene, move the JavaScript inside the second <code>&lt;script&gt;</code> tag into <a href="examples/thales-demo.js">thales-demo.js</a>. Put it beside <code>math-widgets.js</code> and load the library first.</p>
+        <p>GitHub hosts the library. The <a href="index.html">gallery</a> and <a href="../learning/mathwidgets/">lessons</a> on this site provide example code and styles.</p>
+        <pre data-file="HTML"><code>&lt;script src="math-widgets.js"&gt;&lt;/script&gt;
+&lt;script src="thales-demo.js"&gt;&lt;/script&gt;
+&lt;thales-demo&gt;&lt;/thales-demo&gt;</code></pre>
+      </section>
+
+      <section id="modules">
+        <h2>ES modules</h2>
+        <p>For an existing JavaScript project, copy the entire <code>src/</code> directory from <a href="https://github.com/Keivan-Mirzaei/MathWidgets">GitHub</a>. Its entry point, <code>src/index.mjs</code>, exports the same constructors, operations and controls as the browser script. Use this module version on a web server. For a file you can open directly from disk, use the <a href="#scenes">single browser script</a>.</p>
+        <pre data-file="index.html"><code>&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Radius of a circle&lt;/title&gt;
+&lt;radius-demo&gt;&lt;/radius-demo&gt;
+&lt;script type="module"&gt;
+  import * as mw from './src/index.mjs';
+
+  mw.scene('radius-demo', s =&gt; {
+    s.bounds(-2, 2, -2, 2, 'Circle with an adjustable radius');
+    const r = s.slider('Radius', { min: 0.2, max: 1.8, value: 1, step: 0.1 });
+    s.attach(mw.circle([0, 0], r));
+  });
+&lt;/script&gt;</code></pre>
+        <p>The library and its built-in theme are available under the <a href="https://github.com/Keivan-Mirzaei/MathWidgets/blob/main/LICENSE">MIT license</a>.</p>
+        <p>When editing the library source, change <code>themes/calgary.css</code> or the modules in <code>src/</code>. The build generates <code>src/theme-css.mjs</code> and <code>math-widgets.js</code>.</p>
+        <details>
+          <summary>Rebuild the library from source</summary>
+          <p>With Node.js installed, run this command from the folder containing <code>build.mjs</code>. Only the build needs esbuild. The resulting library runs without it.</p>
+          <pre data-file="Terminal"><code>npm exec --yes --package=esbuild@0.25.12 -- node build.mjs</code></pre>
+        </details>
+      </section>
+
+      <section id="controls">
+        <h2>State and controls</h2>
+        <p>These controls work inside both <code>scene</code> and <code>defineWidget</code>. Use the name of your setup parameter, such as <code>s.slider()</code> in a scene or <code>w.slider()</code> in a basic widget.</p>
+        <p>For <a href="#inline-labels">math in a label</a>, put the LaTeX between dollar signs, as in <code>'Radius $r$'</code>.</p>
+        <p>Pass a control or state directly to display its current value. Use a function for anything you calculate from it. Reading <code>count.value</code> outside the function takes a snapshot.</p>
+        <pre><code>const count = s.state(0);
+s.button('Add one', () =&gt; { count.value++; });
+s.readout('Count', count);
+s.readout('Double', () =&gt; 2 * count.value);
+s.expose(count);</code></pre>
+        <dl>
+          <dt><code>w.state(initial)</code></dt>
+          <dd>Remember a value between interactions. Assign to <code>p.value</code> to update the figure. For arrays and objects, assign a new array or object to publish the change.</dd>
+          <dt><code>w.slider(label, { min, max, step, value, stepper })</code></dt>
+          <dd>Drag the slider or type a number in the field beside it. Both update the same <code>.value</code>. The default range is continuous from 0 to 1 and starts at 0.</dd>
+          <dd>Add <code>stepper: true</code> for minus and plus buttons. The buttons and arrow keys in the number field use <code>step</code>, or 0.01 for a continuous slider. Hold Shift with an arrow key to move ten steps.
+            <pre><code>const terms = s.slider('Terms', {
+  min: 1, max: 9, value: 4, step: 1, stepper: true
+});</code></pre>
+          </dd>
+          <dd>Use <code>unit: '°'</code> for a suffix, <code>format: n =&gt; n.toFixed(2)</code> for a custom label, or <code>dial: true</code> for a circular slider. These options and playback controls keep a read-only value label.</dd>
+          <dt><code>w.play(label, { min, max, step, value, duration, loop })</code></dt>
+          <dd>Use the circular button to play, pause or replay. A full pass takes <code>duration</code> milliseconds, with a default of 5000. Set <code>loop: true</code> to repeat. Playback pauses when you scrub, leave the active slide, or hide the page.</dd>
+          <dt><code>w.select(label, choices, initial)</code> · <code>w.choice(label, choices, initial)</code></dt>
+          <dd>Pass an array of strings. Both controls start on the first option unless you supply <code>initial</code>. Read the selected string with <code>.value</code> and style the control with <code>.class()</code>.</dd>
+          <dd>Use <code>select</code> for a dropdown. A copper dot marks the current option. Use the arrow keys or type the first letter to move, Enter to choose or Escape to cancel. Press the same letter again to cycle through matches. Browsers without popover support use their native menu.</dd>
+          <dd>Use <code>choice</code> for a few short, distinct options. Calgary shows them side by side in a sage segmented control. The arrow keys change the selection. See both controls in <a href="index.html#riemann-sums">Riemann sums</a>.
+            <pre><code>const rule = s.choice(
+  'Rectangle heights', ['Lower sum', 'Upper sum'], 'Upper sum'
+);</code></pre>
+          </dd>
+          <dt><code>w.toggle(label, initial)</code></dt>
+          <dd>Add a switch. Its boolean <code>.value</code> defaults to <code>false</code>.</dd>
+          <dt><code>w.button(label, action)</code></dt>
+          <dd>Run an action and redraw once after its changes. Use <code>.enabledWhen(toggle)</code> or <code>.enabledWhen(() =&gt; count.value &gt; 0)</code> to control when the button is available.</dd>
+          <dt><code>w.readout(label, value)</code> · <code>w.expose(value)</code></dt>
+          <dd>Show a value in the widget or publish it to the page. Both accept a control, state, literal or function. Use a function to set units or precision.</dd>
+        </dl>
+      </section>
+
+      <section id="geometry">
+        <h2>Geometry</h2>
+        <p>Coordinates use mathematical units with <i>y</i> increasing upward. Supply a point, a coordinate pair or a function returning its current position. A label belongs to the view. Pass the object itself when another construction needs it.</p>
+        <dl>
+          <dt><code>s.bounds(xMin, xMax, yMin, yMax, options)</code></dt>
+          <dd>Set the visible rectangle. Use a string as the diagram’s accessible name, or pass <code>{ label, maxHeight }</code> to also set a height limit in pixels.</dd>
+          <dt><code>mw.point(x, y)</code> · <code>mw.point(pair)</code> · <code>s.label(text, at, options)</code></dt>
+          <dd>Read <code>P.x</code> and <code>P.y</code> for the current coordinates. Use <code>P.set(x, y)</code> to update a point with two independently writable coordinates. A point created from a callback follows the callback’s inputs.</dd>
+          <dd>Use <code>s.attach(P, { label: 'P' })</code> to name the point. Omit the label for a plain dot. Call <code>s.viewOf(P).draggable(step)</code> on an attached point with a writable coordinate or parameter to enable pointer and arrow-key movement. Shift with an arrow moves ten steps. To annotate a position, <code>s.label</code> accepts fixed text or a callback. Use <code>dx</code> and <code>dy</code> to offset labels in screen pixels.</dd>
+          <dd>Calgary draws fixed points in ink, computed points in green and draggable points in copper. Use <code>color</code> and <code>radius</code> to style one point when attaching it.</dd>
+          <dd>Hover, focus or drag to reveal the coordinates of a named point. On touchscreens the label stays briefly after you lift your finger. A linked slider also reveals the coordinates. Set <code>coordinates: false</code> to keep just the name, or <code>coordinates: true</code> to show coordinates on an unnamed point.</dd>
+          <dd>Arrow keys follow the linked slider’s step. Home and End move to the limits of the first adjustable coordinate. A shared slider in <code>s.attach(mw.point(t, t)).draggable()</code> keeps the point on the diagonal as either coordinate changes.</dd>
+          <dt><code>mw.midpoint(A, B)</code> · <code>mw.lerp(A, B, t)</code> · <code>mw.distance(A, B)</code></dt>
+          <dd>Midpoint and linear interpolation return live points. For interpolation, <code>t = 0</code> gives A, <code>t = 1</code> gives B and <code>t = 0.5</code> gives their midpoint. A slider can supply <code>t</code>. Distance returns a number immediately. Use <code>s.readout('AB', () =&gt; A.distanceTo(B).toFixed(2))</code> to measure again after each change.</dd>
+          <dt><code>mw.segment(A, B)</code> · <code>mw.arrow(A, B)</code> · <code>mw.path(points)</code></dt>
+          <dd>Segments and arrows have <code>.start</code>, <code>.end</code>, <code>.length</code> and <code>.midpoint()</code>. A path joins a list of points in order and can take a callback returning a new list. A <code>null</code> entry starts a new subpath. Pass <code>color</code>, <code>width</code>, <code>dash</code> or <code>opacity</code> to <code>s.attach</code> to set the stroke.</dd>
+          <dd>Add <code>length: true</code> when attaching a segment to show its <a href="#segment-lengths">live length</a> beside the line. Omit it to leave the segment unlabelled.</dd>
+          <dd>Use <code>mark: 'equal'</code> for a fine tick or <code>mark: 'parallel'</code> for an open chevron. See <a href="#construction-marks">construction marks</a>.</dd>
+          <dt><code>mw.polygon(points)</code> · <code>mw.triangle(A, B, C)</code></dt>
+          <dd>Read <code>.vertices</code>, <code>.sides</code>, <code>.area</code> and <code>.perimeter</code> as the shape changes. For a triangle, <code>T.sides[0]</code> is the side opposite <i>A</i>. <code>T.centroid()</code> gives the intersection of the medians.</dd>
+          <dd>Calgary fills the region with translucent sage. When attaching the shape, use <code>{ fill: 'hatch' }</code> for diagonal lines, <code>{ fill: 'none' }</code> for an outline or supply a CSS color. The vertices follow their source points.</dd>
+          <dt><code>mw.circle(center, radius)</code> · <code>mw.semicircle(left, right)</code></dt>
+          <dd>Read <code>arc.center</code> and <code>arc.radius</code>. Use <code>arc.evaluate(degrees)</code> for a coordinate pair or <code>arc.point(degrees)</code> for a point that follows the arc. On a circle, angles start at the positive <i>x</i> axis and increase counterclockwise. On a semicircle they run from <code>arc.right</code> at 0° to <code>arc.left</code> at 180°. The default endpoints are (−1, 0) and (1, 0).</dd>
+          <dt><code>mw.angle(A, vertex, B)</code> · <code>mw.rotate(point, center, degrees)</code></dt>
+          <dd>Mark the smaller angle at the middle point and read its value with <code>.degrees</code>. Calgary draws a fine copper arc with a degree label and uses a square at 90°. Set <code>radius</code> and <code>width</code> in pixels, choose a <code>color</code> or use <code>label: false</code> to hide the value. A label function receives the angle in degrees. Rotation returns a live point.</dd>
+        </dl>
+        <pre><code>s.bounds(-1.25, 1.25, -1.25, 1.25);
+const rotation = s.slider('Angle', { min: 0, max: 360, value: 45, unit: '°' });
+const tip = mw.rotate([1, 0], [0, 0], rotation);
+s.attach(mw.arrow([0, 0], tip));
+s.attach(tip, { label: 'P' });</code></pre>
+        <h3 id="angle-marks">Mark adjacent angles</h3>
+        <p>Drag <i>P</i> along the semicircle. The two angles add up to 180°. At the top, both arcs become right-angle squares.</p>
+        <div class="sample"><adjacent-angles></adjacent-angles></div>
+        <pre><code>const mw = MathWidgets;
+const arc = mw.semicircle(mw.point(-1, 0), mw.point(1, 0));
+const O = mw.point(0, 0);
+const angle = s.state(56);
+const P = arc.point({
+  min: 36, max: 144,
+  get value() { return angle.value; },
+  set value(v) { angle.value = Math.round(v); }
+});
+
+s.bounds(-1.16, 1.16, -.15, 1.1);
+s.attach(arc.left, { label: 'A', dx: 0, dy: 16 });
+s.attach(arc.right, { label: 'B', dx: 0, dy: 16 });
+s.attach(arc);
+s.attach(O, { label: 'O', dx: 0, dy: 16 });
+s.attach(P, { label: 'P', dx: 0, dy: -23 }).draggable();
+const line = { color: 'var(--geometry-accent)', width: 2.35 };
+s.attach(mw.segment(arc.left, arc.right), line);
+s.attach(mw.segment(O, P), line);
+s.attach(mw.angle(arc.left, O, P), mw.angle(P, O, arc.right));
+s.history();</code></pre>
+        <h3 id="segment-lengths">Measure a segment</h3>
+        <p>Drag <i>P</i> to change the triangle. Switch label positions below to compare the same three lengths.</p>
+        <div class="length-demo">
+          <div class="sample"><measured-triangle></measured-triangle></div>
+          <div class="legend-picker" role="group" aria-label="Length label position">
+            <button type="button" aria-pressed="true" value="beside">Beside</button>
+            <button type="button" aria-pressed="false" value="inline">Inline</button>
+            <button type="button" aria-pressed="false" value="dimension">Dimension</button>
+          </div>
+          <div data-example="beside"><pre><code>s.attach(mw.segment(A, B), { length: true });</code></pre></div>
+          <div data-example="inline" hidden><pre><code>s.attach(mw.segment(A, B), { length: 'inline' });</code></pre></div>
+          <div data-example="dimension" hidden><pre><code>s.attach(mw.segment(A, B), { length: 'dimension' });</code></pre></div>
+        </div>
+        <p><code>true</code> and <code>'beside'</code> keep the number upright. Use <code>'inline'</code> to place it in the segment or <code>'dimension'</code> to add a parallel line with end marks. Short segments move the number beside the line when it won’t fit.</p>
+        <p>Lengths use scene units and show two decimal places. Use <code>format: n =&gt; n.toFixed(1) + ' cm'</code> to change the precision and add a unit. The <code>length</code> option also accepts a control or a function.</p>
+        <details>
+          <summary>Triangle code</summary>
+          <pre><code>MathWidgets.scene('measured-triangle', s =&gt; {
+  const mw = MathWidgets;
+  const x = s.state(4, { min: 2.65, max: 4.8 });
+  const y = s.state(3, { min: 2.3, max: 3.65 });
+  const A = mw.point(0, 0);
+  const B = mw.point(x, 0);
+  const P = mw.point(x, y);
+
+  s.bounds(-.5, 5.6, -.7, 4.25, 'Right triangle ABP with live side lengths');
+  s.attach(A, { label: 'A', dx: -14, dy: 14 });
+  s.attach(B, { label: 'B', dx: 14, dy: 14 });
+  s.attach(P, { label: 'P', dx: 15, dy: -18 }).draggable();
+  const edge = { length: true, color: 'var(--geometry-accent)', width: 2.35 };
+  s.attach(mw.segment(A, B), edge);
+  s.attach(mw.segment(B, P), edge);
+  s.attach(mw.segment(P, A), edge);
+  s.attach(mw.angle(A, B, P), { label: false, radius: 19 });
+  s.history();
+});</code></pre>
+        </details>
+        <h3 id="construction-marks">Construction marks</h3>
+        <p>Drag <i>C</i>. The matching ticks show that <i>AD</i> and <i>BC</i> have equal lengths. The chevrons mark the parallel bases. The square at <i>H</i> marks a right angle.</p>
+        <marked-trapezoid></marked-trapezoid>
+        <pre><code>s.attach(mw.segment(A, D), { mark: 'equal' });
+s.attach(mw.segment(B, C), { mark: 'equal' });
+s.attach(mw.segment(A, B), { mark: 'parallel' });
+s.attach(mw.segment(C, D), { mark: 'parallel' });
+s.attach(mw.angle(A, H, C), { label: false });</code></pre>
+        <p>The <code>mark</code> option only draws a symbol. Here the two legs stay equal because <i>D</i> mirrors <i>C</i> across the vertical axis. The function <code>mw.project()</code> keeps <i>H</i> directly below <i>C</i>.</p>
+        <p>To change a mark as the figure moves, pass a control or function to <code>mark</code>. Return <code>false</code> to hide it.</p>
+        <details>
+          <summary>Trapezoid code</summary>
+          <pre><code>MathWidgets.scene('marked-trapezoid', s =&gt; {
+  const mw = MathWidgets;
+  const x = s.state(2, { min: 1.55, max: 2.75 });
+  const y = s.state(3.2, { min: 2.1, max: 4 });
+  const A = mw.point(-4, 0);
+  const B = mw.point(4, 0);
+  const C = mw.point(x, y);
+  const D = mw.point(() =&gt; [-C.x, C.y]);
+  const base = mw.segment(A, B);
+  const H = mw.project(C, base);
+
+  s.bounds(-4.15, 4.15, -.3, 4.35, {
+    label: 'Isosceles trapezoid ABCD with height CH', maxHeight: 316
+  });
+  s.attach(A, { label: 'A', dx: -12, dy: 15 });
+  s.attach(B, { label: 'B', dx: 12, dy: 15 });
+  s.attach(C, { label: 'C', dx: 25, dy: -19 }).draggable();
+  s.attach(D, { label: 'D', dx: -11, dy: -15 });
+
+  const edge = { color: 'var(--geometry-accent)', width: 2.2 };
+  s.attach(base, { ...edge, mark: 'parallel' });
+  s.attach(mw.segment(C, D), { ...edge, mark: 'parallel' });
+  s.attach(mw.segment(A, D), { ...edge, mark: 'equal' });
+  s.attach(mw.segment(B, C), { ...edge, mark: 'equal' });
+
+  s.attach(H, { label: 'H', dx: 0, dy: 19 });
+  s.attach(mw.segment(C, H), { dash: true, color: 'var(--geometry-guide)' });
+  s.attach(mw.angle(A, H, C), { label: false, radius: 19 });
+  s.history();
+});</code></pre>
+        </details>
+      </section>
+
+      <section id="order">
+        <h2>Drawing order</h2>
+        <p>Change which drawing covers another without changing the mathematics. In the <a href="#attachments">edge example</a>, add these lines after attaching the points.</p>
+        <pre><code>s.sendToBack(edge);
+s.bringToFront(B, M);</code></pre>
+        <dl>
+          <dt><code>s.bringToFront(...items)</code> · <code>s.sendToBack(...items)</code></dt>
+          <dd>Move the selected drawings to the front or back. They keep their relative order. A point moves together with its label.</dd>
+          <dt><code>s.moveForward(...items)</code> · <code>s.moveBackward(...items)</code></dt>
+          <dd>Move one place at a time. A block of selected drawings crosses one adjacent drawing.</dd>
+          <dt><code>s.placeAbove(A, B)</code> · <code>s.placeBelow(A, B)</code></dt>
+          <dd>Put the drawing of A immediately in front of or behind the drawing of B.</dd>
+        </dl>
+        <p>Use attached objects or their views from the same diagram, compact plot or 3D space. Each has its own stacking order. Rearranging drawings preserves visibility, focus order and history.</p>
+      </section>
+
+      <section id="constraints">
+        <h2>Which points can move?</h2>
+        <p>A free point follows your hand. A point on a segment or circle stays on that object. A constructed point follows a rule. In this example, move P and watch Q and H follow. <a href="examples/mirror-lab.js">View the reflection code</a></p>
+        <div class="sample"><mirror-lab></mirror-lab></div>
+        <script src="examples/mirror-lab.js"></script>
+        <pre><code>const mirror = mw.segment([-2, 0], [2, 0]);
+const P = mw.point(-0.65, 1);
+const Q = mw.reflect(P, mirror);
+const H = mw.project(P, mirror);
+
+s.bounds(-2, 2, -1.2, 1.2);
+s.attach(mirror);
+s.attach(P, { label: 'P' }).draggable();
+s.attach(Q, { label: 'Q', dy: 16 });
+s.attach(H, { label: 'H', dx: -14 });</code></pre>
+        <dl>
+          <dt><code>segment.point(t)</code></dt>
+          <dd>Start a fraction <i>t</i> of the way from the first endpoint to the second. The default is 0.5. The fraction stays between 0 and 1 as the endpoints move. Use a number, a slider or a state for a draggable point. A callback gives a read-only position. Arrow keys change the fraction by 0.01 or the slider step. Set a different step with <code>s.viewOf(P).draggable(0.05)</code>.</dd>
+          <dt><code>mw.project(P, segment)</code></dt>
+          <dd>Find the nearest point on the segment. If the perpendicular misses, the nearer endpoint wins. <a href="#projection-guides">Draw the projection</a> with ordinary segments. On a segment, <code>s.play(s.viewOf(P).moveTo(target))</code> slides P to the nearest position it can reach.</dd>
+          <dt><code>mw.reflect(P, segment)</code></dt>
+          <dd>Find P’s mirror image across the full line through the two endpoints. If they coincide, the mirror is undefined.</dd>
+          <dt><code>mw.intersection(first, second)</code></dt>
+          <dd>Find where two segments cross, including a shared endpoint. Parallel, collinear, collapsed or disjoint segments give no crossing. A mark at an undefined position disappears and returns when the construction is valid again.</dd>
+        </dl>
+        <p>All three constructions return live points. Use them directly in another construction or attach them with <code>s.attach(H, { label: 'H' })</code>. To read a coordinate pair, call <code>const [x, y] = crossing()</code>. An undefined intersection has <code>NaN</code> coordinates. Check <code>Number.isFinite(x)</code> before moving a point there.</p>
+
+        <h3 id="projection-guides">Projection guides</h3>
+        <p>Drag <i>P</i> or use the arrow keys. The green band shows the projection of <i>AP</i> onto <i>AB</i>. The dashed perpendicular turns copper while <i>P</i> has focus.</p>
+        <projection-demo></projection-demo>
+        <p><code>mw.project()</code> computes the position of <i>H</i>. Draw <i>AH</i> twice to place a translucent band behind a fine line. Both segments follow <i>H</i> as it moves.</p>
+        <pre><code>const H = mw.project(P, base);
+s.attach(mw.segment(A, H)).class('band');
+s.attach(mw.segment(A, H)).class('ah');</code></pre>
+        <p>Style those two parts in the page stylesheet. The <code>projection-demo</code> selector keeps the change local to this example.</p>
+        <pre data-file="CSS"><code>projection-demo::part(band) {
+  stroke: var(--geometry-accent);
+  stroke-width: 11;
+  opacity: .13;
+}
+projection-demo::part(ah) {
+  stroke: var(--geometry-accent);
+  stroke-width: 2.85;
+}</code></pre>
+        <details>
+          <summary>Full JavaScript and CSS</summary>
+          <pre><code>MathWidgets.scene('projection-demo', s =&gt; {
+  const mw = MathWidgets;
+  const A = mw.point(0, 0);
+  const B = mw.point(8, 1.7);
+  const x = s.state(4.65, { min: 1.75, max: 6 });
+  const y = s.state(4.45, { min: 3, max: 5.5 });
+  const P = mw.point(x, y);
+  const base = mw.segment(A, B);
+  const H = mw.project(P, base);
+
+  s.bounds(-1, 9, -.6, 5.8, {
+    label: 'Projection of P onto segment AB', maxHeight: 332
+  });
+  s.attach(A, { label: 'A', dx: -4, dy: 20 });
+  s.attach(B, { label: 'B', dx: 10, dy: 17 });
+  s.attach(P, { label: 'P', dx: 24, dy: -19 }).draggable();
+  s.attach(base).class('base');
+  s.attach(H, { label: 'H', dx: 4, dy: 21 }).class('foot');
+  s.attach(mw.segment(A, H)).class('band');
+  s.attach(mw.segment(A, H)).class('ah');
+  s.attach(mw.segment(H, P)).class('ph');
+  s.attach(mw.segment(A, P)).class('ap');
+  s.attach(mw.angle(A, H, P), { label: false, radius: 19 });
+  s.attach(mw.segment(A, mw.lerp(A, B, -.18))).class('extension');
+  s.attach(mw.segment(B, mw.lerp(A, B, 1.18))).class('extension');
+  s.history();
+});</code></pre>
+          <pre data-file="CSS"><code>projection-demo::part(shaft) { stroke: var(--geometry-accent); }
+projection-demo::part(foot) { fill: var(--geometry-accent); }
+projection-demo::part(base) { stroke-width: 1.6; opacity: .65; }
+projection-demo::part(ap) { stroke-width: 2.45; }
+projection-demo::part(ah) { stroke-width: 2.85; }
+projection-demo::part(band) {
+  stroke-width: 11;
+  opacity: var(--band-opacity, .13);
+}
+projection-demo::part(ph) {
+  stroke: var(--guide-color, #7e9184);
+  stroke-width: 1.75;
+  stroke-dasharray: 10 6;
+  stroke-dashoffset: 5;
+}
+projection-demo::part(extension) {
+  stroke: #7e9184;
+  stroke-width: 1.35;
+  stroke-dasharray: 1 5;
+  opacity: .78;
+}
+projection-demo::part(geometry):focus-within {
+  --guide-color: var(--geometry-highlight);
+  --band-opacity: .22;
+}
+@media (prefers-reduced-motion: no-preference) {
+  projection-demo::part(ph) { transition: stroke .13s; }
+  projection-demo::part(band) { transition: opacity .13s; }
+}</code></pre>
+        </details>
+      </section>
+
+      <section id="math">
+        <h2>Typeset a live formula</h2>
+        <p>For the MathJax typography used here, save <a href="math-widgets.js" download>math-widgets.js</a> and <a href="mathjax-svg.js" download>mathjax-svg.js</a> beside your page. The second script includes the TeX glyphs and works offline.</p>
+        <pre data-file="HTML"><code>&lt;script src="math-widgets.js"&gt;&lt;/script&gt;
+&lt;script src="mathjax-svg.js"&gt;&lt;/script&gt;</code></pre>
+        <p>Use a string for a fixed equation. For a changing number, give the scene a function it can call again when a value changes.</p>
+        <pre><code>MathWidgets.scene('square-demo', s =&gt; {
+  const x = s.slider('Side', { min: 1, max: 9, step: 1, value: 3 });
+  s.math('A = x^2');
+  s.math(() =&gt; 'A = ' + x.value ** 2);
+});</code></pre>
+        <p id="square-roots">Move the slider to see the root mean square of <i>x</i> and 4. The braces after <code>\sqrt</code> put the whole fraction under the square root.</p>
+        <div class="sample"><rms-demo></rms-demo></div>
+        <p>With backticks directly after <code>s.math</code>, write a single backslash for each TeX command. The first <code>${…}</code> reads the slider. The second calls a function to update the result.</p>
+        <pre><code>MathWidgets.scene('rms-demo', s =&gt; {
+  const x = s.slider('x', { min: 1, max: 12, step: 1, value: 3 });
+  const rms = () =&gt; Math.sqrt((x.value ** 2 + 4 ** 2) / 2).toFixed(2);
+  s.math`\sqrt{\frac{${x}^2 + 4^2}{2}} \approx ${rms}`;
+});</code></pre>
+        <p>MathWidgets converts a subset of LaTeX to MathML. The MathJax script draws that same math as SVG and keeps the MathML available to screen readers. Omit the second script to use the browser’s native MathML rendering. Both render formulas from <code>s.math</code> and matrices drawn with <code>s.attach(M)</code>.</p>
+        <p>Calgary centers formulas and matrices in green above the drawing. Use <code>s.layout({ formula: 'bottom' })</code> to place them below it.</p>
+        <p>Supported notation includes groups, <code>x_i^2</code>, <code>\frac{a}{b}</code>, <code>\sqrt{x}</code>, <code>\vec{v}</code>, <code>\overline{AB}</code>, <code>\text{area}</code>, <code>\mathrm{KL}</code>, Greek letters, common operators and functions such as <code>\sin</code> and <code>\log</code>. Omit dollar signs in <code>s.math</code> and <code>MathWidgets.inlineMath</code>.</p>
+        <p><code>s.math(source, { color, size, label })</code> takes a string or a function. Size is in pixels and the optional label is an accessible name. Use <code>::part(formula)</code> or <code>--widget-math</code> for styling. Keep the returned formula to use <code>s.hide</code>, <code>s.show</code>, <code>s.fadeIn</code> or <code>s.fadeOut</code>.</p>
+        <h3 id="inline-labels">Math in labels and readouts</h3>
+        <p>Wrap the math in <code>$…$</code> in a control label, menu option, button, readout label or <a href="#legends">curve legend</a>. The symbols inherit the surrounding text size. Calgary shows the changing value in copper.</p>
+        <p>Axis titles, point names and the changing value of a readout are plain text. For a changing expression with fractions or roots, use <code>s.math</code>.</p>
+        <div class="sample"><variance-demo></variance-demo></div>
+        <pre><code>MathWidgets.scene('variance-demo', s =&gt; {
+  const sigma = s.slider('Standard deviation $\\sigma$', {
+    min: 0.1, max: 2, step: 0.1, value: 1.2
+  });
+  s.readout('Variance $\\sigma^2 =$', () =&gt; (sigma.value ** 2).toFixed(2));
+});</code></pre>
+        <p>In a quoted JavaScript string, double each backslash. With <code>String.raw</code>, you can write <code>String.raw&#96;Standard deviation $\sigma$&#96;</code>. The <a href="index.html#gaussian-kl">Gaussian example</a> uses the same notation for both directions of KL divergence.</p>
+        <p>For a literal dollar sign, use <code>'Cost \\$5'</code>. To style just the mathematical symbols, use <code>::part(inline-math)</code>.</p>
+        <h3>Math in a paragraph</h3>
+        <p>For inline mathematics in a paragraph, <code>MathWidgets.inlineMath</code> returns a MathML element. It accepts the same LaTeX commands as <code>s.math</code>. The browser renders it offline.</p>
+        <pre><code>const area = MathWidgets.inlineMath(String.raw`A = \pi r^2`);
+document.querySelector('p').append(area);</code></pre>
+      </section>
+
+      <section id="axes">
+        <h2>Draw a graph and explore its slope</h2>
+        <p>The point <i>P</i> moves along the sine curve. Dragging it changes the tangent and the slope readout together.</p>
+        <pre><code>MathWidgets.scene('sine-slope', s =&gt; {
+  const mw = MathWidgets;
+  const f = mw.graph(Math.sin, [-4, 4]);
+  const P = f.point(0.4);
+  const line = f.tangent(P);
+
+  s.axes(f.range, [-1.8, 1.8], {
+    x: { label: 'Angle (radians)', ticks: [-3, 0, 3] }
+  });
+  s.attach(f);
+  s.attach(P, { label: 'P' });
+  s.viewOf(P).draggable();
+  s.attach(line);
+  s.readout('Slope', () =&gt; line.slope.toFixed(3));
+});</code></pre>
+        <details>
+          <summary>Complete HTML example with a parabola and its tangent</summary>
+          <pre data-file="index.html"><code>&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Tangent to a parabola&lt;/title&gt;
+&lt;script src="math-widgets.js"&gt;&lt;/script&gt;
+&lt;parabola-lab&gt;&lt;/parabola-lab&gt;
+&lt;script&gt;
+  const { graph, scene } = MathWidgets;
+  scene('parabola-lab', s =&gt; {
+    const curve = graph(x =&gt; x * x, [-2, 2]);
+    const P = curve.point(1);
+    const tangent = curve.tangent(P);
+
+    s.axes([-2, 2], [-1, 4], { label: 'Tangent to y = x²' });
+    s.attach(curve, tangent);
+    s.attach(P, { label: 'P' });
+    s.viewOf(P).draggable();
+    s.readout('Slope', () =&gt; tangent.slope.toFixed(2));
+    s.history();
+  });
+&lt;/script&gt;</code></pre>
+        </details>
+        <dl>
+          <dt><code>s.axes(xRange, yRange, options)</code></dt>
+          <dd>Call <code>s.axes()</code> once per scene. Its ranges set the bounds for both axes with equal units, so omit <code>s.bounds()</code>. By default, only the axes through zero appear, where the ranges include zero. Add <code>x: { ticks: true, label: 'Time' }</code> for automatic numbers and a title, or give <code>ticks</code> a list of positions. Use <code>format</code> to customize the numbers. Set <code>grid: true</code> on the diagram for grid lines. An axis with <code>ticks: []</code> skips both its numbers and its grid lines. For independent horizontal and vertical scales, use <a href="#plots">a plot</a>.</dd>
+          <dt><code>mw.graph(x =&gt; x ** 2, [-2, 2])</code> · <code>mw.parametric(t =&gt; [Math.cos(t), Math.sin(t)], [0, 2 * Math.PI])</code></dt>
+          <dd>Construct a curve from a height function or a pair of coordinates. Use <code>f.range</code> for its parameter interval and <code>f.evaluate(t)</code> to calculate a value. To draw the curve, call <code>s.attach(f)</code>. Options include <code>color</code>, <code>width</code>, <code>dash</code> and <code>samples</code>. <a href="index.html#rose-lab">Change the number of petals on a parametric rose</a>.</dd>
+          <dt><code>f.point(t)</code> · <code>f.tangent(P)</code></dt>
+          <dd>Pass a number, slider or playback control. Read <code>P.parameter</code> or animate a point on the axes with <code>s.play(s.viewOf(P).moveTo(1))</code>. On a function graph the parameter is <i>x</i>. The tangent estimates its <code>.slope</code> from nearby points. Use <code>line.evaluate(x)</code> to calculate its height.</dd>
+          <dt><code>const area = f.integral(a, b)</code></dt>
+          <dd>Use <code>s.attach(area)</code> to shade the region between a function graph and the horizontal axis. Use numbers, sliders or points on the graph as limits. Read <code>area.value</code> for the signed integral, estimated by Simpson’s rule. Reversing the limits reverses the sign. <a href="index.html#integral-lab">Move the upper limit on a parabola</a>.</dd>
+        </dl>
+        <h3 id="legends">Curve legends</h3>
+        <p>Give two or more curves a <code>label</code> and Calgary shows a legend above the graph. Select a name to highlight its curve. Select it again to clear the highlight.</p>
+        <div class="legend-picker" role="group" aria-label="Legend position">
+          <button type="button" aria-pressed="true" value="top">Top</button>
+          <button type="button" aria-pressed="false" value="direct">Direct</button>
+          <button type="button" aria-pressed="false" value="live">Live</button>
+        </div>
+        <div data-example="top">
+          <compare-waves></compare-waves>
+        <pre><code>MathWidgets.scene('compare-waves', s =&gt; {
+  const mw = MathWidgets;
+  const range = [-1.57, 4.71];
+  const plot = s.plot({ x: range, y: [-1.4, 1.4] });
+
+  s.attach(mw.graph(Math.sin, range), { plot, label: '$\\sin x$' });
+  s.attach(mw.graph(Math.cos, range), { plot, label: '$\\cos x$' });
+  s.attach(mw.graph(x =&gt; -Math.sin(x), range), { plot, label: '$-\\sin x$' });
+});</code></pre>
+        </div>
+        <div data-example="direct" hidden>
+          <compare-waves legend="direct"></compare-waves>
+        <pre><code>MathWidgets.scene('compare-waves', s =&gt; {
+  const mw = MathWidgets;
+  const range = [-1.57, 4.71];
+  const plot = s.plot({ x: range, y: [-1.4, 1.4], legend: 'direct' });
+
+  s.attach(mw.graph(Math.sin, range), { plot, label: '$\\sin x$' });
+  s.attach(mw.graph(Math.cos, range), { plot, label: '$\\cos x$' });
+  s.attach(mw.graph(x =&gt; -Math.sin(x), range), { plot, label: '$-\\sin x$' });
+});</code></pre>
+        </div>
+        <div data-example="live" hidden>
+          <compare-waves legend="live"></compare-waves>
+        <pre><code>MathWidgets.scene('compare-waves', s =&gt; {
+  const mw = MathWidgets;
+  const x = s.slider('Angle (rad)', { min: -1.57, max: 4.71, step: 0.01, value: 1.05 });
+  const range = [x.min, x.max];
+  const plot = s.plot({ x: range, y: [-1.4, 1.4], legend: 'live', at: x });
+
+  s.attach(mw.graph(Math.sin, range), { plot, label: '$\\sin x$' });
+  s.attach(mw.graph(Math.cos, range), { plot, label: '$\\cos x$' });
+  s.attach(mw.graph(t =&gt; -Math.sin(t), range), { plot, label: '$-\\sin x$' });
+});</code></pre>
+        </div>
+        <p>Set <code>legend</code> on <code>s.plot()</code> or <code>s.axes()</code>. Use <code>'top'</code> to show a legend for a single labeled curve, <code>'direct'</code> for names at the ends of curves, or <code>false</code> to hide the legend. If the names won’t fit beside the curves, they move above the graph.</p>
+        <p>For <code>legend: 'live'</code>, pass a number, slider or function as <code>at</code>. The copper band shows each curve’s value there. For <code>mw.parametric()</code>, <code>at</code> gives the parameter and the legend shows the corresponding <i>y</i> coordinate.</p>
+      </section>
+
+      <section id="plots">
+        <h2>Plot a function or move a point</h2>
+        <p>Use <code>s.plot()</code> for a compact chart in a scene. Give each axis a range. To choose exactly where ticks appear, pass numbers in <code>ticks</code> and convert them to labels with <code>format</code>. This point moves along the sine curve when dragged or moved with the arrow keys.</p>
+        <pre><code>const a = s.slider('Angle', { min: -Math.PI, max: Math.PI, value: 0 });
+const f = mw.graph(Math.sin, [-Math.PI, Math.PI]);
+const P = f.point(a);
+const plot = s.plot({
+  label: 'A point on the sine curve',
+  x: { range: f.range, ticks: [-Math.PI, 0, Math.PI],
+       label: 'Angle', format: t =&gt; t === -Math.PI ? '−π' :
+        t === Math.PI ? 'π' : String(+t.toFixed(2)) },
+  y: { range: [-1.2, 1.2], ticks: [-1, 0, 1], label: 'Height' }
+});
+s.attach(f, { plot, label: 'Sine' });
+s.attach(P, {
+  plot, label: 'Angle on the curve', step: 0.05, drag: a
+});</code></pre>
+        <dl>
+          <dt><code>s.plot({ x, y, label, grid, legend, at })</code></dt>
+          <dd>Use <code>x: [-2, 2]</code> for a plain axis or <code>x: { range: [-2, 2], ticks: true }</code> for automatic numbers. The <a href="#axes">axis and grid options</a> work here too. Geometry uses mathematical coordinates. The plot fits the width of its container.</dd>
+          <dt><code>s.attach(f, { plot, label })</code></dt>
+          <dd>Draw <i>y</i> = <i>f</i>(<i>x</i>). Read any control inside <code>f</code> to vary the curve. Options include <code>color</code>, <code>width</code>, <code>dash</code> and an accessible <code>label</code> that also names the curve in the <a href="#legends">legend</a>.</dd>
+          <dt><code>s.attach(P, { plot, drag })</code></dt>
+          <dd>For a fixed point, use <code>s.attach(mw.point(1, 2), { plot })</code>. Points, lines and rectangles also accept a state or a function returning the same data. Set <code>color</code> and <code>radius</code> to style a point.</dd>
+          <dd>Draggable points show just (<i>x</i>, <i>y</i>) on hover, keyboard focus or drag. A linked slider also reveals the pair. The full <code>label</code> remains available to screen readers. Set <code>coordinates: false</code> to hide the pair.</dd>
+          <dd>Use <code>drag: a</code> to write the horizontal coordinate to slider <code>a</code> and link their halos, as in the <a href="index.html#gaussian-kl">Gaussian example</a>. For custom movement, supply a <code>drag(x, y)</code> function. Arrow keys use the slider’s step or 0.1 for continuous values. Set <code>step</code> to override it. Hold Shift to move ten steps.</dd>
+          <dt><code>s.attach(mw.path(points), { plot })</code></dt>
+          <dd>Connect an array of coordinate pairs. Use <code>s.attach(mw.polygon(points), { plot, fill })</code> to draw a filled polygon. Return an empty array to hide a line.</dd>
+          <dt><code>s.attach(mw.rectangles(boxes), { plot })</code></dt>
+          <dd>Draw an array of <code>[x0, y0, x1, y1]</code> boxes behind the curves. Set <code>color</code>, outline <code>width</code> or fill <code>opacity</code>. <a href="examples/riemann-sums.js">Riemann sum source</a></dd>
+        </dl>
+      </section>
+
+      <section id="algebra">
+        <h2>Vectors and matrices</h2>
+        <p>As <i>k</i> changes, the vertical basis vector tilts. The determinant stays at 1, so the transformation preserves area. <a href="index.html#matrix-lab">Explore a shear</a>.</p>
+        <pre><code>const k = s.slider('Shear', { min: -1, max: 1, step: 0.01, value: 0.5 });
+const M = mw.matrix([[1, k], [0, 1]]);
+const image = M.apply(mw.vector(0, 1));
+
+s.axes([-2, 2], [-1.5, 1.5]);
+s.attach(M, { label: 'M' });
+s.attach(image);
+s.readout('Determinant', () =&gt; M.det);</code></pre>
+        <dl>
+          <dt><code>mw.vector(dx, dy)</code> · <code>s.attach(v, { from: [x, y] })</code></dt>
+          <dd>The arrow starts at the origin by default. Its displacement determines <code>v.x</code>, <code>v.y</code>, <code>v.length</code> and the dot product <code>v.dot(other)</code>.</dd>
+          <dt><code>mw.matrix(rows)</code> · <code>M.apply(P)</code> · <code>s.viewOf(P).transform(M)</code></dt>
+          <dd>Each entry of the 2 × 2 matrix can be a number or a binding. Read <code>M.rows</code> and <code>M.det</code> for current values. Applying the matrix to a vector gives a vector. Applying it to a point gives a point. Use <code>const Q = M.apply(P)</code> for an image that follows P and M. To move an attached free point itself, call <code>s.play(s.viewOf(P).transform(M))</code>.</dd>
+        </dl>
+      </section>
+
+      <section id="vector-field">
+        <h2>Vector fields</h2>
+        <p><code>mw.vectorField(fn, { angle })</code> defines a field. Read its rotated vector with <code>field.evaluate(x, y)</code>. The scene samples the field on a grid when you attach it. At each position <i>(x, y)</i>, return the components <code>[dx, dy]</code> of an arrow. Drag the copper center in this example. The arrows turn around its new position.</p>
+        <field-lab></field-lab>
+        <script>
+  MathWidgets.scene('field-lab', s => {
+    const mw = MathWidgets;
+    const center = mw.point(0, 0);
+    const angle = s.play('Angle', {
+      max: 360, value: 90, step: 1, unit: '°',
+      dial: true, loop: true, duration: 10000
+    });
+    const field = mw.vectorField((x, y) => [x - center.x, y - center.y], { angle });
+
+    s.bounds(-8, 8, -4, 4, 'Vector field with a movable center');
+    s.attach(center).draggable();
+    s.attach(field, { x: [-10, 10], y: [-6, 6] });
+  });
+        </script>
+        <p>The dial controls <code>angle</code> in degrees. At 0° the arrows point outwards. At 90° they circulate counterclockwise. At 180° they point inwards.</p>
+        <pre data-file="index.html"><code>&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Vector field&lt;/title&gt;
+&lt;style&gt;
+  field-lab::part(views) { padding: 0; overflow: hidden; }
+  field-lab::part(geometry) { mask-image: linear-gradient(#000 88%, transparent); }
+&lt;/style&gt;
+&lt;script src="math-widgets.js"&gt;&lt;/script&gt;
+&lt;field-lab&gt;&lt;/field-lab&gt;
+
+&lt;script&gt;
+  MathWidgets.scene('field-lab', s =&gt; {
+    const mw = MathWidgets;
+    const center = mw.point(0, 0);
+    const angle = s.play('Angle', {
+      max: 360, value: 90, step: 1, unit: '°',
+      dial: true, loop: true, duration: 10000
+    });
+    const field = mw.vectorField((x, y) =&gt; [x - center.x, y - center.y], { angle });
+
+    s.bounds(-8, 8, -4, 4, 'Vector field with a movable center');
+    s.attach(center).draggable();
+    s.attach(field, { x: [-10, 10], y: [-6, 6] });
+  });
+&lt;/script&gt;</code></pre>
+        <p>The default grid covers the scene bounds at intervals of one unit. The wider <code>x</code> and <code>y</code> ranges above let arrows reach the edges. This example uses two optional CSS rules to remove the padding and fade the bottom edge. Omit the fade when placing labels near that edge.</p>
+        <p>When attaching the field, use a positive <code>step</code> to set the spacing. The grid supports up to 10,000 arrows. The library scales their lengths to fit inside a grid cell while preserving direction. <a href="index.html#field-lab">Explore the named flow patterns in the gallery</a>.</p>
+      </section>
+
+      <section id="space">
+        <h2>Explore a 3D scene</h2>
+        <p>In the linked example, drag to orbit a surface or focus the diagram and use the arrow keys. Press Home to return to the original view. <a href="index.html#space-lab">Look down the axis of a helix</a>.</p>
+        <pre><code>const saddle = mw.surface((x, y) =&gt; [x, y, x ** 2 - y ** 2],
+  [-1, 1], [-1, 1]);
+const space = s.space({ label: 'Saddle surface', radius: 1.8 });
+s.attach(saddle, { space, steps: 16 });
+s.button('Top view', () =&gt; s.play(space.orbit(-90, 90)));
+s.button('Reset view', space.reset);</code></pre>
+        <p>Calgary draws a fine mesh with light sage shading. The light stays above and to the left as you rotate the surface. Set <code>steps</code> to change the number of cells in each direction and <code>color</code> to tint the surface and its lines.</p>
+        <p>Use <code>mw.point3d(x, y, z)</code> and <code>mw.vector3d(dx, dy, dz)</code> for coordinates in space. Return a triple for each parameter in <code>mw.parametric3d(fn, range)</code> or each pair of parameters in <code>mw.surface(fn, uRange, vRange)</code>. Use <code>s.attach(P, { space, label: 'P' })</code> to choose a particular camera. Spatial objects share the scene’s default camera when you omit <code>space</code>.</p>
+        <p>The two angles in <code>space.orbit(azimuth, elevation)</code> are in degrees. The camera moves while coordinates stay fixed. Set the starting angles in <code>s.space()</code>. Use <code>axisLabels: true</code> to show the three axis names or <code>axes: false</code> to hide the axes.</p>
+      </section>
+
+      <section id="transformations">
+        <h2>Transform a construction</h2>
+        <p>Move or turn a triangle by transforming its three free vertices. The edges follow them, and a midpoint constructed from A and B follows its edge. Try dragging a vertex before the turn. <a href="index.html#transform-lab">Explore transformations</a></p>
+        <pre><code>MathWidgets.scene('turn-a-triangle', s =&gt; {
+  const mw = MathWidgets;
+  const A = mw.point(-1, -1);
+  const B = mw.point(1, -1);
+  const C = mw.point(0, 1);
+  const T = mw.triangle(A, B, C);
+  const M = mw.midpoint(A, B);
+
+  s.bounds(-3, 3, -3, 3, 'Triangle and midpoint');
+  s.attach(A, { label: 'A' }).draggable();
+  s.attach(B, { label: 'B' }).draggable();
+  s.attach(C, { label: 'C' }).draggable();
+  s.attach(T);
+  s.attach(M, { label: 'M' });
+
+  const vertices = s.group(A, B, C);
+  s.button('Turn 60°', () =&gt; s.play(vertices.rotate(60), { duration: 700 }));
+  s.history();
+});</code></pre>
+        <dl>
+          <dt><code>s.viewOf(P).moveTo([x, y])</code> · <code>s.viewOf(P).moveBy([dx, dy])</code> · <code>s.viewOf(P).rotate(degrees, { about, duration })</code></dt>
+          <dd>For a free point with two writable coordinates, move to a position, translate by an offset or rotate about a center such as <code>[0, 0]</code>. Each method returns a move to pass to <code>s.play()</code>. On a point attached to a circle or semicircle, <code>s.viewOf(P).rotate(degrees)</code> follows that circle or arc within the angle’s limits.</dd>
+          <dt><code>s.group(A, B, C)</code></dt>
+          <dd>A group of free points has <code>moveBy([dx, dy])</code>, <code>moveTo([x, y])</code>, <code>scale(factor, options)</code> and <code>rotate(degrees, options)</code>. Moving to a position places the mean of the points there. Rotation and scaling use that mean as the default center. Supply <code>{ about: [x, y] }</code> to choose another center.</dd>
+          <dt><code>s.viewOf(P).reflect(mirror)</code> · <code>vertices.reflect(mirror)</code> · <code>s.viewOf(P).scale(factor, options)</code></dt>
+          <dd>Use <code>mw.reflect(P, mirror)</code> for a second position that follows P. Use <code>s.play(s.viewOf(P).reflect(mirror))</code> to move P itself across the line. Reflecting a group moves all its vertices together. A single free point scales about the origin by default. Set <code>about</code> to choose another center.</dd>
+          <dt><code>s.hide(...objects)</code> · <code>s.show(...objects)</code> · <code>s.fadeIn(object, timing)</code> · <code>s.fadeOut(object, timing)</code> · <code>s.draw(object, timing)</code></dt>
+          <dd>Hide or show geometry immediately with <code>s.hide()</code> and <code>s.show()</code>. Fades and stroke drawing return moves. Draw a path, circle, semicircle, segment, polygon or triangle. Fade a point to reveal it together with its label.</dd>
+        </dl>
+      </section>
+
+      <section id="motion">
+        <h2>Playback, timing and sequences</h2>
+        <p>Add <code>dial: true</code> to a slider or playback control for a full turn starting at the right and increasing counterclockwise. For example, <code>s.play('Angle', { max: 360, step: 1, unit: '°', dial: true })</code> pairs the dial with a circular play and pause button. Use <code>--widget-dial-size</code> to set both diameters. Style the face with <code>::part(dial)</code> and the button with <code>::part(dial-button)</code>. <a href="index.html#field-lab">Try the vector field dial</a></p>
+        <p><code>s.play('Phase', options)</code> gives the audience a timeline to scrub, play and pause. Choose <code>min</code>, <code>max</code>, <code>value</code>, <code>step</code> and a full-pass <code>duration</code> in milliseconds. Set <code>loop: true</code> to repeat continuously. Use <code>unit: '°'</code> or <code>format: n =&gt; n.toFixed(2)</code> for the display. <a href="index.html#fourier-waves">Try the Fourier phase control</a></p>
+        <dl>
+          <dt><code>value.to(destination, timing)</code> · <code>value.by(delta, timing)</code></dt>
+          <dd>A numeric scene state, slider or timeline binding can describe a move to a destination or by a relative amount. For example, <code>s.play(angle.by(90))</code> advances an angle by a quarter-turn. Read <code>.value</code> for the displayed value, <code>.target</code> for the destination and <code>.playing</code> for the binding’s motion status. Assigning to <code>.value</code> takes over that binding. <code>value.stop()</code> stops it at the displayed value.</dd>
+          <dt><code>s.play(...moves, { duration, ease, delay, stagger })</code></dt>
+          <dd>Pass moves for different bindings to run them together. The optional last argument sets shared timing and overrides move-level settings where specified. Times are milliseconds. <code>delay</code> postpones the start and <code>stagger</code> offsets successive moves. A point’s horizontal and vertical coordinates still move together. The default move takes 450 ms. Choose <code>'smooth'</code> (default), <code>'linear'</code>, <code>'easeIn'</code> or <code>'easeOut'</code>.</dd>
+          <dd><code>await s.play(...moves)</code> gives <code>true</code> on completion and <code>false</code> on interruption. <code>s.playing</code> reports scene motion. A timeline has its own <code>.playing</code> status. <code>s.stop()</code> stops scene motion and playback controls. Reduced-motion preferences take animations straight to their targets.</dd>
+          <dt><code>s.sequence(...steps)</code> · <code>s.wait(milliseconds)</code></dt>
+          <dd>Each step is a move, an array of simultaneous moves, or a function that creates moves when the step begins. Relative moves use the current position at each step. For example, <code>s.sequence(vertices.scale(0.5), s.wait(250), vertices.scale(2))</code> shrinks a triangle and restores its size. Only one sequence runs per scene. Starting another replaces it. The promise resolves to <code>true</code> on completion or <code>false</code> on interruption. Each step that changes tracked state can be undone separately.</dd>
+        </dl>
+        <p>This construction reveals an edge and its midpoint in order. Drag A or B before pressing the button to choose a different edge.</p>
+        <pre><code>const A = mw.point(-1, 0);
+const B = mw.point(1, 0);
+const edge = mw.segment(A, B);
+const M = edge.midpoint();
+s.bounds(-2, 2, -1, 1);
+s.attach(A, { label: 'A' }).draggable();
+s.attach(B, { label: 'B' }).draggable();
+s.attach(edge).hide();
+s.attach(M, { label: 'M' }).hide();
+
+s.button('Show midpoint', () =&gt; s.sequence(
+  s.draw(edge, { duration: 650 }),
+  s.wait(250),
+  () =&gt; s.fadeIn(M, { duration: 300 })
+));</code></pre>
+      </section>
+
+      <section id="steps">
+        <h2>Present one step at a time</h2>
+        <p>Add these lines to the <a href="#axes">sine scene</a> before the closing <code>});</code>. The first two steps draw the curve and its tangent. The third moves <i>P</i> to the crest, where the slope is zero.</p>
+        <pre><code>s.step('Curve', () =&gt; s.draw(f));
+s.step('Tangent', () =&gt; s.fadeIn(line));
+s.step('Crest', () =&gt; s.viewOf(P).moveTo(Math.PI / 2),
+  { duration: 950 });</code></pre>
+        <div class="legend-picker" role="group" aria-label="Step navigation">
+          <button type="button" aria-pressed="true" value="counter">Counter</button>
+          <button type="button" aria-pressed="false" value="dots">Dots</button>
+          <button type="button" aria-pressed="false" value="names">Names</button>
+        </div>
+        <div class="sample" data-example="counter"><compare-steps></compare-steps></div>
+        <div class="sample" data-example="dots" hidden><compare-steps></compare-steps></div>
+        <div class="sample" data-example="names" hidden><compare-steps></compare-steps></div>
+        <p>Drag <i>P</i> on the second step, advance to the crest and return to the second step. The point returns to where you left it. <a href="index.html#tangent-lab">View the full example</a>.</p>
+        <dl>
+          <dt><code>s.step(label, describe, timing)</code></dt>
+          <dd>The scene calls <code>describe</code> once during setup. Return one move or an array of moves to play together, such as <code>() =&gt; [s.fadeIn(line), s.fadeIn(formula)]</code>. Objects whose first visibility change is <code>s.draw()</code> or <code>s.fadeIn()</code> start hidden. The optional <a href="#motion">timing</a> applies to the whole step.</dd>
+          <dt><code>s.steps.layout('counter')</code></dt>
+          <dd>Calgary adds a counter between two chevrons by default. It shows the current step and total, starting at <code>0 / 3</code> here. The forward chevron becomes Restart at the last step. With a step control focused, use the arrow keys to move or Home and End to jump to the beginning and end.</dd>
+          <dt><code>s.steps.layout('dots')</code> · <code>s.steps.layout('names')</code></dt>
+          <dd>Choose either layout during setup to let readers jump directly to a step. Each dot uses its step label as an accessible name. The names layout displays the labels and underlines the current one. Select the current step again to restart.</dd>
+          <dt><code>s.steps.goTo(n)</code></dt>
+          <dd>Jump to a step from <code>0</code> through <code>s.steps.length</code>. Moving forward skips intermediate animations. The method returns a promise, so <code>await s.steps.goTo(2)</code> waits for the tangent to appear. Use <code>s.steps.goTo(0)</code> to reset.</dd>
+          <dt><code>s.steps.next()</code> · <code>s.steps.back()</code> · <code>s.steps.reset()</code></dt>
+          <dd>Advance, go back or restart from your own controls. Rewinding restores only the values changed by those steps. Read the current position with <code>s.steps.index</code>.</dd>
+        </dl>
+      </section>
+
+      <section id="history">
+        <h2>Undo, redo and reset</h2>
+        <p>Call <code>s.history()</code> during setup. Calgary places three icons below the figure for Undo, Redo and Reset. Drag <i>P</i> or <i>Q</i>, select Reset, then Undo to bring your curve back.</p>
+        <div class="sample"><curve-history></curve-history></div>
+        <p>Each drag or button action counts as one edit. Undo during a group move restores all its starting values. Redo goes directly to their destinations. Reset restores the initial values and can itself be undone. <a href="index.html#bezier-lab">See the full Bézier example</a>.</p>
+        <ul>
+          <li>Scene state is tracked by default. Use <code>s.state(initial, { history: false })</code> for temporary state. Replace arrays or objects when changing them so previous versions remain available.</li>
+          <li>Sliders and playback controls start outside history. Add <code>history: true</code> to their options to track their values. Menus, segmented controls and switches keep their current settings on restore.</li>
+          <li><code>s.history({ limit: 20, controls: false })</code> gives you a history object for your own controls. The default limit is 60 edits. Read <code>canUndo</code> or <code>canRedo</code> and call <code>undo()</code>, <code>redo()</code> or <code>reset()</code> on the object.</li>
+          <li><code>s.onRestore(action =&gt; …)</code> runs after tracked values have been restored. The action is <code>'undo'</code>, <code>'redo'</code> or <code>'reset'</code>. Use it to clear a temporary highlight.</li>
+        </ul>
+      </section>
+
+      <section id="layout">
+        <h2>Place the figure, controls and results</h2>
+        <p>Start with the automatic layout. MathWidgets puts drawings, plots, formulas and custom views together in <code>s.views</code>, then places <code>s.results</code> directly beneath the figure and <code>s.controls</code> in a separate strip below the readings. Controls appear in the order you create them. Empty sections take no space.</p>
+        <p><strong>Move a section.</strong> In <a href="../learning/mathwidgets/layout-and-style/arrange-the-controls/">Wave controls</a>, the sliders sit to the right of the figure. Change <code>'right'</code> to <code>'left'</code> in your copy to swap sides.</p>
+        <pre><code>s.layout({ controls: 'right', formula: 'top', results: 'bottom' });</code></pre>
+        <p>Each setting is optional. Put <code>controls</code> and <code>results</code> at the <code>'top'</code>, <code>'bottom'</code>, <code>'left'</code> or <code>'right'</code>. Sidebars stack automatically in a narrow space. Set <code>formula</code> to <code>'top'</code> or <code>'bottom'</code> to place formulas within the figure. For example, <code>s.layout({ controls: 'top' })</code> moves just the controls.</p>
+        <p><strong>Arrange individual items.</strong> For a custom arrangement, call <code>s.row(...items)</code> to place items side by side and <code>s.column(...items)</code> to stack them. This scene puts the graph and controls in a row, then adds the equation and height underneath.</p>
+        <pre><code>MathWidgets.scene('square-lab', s =&gt; {
+  const mw = MathWidgets;
+  const f = mw.graph(x =&gt; x ** 2, [-2, 2]);
+  const x = s.slider('Position', { min: -2, max: 2, step: 0.1, value: 1 });
+  const P = f.point(x);
+
+  const axes = s.axes(f.range, [-0.5, 4.5]);
+  s.attach(f, { axes });
+  s.attach(P, { axes, label: 'P' }).draggable();
+  s.button('Center', () =&gt; { x.value = 0; });
+  const formula = s.math('y = x^2');
+  s.readout('Height', () =&gt; P.y.toFixed(2));
+
+  s.column(s.row(axes, s.controls), formula, s.results);
+});</code></pre>
+        <p>Save the return value of <code>s.button</code> as <code>const center</code> and replace <code>s.controls</code> with <code>s.column(center, x)</code>. The button now sits above the slider. You can pass a whole section, a single slider, a playback control, a button, a readout, a plot or a custom element. Each item keeps its value and behavior. Place an item once. To move the curve and point together, pass <code>axes</code> or <code>s.views</code>. A section you place explicitly stays in that row or column when you call <code>s.layout()</code>.</p>
+        <p>Arrange interactive items in the order you want people to reach them with Tab. CSS <code>order</code> changes the visual order only. Use <a href="#style">CSS</a> for details such as column spacing and sidebar width.</p>
+      </section>
+
+      <section id="objects">
+        <h2>Arrange and select objects</h2>
+        <p>Use an HTML or SVG element as an object, or write a class with an <code>.element</code> property and your own methods. Give a selectable object visible text, an accessible name on its element, or a <code>.label</code> property or getter. The cup example defines its SVG and half-turn once, then makes three independent cups. <a href="index.html#cups-scene">View the Three Cups example</a></p>
+        <pre><code>// Cup is the class defined in the Three Cups example.
+const cups = s.row(3, i =&gt; new Cup(i + 1));
+const picks = s.select(cups, { limit: 2 });
+s.button('Flip selected', () =&gt; {
+  s.play(...picks.map(cup =&gt; cup.flip()));
+  picks.clear({ focus: true });
+}).enabledWhen(() =&gt; picks.length === 2 &amp;&amp; !s.playing);
+s.history();</code></pre>
+        <dl>
+          <dt><code>s.row(count, make)</code> · <code>s.column(count, make)</code> · <code>s.grid(rows, columns, make)</code> · <code>s.group(...items)</code></dt>
+          <dd>The row and column factories receive an index. The grid factory receives a row and column, both starting at zero. With DOM objects, group places the items together and can contain another layout. Each returns an array of the original items with a container at <code>.element</code>. For a board of clickable cells, use the <a href="#boards">board grid</a>.</dd>
+          <dt><code>s.select(items, { limit })</code></dt>
+          <dd>Click, tap or press Space or Enter to toggle an item. Each item belongs to one selection and contains visual content or a single button. Read <code>picks.length</code>, call <code>picks.has(item)</code> or <code>picks.map(fn)</code>, or iterate in selection order. <code>picks.clear()</code> clears the selection. Add <code>{ focus: true }</code> to move focus to the first pick. A history restore also clears the selection.</dd>
+        </dl>
+      </section>
+
+      <section id="themes">
+        <h2>Calgary and custom themes</h2>
+        <p><strong>Calgary</strong> is the only built-in theme. It comes with <code>math-widgets.js</code> and the ES modules, so you can start without a stylesheet or a call to <code>s.theme()</code>. Drag <i>P</i> on the curve. The copper band deepens as the measurements change. Switch themes to see how the same figure looks with a different stylesheet. The point stays in place.</p>
+        <div class="theme-preview">
+          <label>Theme
+            <select id="theme-choice">
+              <option value="calgary">Calgary (default)</option>
+              <option value="./themes/my-theme.css">Custom file</option>
+            </select>
+          </label>
+          <code id="theme-code">s.theme('calgary');</code>
+        </div>
+        <theme-lab></theme-lab>
+        <script src="examples/theme-lab.js"></script>
+        <script>
+        {
+          const choice = document.querySelector('#theme-choice');
+          function previewTheme() {
+            document.querySelector('theme-lab').setAttribute('theme', choice.value);
+            document.querySelector('#theme-code').textContent = "s.theme('" + choice.value + "');";
+          }
+          choice.addEventListener('change', previewTheme);
+          previewTheme();
+        }
+        </script>
+        <p>Use <code>s.theme('calgary')</code> to restore the built-in styles. <code>s.theme('default')</code> is an alias. Other themes take a CSS file path.</p>
+        <p><a href="../learning/mathwidgets/layout-and-style/choose-a-theme/">See the complete example</a>. Labels, formulas and numbers share one size, 16 pixels by default. Change it once on the widget or override a single <a href="#style">named part</a>. Here the primary button gets a solid fill.</p>
+        <pre data-file="CSS"><code>theme-lab { --widget-font-size: 18px; }
+theme-lab::part(primary) { background: var(--widget-accent); color: white; }</code></pre>
+        <p>Use <code>s.button('Reset', reset).class('reset')</code> for a standalone circular reset button. The <a href="#history">history controls</a> use bare icons and keep the button text as accessible names. Style them with <code>::part(undo)</code>, <code>::part(redo)</code> and <code>::part(reset)</code>, or use <code>::part(history)</code> for the group.</p>
+        <h3 id="custom-theme">Make your own theme</h3>
+        <p>Choose <strong>Custom file</strong> above to see the <a href="themes/my-theme.css">example stylesheet</a> in action. To use your own, create <code>my-theme.css</code> beside your HTML page and add this line inside your scene.</p>
+        <pre><code>s.theme('./my-theme.css');</code></pre>
+        <p>Paths start from the page that displays the widget. For a file in a <code>themes</code> folder beside the page, use <code>s.theme('./themes/my-theme.css');</code>. You can share the same file across scenes.</p>
+        <p>The file loads inside the widget’s shadow root, after the built-in Calgary styles. Use <code>:host</code> for shared variables and select parts directly. For example, the following rules style the frame and any button marked <code>.class('primary')</code>.</p>
+        <pre data-file="my-theme.css"><code>:host { --widget-accent: #a51650; }
+.widget { border-top: 5px solid var(--widget-accent); }
+button[part~=primary] { background: var(--widget-accent); color: white; }</code></pre>
+        <p>A page stylesheet applies from outside the widget. Use <code>theme-lab::part(primary)</code> there for an override specific to that scene.</p>
+        <h3>Set a theme for one copy</h3>
+        <p>When embedding an existing widget, set its <code>theme</code> attribute. This takes precedence over the scene’s choice for that copy. Use <code>theme="calgary"</code> to request the original appearance.</p>
+        <pre data-file="HTML"><code>&lt;thales-demo theme="calgary"&gt;&lt;/thales-demo&gt;
+&lt;thales-demo theme="./my-theme.css"&gt;&lt;/thales-demo&gt;</code></pre>
+        <p>Read the selected theme with <code>s.theme()</code>. While a file loads, this returns the requested path. If loading fails, the last working theme stays active and the widget emits <code>themeerror</code>. In a <code>defineWidget</code> callback, use <code>w.theme('./my-theme.css')</code> and <code>w.theme()</code> in the same way.</p>
+      </section>
+
+      <section id="style">
+        <h2>Style a widget with CSS</h2>
+        <h3 id="class">Style individual elements with <code>.class()</code></h3>
+        <p>In <a href="index.html#descent-lab">Gradient descent</a>, two buttons control how far the point moves. Give each action a name with <code>.class()</code>. Both keep the built-in <code>button</code> part.</p>
+        <pre><code>s.button('Take one step', step)
+  .class('single-step').enabledWhen(canStep);
+s.button('Run 5 steps', () =&gt; runSteps(5))
+  .class('run-steps').enabledWhen(canStep);</code></pre>
+        <p>Put these rules in your page stylesheet. The first button has a green outline. The second uses Calgary’s filled button colors.</p>
+        <pre data-file="CSS"><code>descent-lab::part(single-step) {
+  background: transparent;
+  color: var(--widget-accent);
+  border-color: currentColor;
+}
+descent-lab::part(run-steps) {
+  color: var(--widget-button-ink);
+  background: var(--widget-button);
+  border-color: transparent;
+}</code></pre>
+        <p>Choose a name like <code>primary</code> or <code>start-point</code> without a leading dot. Start with a letter or underscore, then use letters, digits, underscores or hyphens. Reuse a name on several objects to style them together.</p>
+        <p>To give one object several names, use <code>.class('action', 'primary')</code> or <code>.class('action').class('primary')</code>. Each call returns the same object, so you can keep chaining methods.</p>
+        <pre><code>const P = mw.point(0.5, 0.5);
+s.attach(P, { label: 'P' }).class('start-point').draggable();
+s.math('y = x^2').class('equation');</code></pre>
+        <p>The name applies to the dot for a point, the formula box for <code>s.math()</code>, the whole control row for a slider, the value for a readout and the container for <code>s.row()</code> or <code>s.column()</code>. Try <code>fill</code> on a dot, <code>font-size</code> on a formula or <code>gap</code> on a row.</p>
+        <h3>Shared styles and layout</h3>
+        <p>Use the scene’s tag from <code>MathWidgets.scene(...)</code> as the selector in a page or slide stylesheet. These rules adjust the sidebar width and slider spacing in <a href="../learning/mathwidgets/layout-and-style/arrange-the-controls/">Wave controls</a>.</p>
+        <pre data-file="CSS"><code>layout-lab { --widget-sidebar: 12rem; }
+layout-lab::part(controls) { gap: 1rem; }
+layout-lab::part(formula) { font-size: 1.5em; }</code></pre>
+        <p>Use <code>::part(widget)</code> for the outer grid and <code>::part(views)</code>, <code>::part(controls)</code> or <code>::part(results)</code> for each section. A side layout also exposes <code>::part(layout-body)</code> for the figure and sidebars together, and <code>::part(sidebar)</code> for the sidebars themselves.</p>
+        <p>Theme variables set shared defaults. Target an individual kind of mark or control with <code>::part()</code>. For example, these rules style an existing <code>gradient-descent</code> widget.</p>
+        <pre data-file="CSS"><code>gradient-descent { --widget-accent: #0f766e; --widget-axis: #475569; }
+gradient-descent::part(curve) { stroke: #0f766e; stroke-width: 4; }
+gradient-descent::part(point) { fill: #c2410c; }
+gradient-descent::part(tick) { font-size: 12px; }
+gradient-descent::part(axis-label) { font-weight: 600; }</code></pre>
+        <p>In page CSS, use <code>::part(name)</code> to reach a widget element. In a custom theme, use <code>[part~=name]</code> for the same element. For one particular instance, prefix the page selector with its ID.</p>
+        <details class="css-lookup" id="calgary-variables">
+          <summary>Calgary CSS variables</summary>
+          <p>Set these on the widget tag or on <code>:host</code> in a theme file. See the <a href="themes/calgary.css">Calgary stylesheet</a> for the default values.</p>
+          <dl>
+            <dt>Type and layout</dt>
+            <dd><code>--widget-font</code>, <code>--widget-font-size</code>, <code>--widget-math</code> (formula colour), <code>--widget-sidebar</code> (width)</dd>
+            <dt>Paper and ink</dt>
+            <dd><code>--widget-surface</code>, <code>--widget-ink</code>, <code>--widget-border</code>, <code>--widget-accent</code></dd>
+            <dt>Controls and readouts</dt>
+            <dd><code>--widget-controls</code>, <code>--widget-button</code>, <code>--widget-button-ink</code>, <code>--widget-reading</code>, <code>--widget-dial-size</code></dd>
+            <dt>Axes and curves</dt>
+            <dd><code>--widget-axis</code>, <code>--widget-grid</code>, <code>--widget-curve</code>, <code>--widget-curve-width</code>, <code>--widget-secondary</code>, <code>--widget-tertiary</code></dd>
+            <dt>Points and shading</dt>
+            <dd><code>--widget-point</code>, <code>--widget-area</code>, <code>--widget-area-opacity</code> (0 to 1)</dd>
+            <dt>Geometry and guides</dt>
+            <dd><code>--geometry-paper</code>, <code>--geometry-ink</code>, <code>--geometry-accent</code>, <code>--geometry-highlight</code>, <code>--geometry-guide</code></dd>
+            <dt>Measurements</dt>
+            <dd><code>--geometry-measure</code>, <code>--geometry-angle</code>, <code>--geometry-length</code>, <code>--geometry-mark</code></dd>
+            <dt>Polygons</dt>
+            <dd><code>--geometry-polygon-width</code>, <code>--geometry-polygon-dash</code>, <code>--geometry-polygon-fill</code>, <code>--geometry-hatch</code></dd>
+          </dl>
+        </details>
+        <details class="css-lookup" id="calgary-parts">
+          <summary>CSS parts by element</summary>
+          <p>For example, <code>thales-demo::part(dot)</code> selects every geometry dot. A name added with <code>.class()</code> works the same way for just the elements you name.</p>
+          <dl>
+            <dt>Layout</dt>
+            <dd><code>widget</code>, <code>layout-body</code>, <code>sidebar</code>, <code>views</code>, <code>controls</code>, <code>results</code></dd>
+            <dt>Controls</dt>
+            <dd><code>control</code>, <code>control-label</code>, <code>control-value</code>, <code>input</code>, <code>number</code>, <code>decrease</code>, <code>increase</code>, <code>button</code></dd>
+            <dt>Choices</dt>
+            <dd><code>menu-button</code>, <code>menu</code>, <code>menu-option</code>, <code>choices</code>, <code>choice-option</code></dd>
+            <dt>Playback and history</dt>
+            <dd><code>playback</code>, <code>play-button</code>, <code>dial</code>, <code>dial-button</code>, <code>history</code>, <code>undo</code>, <code>redo</code>, <code>reset</code></dd>
+            <dt>Guided steps</dt>
+            <dd><code>step-controls</code>, <code>step-back</code>, <code>step-next</code>, <code>step-count</code>, <code>step-choice</code>, <code>step-caption</code></dd>
+            <dt>Readouts and math</dt>
+            <dd><code>result</code>, <code>result-label</code>, <code>result-value</code>, <code>formula</code>, <code>inline-math</code>, <code>matrix</code></dd>
+            <dt>Graphs</dt>
+            <dd><code>plot</code>, <code>axes</code>, <code>axis</code>, <code>axis-label</code>, <code>tick</code>, <code>grid</code>, <code>curve</code>, <code>tangent</code>, <code>integral</code>, <code>line</code>, <code>rectangle</code></dd>
+            <dt>Legends</dt>
+            <dd><code>legend-plot</code>, <code>legend</code>, <code>legend-key</code>, <code>legend-sample</code>, <code>legend-label</code>, <code>legend-value</code></dd>
+            <dt>Points</dt>
+            <dd><code>dot</code> for geometry or <code>point</code> for a compact plot, <code>point-label</code>, <code>point-coordinates</code>, <code>drag-halo</code>, <code>drag-target</code></dd>
+            <dt>Geometry</dt>
+            <dd><code>geometry</code>, <code>geometry-label</code>, <code>geometry-path</code>, <code>segment</code>, <code>shaft</code>, <code>arrow</code>, <code>arrowhead</code>, <code>circle</code>, <code>semicircle</code>, <code>polygon</code>, <code>hatch-line</code></dd>
+            <dt>Measurements</dt>
+            <dd><code>angle</code>, <code>angle-label</code>, <code>length-label</code>, <code>dimension</code>, <code>segment-mark</code></dd>
+            <dt>3D scenes</dt>
+            <dd><code>space</code>, <code>space-axis</code>, <code>space-point</code>, <code>space-label</code>, <code>space-curve</code>, <code>space-arc</code>, <code>space-surface</code>, <code>space-face</code>, <code>space-vector</code></dd>
+            <dt>Groups and boards</dt>
+            <dd><code>scene-layout</code>, <code>scene-row</code>, <code>scene-column</code>, <code>scene-grid</code>, <code>scene-group</code>, <code>scene-choice</code>, <code>grid</code>, <code>cell</code></dd>
+          </dl>
+        </details>
+        <h3>Scene geometry and object layouts</h3>
+        <pre data-file="CSS"><code>thales-demo { --geometry-accent: #116b59; --geometry-angle: #af4821; }
+thales-demo::part(angle-label) { font-weight: 700; }
+thales-demo::part(polygon) { fill: none; }
+cups-scene::part(scene-row) { gap: 1rem; }
+cups-scene::part(scene-choice) { border-radius: .65rem; }</code></pre>
+        <p>Calgary uses <code>--widget-point</code> for draggable points, including the center of a vector field. Angle marks and their labels use a darker shade of <code>--geometry-highlight</code>. Set <code>--geometry-angle</code> to change just those marks and labels. Use <code>--geometry-guide</code> for a circle or arc, <code>--geometry-ink</code> for fixed points and text, and <code>--geometry-paper</code> for the outline behind labels. Geometry parts include <code>geometry</code>, <code>dot</code>, <code>point-label</code>, <code>drag-halo</code>, <code>geometry-label</code>, <code>geometry-path</code>, <code>circle</code>, <code>semicircle</code>, <code>polygon</code>, <code>shaft</code>, <code>arrowhead</code>, <code>angle</code> and <code>angle-label</code>.</p>
+        <p>Use <code>--geometry-measure</code> for angle marks, lengths and construction marks. Change just the ticks and chevrons with <code>--geometry-mark</code> or <code>::part(segment-mark)</code>. Use <code>--geometry-length</code> for lengths alone. Target the numbers with <code>::part(length-label)</code> and the dimension lines with <code>::part(dimension)</code>.</p>
+        <p>The <a href="#projection-guides">projection example</a> uses <code>.class()</code> and <code>::part()</code> to highlight one segment without changing the theme.</p>
+      </section>
+
+      <section id="first">
+        <h2>Basic widget controls</h2>
+        <p>Save this code as <code>square.html</code> beside <a href="math-widgets.js" download>math-widgets.js</a>. Open the HTML file in a browser. Move the slider below to try the same definition.</p>
+        <pre data-file="square.html"><code>&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Area of a square&lt;/title&gt;
+&lt;script src="math-widgets.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+MathWidgets.defineWidget('square-explorer', w =&gt; {
+  const side = w.slider('Side length', { min: 1, max: 10, step: 1, value: 3 });
+  w.readout('Area', () =&gt; side.value ** 2);
+});
+&lt;/script&gt;
+&lt;square-explorer&gt;&lt;/square-explorer&gt;</code></pre>
+        <div class="sample"><square-explorer></square-explorer></div>
+        <script>
+        MathWidgets.defineWidget('square-explorer', w => {
+          const side = w.slider('Side length', { min: 1, max: 10, step: 1, value: 3 });
+          w.readout('Area', () => side.value ** 2);
+        });
+        </script>
+        <p>Give your tag a hyphenated name. The setup function runs once for each instance. You can use these same controls in <code>MathWidgets.scene()</code>.</p>
+      </section>
+
+      <section id="boards">
+        <h2>Build a puzzle board</h2>
+        <p>Describe each cell and what a press does. Rows and columns count from zero. This example lets a player choose one of four squares.</p>
+        <pre><code>const selected = w.state(0);
+w.grid({
+  rows: 2, columns: 2, label: 'Choose a square',
+  cell(row, col) {
+    const n = 2 * row + col;
+    return { text: n + 1, label: 'Square ' + (n + 1), active: n === selected.value };
+  },
+  onSelect(row, col) { selected.value = 2 * row + col; }
+});</code></pre>
+        <p>The board keeps keyboard focus when it redraws. Use Tab to enter, arrows to move, and Enter or Space to press. The optional <code>active</code> flag supplies the button’s pressed state.</p>
+      </section>
+
+      <section id="custom">
+        <h2>Bring your own view</h2>
+        <p>Use <code>w.host</code> or <code>s.host</code> to access the custom element on the page. Use <code>w.view(element, update)</code> for a canvas, diagram, or a custom DOM control. <code>update(element)</code> runs on creation and on each widget change. Your code owns drawing and interaction inside the element.</p>
+        <pre><code>const size = w.slider('Radius', { min: 4, max: 40, value: 20 });
+const canvas = document.createElement('canvas');
+canvas.width = canvas.height = 100;
+canvas.setAttribute('role', 'img');
+w.view(canvas, el =&gt; {
+  el.setAttribute('aria-label', 'Circle of radius ' + size.value);
+  const ctx = el.getContext('2d');
+  ctx.clearRect(0, 0, el.width, el.height);
+  ctx.beginPath();
+  ctx.arc(50, 50, size.value, 0, 2 * Math.PI);
+  ctx.fillStyle = '#0f766e';
+  ctx.fill();
+});</code></pre>
+        <p><code>w.watch(fn)</code> subscribes a callback and returns a function to unsubscribe. Use <code>w.act(fn)</code> to batch several state changes in a custom event handler. Register timers, observers and document listeners with <code>w.onConnect(start)</code>. Return a cleanup function from <code>start</code> for when the widget leaves the page.</p>
+      </section>
+
+      <section id="reuse">
+        <h2>Reuse a widget</h2>
+        <p>Place <a href="math-widgets.js" download>math-widgets.js</a> and this site’s <a href="examples/gradient-descent.js">gradient-descent.js</a> beside your page. Load the library first, then the widget definition.</p>
+        <p>Pass settings from another script through the element’s <code>params</code> property. The definition reads <code>s.params</code> and can publish a result with <code>s.expose(p)</code>. Listen for a bubbling <code>input</code> event and read the element’s <code>value</code>. Set initial parameters before inserting a new instance.</p>
+        <pre data-file="index.html"><code>&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Gradient descent&lt;/title&gt;
+&lt;script src="math-widgets.js"&gt;&lt;/script&gt;
+&lt;script src="gradient-descent.js"&gt;&lt;/script&gt;
+&lt;body&gt;
+  &lt;script&gt;
+    const demo = document.createElement('gradient-descent');
+    demo.params = { start: -1 };
+    demo.addEventListener('input', () =&gt; console.log(demo.value));
+    document.body.append(demo);
+  &lt;/script&gt;
+&lt;/body&gt;</code></pre>
+      </section>
+
+      <section id="quarto">
+        <h2>Use a scene in a Quarto slide</h2>
+        <p>This example uses the <a href="../presentations/write-a-talk/">MathSlides extension for Quarto</a>. Put <a href="math-widgets.js" download>math-widgets.js</a> beside the <code>_extensions/</code> folder and save the following slide as <code>densities.qmd</code> in the same directory.</p>
+        <p>Create an <code>examples/</code> folder there and save the <a href="examples/gaussian-kl.js">Gaussian scene</a> inside it as <code>gaussian-kl.js</code>. For the same inline math as the gallery, save <code>mathjax-svg.js</code> beside the library and include it before the scene. Omit it to use native MathML.</p>
+        <pre data-file="densities.qmd"><code>---
+title: "Comparing densities"
+format: mathslides-revealjs
+mathslides:
+  widgets: [math-widgets.js, mathjax-svg.js, examples/gaussian-kl.js]
+---
+
+## When do the densities agree?
+
+Keep the mean at zero. Move the standard deviation toward one.
+
+```mathplot
+g = widget("gaussian-kl", startMean=0, startSpread=0.5)
+readout("Forward divergence in nats", g.forward)
+```</code></pre>
+        <p>Run <code>quarto preview densities.qmd</code>. The <code>widget()</code> arguments arrive as <code>s.params</code>. The Gaussian scene uses <code>s.expose()</code> to publish an object with a <code>forward</code> field, which updates the slide’s readout. Add the same widget to a second slide to give it independent controls.</p>
+        <p>For the gradient example, place <a href="examples/gradient-descent.js">gradient-descent.js</a> in <code>examples/</code>. Update the header and read the value the widget publishes.</p>
+        <pre data-file="YAML"><code>mathslides:
+  widgets: [math-widgets.js, examples/gradient-descent.js]</code></pre>
+        <pre data-file="mathplot"><code>p = widget("gradient-descent", start=-1)
+readout("Distance from zero", abs(p))</code></pre>
+      </section>
+
+      <section id="lesson">
+        <h2>Teach a lesson in four steps</h2>
+        <p>The <a href="index.html#shortest-path">shortest path scene</a> illustrates how to build a construction gradually. The numbered comments in the <a href="examples/shortest-path.js">scene code</a> follow these four steps.</p>
+        <ol>
+          <li><strong>Constrain a point.</strong> Create <code>const P = bank.point(0.25)</code> and use <code>s.attach(P).draggable()</code> to keep <i>P</i> on the riverbank as it moves.</li>
+          <li><strong>Measure the route.</strong> A callback adds the two distances each time <i>P</i> moves. The displayed formula updates with the result.</li>
+          <li><strong>Reflect the endpoint.</strong> <code>mw.reflect(A, bank)</code> creates a mirror image. Its distance to <i>P</i> equals the original distance.</li>
+          <li><strong>Animate the minimum.</strong> The shortest reflected route is a straight line. <code>mw.intersection()</code> locates the crossing and <code>s.play()</code> moves <i>P</i> there.</li>
+        </ol>
+
+      </section>
+
+      <section id="manim">
+        <h2>Coming from Manim</h2>
+        <p>The JavaScript setup function serves the same purpose as <code>construct()</code> in Manim. Define the scene’s objects there, then connect their movements to buttons, sliders or steps. Use milliseconds for durations and degrees for angles.</p>
+        <p>In <a href="index.html#transform-lab">Triangle transformations</a>, dragging a vertex moves the sides and medians. Press <strong>Rotate 90°</strong> to see the whole triangle turn about its centroid.</p>
+        <dl>
+          <dt>Construct and add objects · <code>add</code> and <code>always_redraw</code></dt>
+          <dd>Define points with <code>mw.point()</code> and connect them with <code>const edge = mw.segment(P, Q)</code>. In the scene, <code>s.attach(edge)</code> draws the segment. It follows its endpoints automatically. Use <code>s.attach(P, Q)</code> to draw both points too.</dd>
+          <dt>Track a number · <code>ValueTracker</code></dt>
+          <dd>Use <code>const angle = s.state(35)</code>, or give the audience a control with <code>s.slider('Angle', { min: 0, max: 180, value: 35 })</code>. <code>const Q = ring.point(angle)</code> places Q on the circle at that angle in degrees.</dd>
+          <dt>Play an animation · <code>play</code> and <code>animate</code></dt>
+          <dd>Group the vertices with <code>const vertices = s.group(A, B, C)</code>. The call <code>s.play(vertices.rotate(90), { duration: 1050 })</code> turns them together. Use <code>s.sequence()</code> to shrink the triangle and then restore its size. <a href="#motion">Animation timing</a></dd>
+        </dl>
+      </section>
+
+      <section id="scene-examples">
+        <h2>More examples</h2>
+        <ul>
+          <li><a href="index.html#riemann-sums">Riemann sums</a> compares upper and lower estimates as the partition gets finer.</li>
+          <li>Study the <a href="index.html#tangent-lab">slope of a sine curve</a>, measure <a href="index.html#integral-lab">signed area</a> or trace a <a href="index.html#rose-lab">parametric rose</a>.</li>
+          <li>Rotate the arrows in a <a href="index.html#field-lab">vector field</a> to turn a source into a vortex and then a sink.</li>
+          <li>Apply a <a href="index.html#matrix-lab">shear matrix</a> to a square or orbit a <a href="index.html#space-lab">helix on a cylinder</a>.</li>
+          <li><a href="index.html#shortest-path">The shortest path</a> uses a reflection to find the best place to touch the riverbank.</li>
+          <li><a href="index.html#thales-demo">Thales’ theorem</a> links a point on a semicircle to an angle control.</li>
+          <li><a href="index.html#transform-lab">Transformations</a> moves a construction by changing its defining points.</li>
+          <li><a href="index.html#bezier-lab">Cubic Bézier construction</a> draws a curve from four movable control points.</li>
+          <li><a href="index.html#descent-lab">Gradient descent</a> animates one numerical step and keeps its path.</li>
+          <li><a href="index.html#gaussian-kl">Gaussian KL divergence</a> connects two density curves to forward and reverse divergence readouts.</li>
+          <li><a href="index.html#fourier-waves">Fourier series</a> links rotating vectors to a wave trace.</li>
+          <li><a href="index.html#cups-scene">Three Cups</a> combines reusable objects, limited selection, parallel flips and undo.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</div>

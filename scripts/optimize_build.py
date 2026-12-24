@@ -10,19 +10,29 @@ import sys
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 ASSET = re.compile(r'''(["'])([^"'\s]+\.(?:mjs|js|css|svg|png|ico)(?:\?[^"'\s]*)?)\1''')
-ATTRIBUTE = re.compile(r'''(\b(?:href|src|data-widget-src)=)(["'])([^"']+)\2''')
+ATTRIBUTE = re.compile(r'''(\b(?:href|src|data-widget-src|data-example-src)=)(["'])([^"']+)\2''')
 
 
 def optimize(root, baseurl=""):
     root = Path(root).resolve()
     assets = {p.resolve(): p.read_bytes() for p in (root / "assets").rglob("*") if p.is_file()}
-    for name in ("favicon.ico", "apple-touch-icon.png"):
+    # These files are shared with the site outside its assets directory.
+    for name in ("favicon.ico", "apple-touch-icon.png", "widgets/authoring/three-cups-controller.mjs",
+                 "widgets/mathwidgets.svg"):
         if (root / name).is_file():
             assets[root / name] = (root / name).read_bytes()
+    # Presentations import the modules directly. Follow their dependencies too.
+    for module in (root / "widgets/src").glob("*.mjs"):
+        assets[module] = module.read_bytes()
     originals = {}
     for path, data in assets.items():
         if path.suffix in {".js", ".mjs", ".css"}:
             originals[path] = data.decode()
+    # Version browser scripts and lazy gallery cards without rewriting the
+    # portable example source, which includes literal filenames for copying.
+    for pattern in ("*.js", "examples/*.js", "examples/*.css", "gallery.css"):
+        for asset in (root / "widgets").glob(pattern):
+            assets[asset] = asset.read_bytes()
     versions = {}
     visiting = set()
 

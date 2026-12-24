@@ -1,0 +1,25 @@
+layout-lab {
+  --widget-accent: #4459b0;
+  --widget-sidebar: 11rem;
+}
+
+layout-lab::part(controls) {
+  gap: 1.25rem;
+}
+
+layout-lab::part(button) {
+  background: var(--widget-accent);
+  color: white;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+}
+
+layout-lab::part(dot) {
+  fill: #cc5526;
+  r: 6px;
+}
+
+layout-lab::part(results) {
+  justify-content: space-around;
+}

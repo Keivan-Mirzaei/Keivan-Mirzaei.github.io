@@ -1,0 +1,31 @@
+@import "./controls.css";
+:host {
+  color-scheme: light;
+  --widget-font: Charter, "Iowan Old Style", Georgia, serif;
+  --widget-surface: #fffdf7;
+  --widget-ink: #1e2733;
+  --widget-accent: #193e69;
+  --widget-secondary: #296a69;
+  --widget-border: #a09987;
+  --widget-point: #a73c1e;
+  --widget-axis: #767e86;
+  --widget-grid: #e4dfd3;
+  --widget-curve-width: 2.2;
+  --geometry-polygon-dash: 6 4;
+  --mw-region: var(--widget-point);
+  --mw-label: var(--widget-ink);
+  --mw-rail: 2px;
+  --mw-track: #8e8779;
+  --mw-grip: 16px;
+}
+.widget { border-block: 3px double var(--accent); font-size: 17px; gap: 12px; }
+button, select { border-radius: 2px; }
+text[part~=tick], text[part~=axis-label] { font-size: 14px; }
+text[part~=point-label], text[part~=axis-label] { font-style: italic; }
+.control-value { color: var(--widget-point); }
+.results { padding-top: 10px; border-top: 1px solid var(--rule); }
+.result-label { font-style: italic; }
+@media print {
+  .widget { break-inside: avoid; --widget-button: transparent; --widget-button-ink: var(--widget-ink); }
+  .widget button { border-color: var(--rule); }
+}

@@ -1,0 +1,13 @@
+title: MathSlides
+version: 0.3.0
+contributes:
+  filters:
+    - mathslides.lua
+  formats:
+    revealjs:
+      theme: [default, lecture.scss]
+      filters: [mathslides.lua]
+      html-math-method: mathml
+      embed-resources: true
+      transition: none
+      controls: true

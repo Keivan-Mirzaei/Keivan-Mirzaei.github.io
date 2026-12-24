@@ -1,0 +1,64 @@
+
+---
+# You may copy and adapt this example for your own presentations.
+title: "One step of gradient descent"
+format: mathslides-revealjs
+---
+
+## Where will one step land?
+
+The cost $G(x)=x^2/2$ has its minimum at zero. Start at $x_0=2$.
+Which step size $\eta$ will take us to the bottom?
+
+. . .
+
+Gradient flow follows $\dot x=-G'(x)=-x$. One forward Euler step gives
+
+$$
+x_1 = x_0-\eta G'(x_0) = 2(1-\eta).
+$$
+
+At $\eta=1$, the step lands exactly at zero.
+
+## Can a step cross the minimum?
+
+Compare $\eta=0.5$ and $\eta=1.5$. Which gives the lower cost?
+
+```mathplot
+title: Cost after one step
+x: -2.2 .. 2.2
+y: -0.2 .. 2.2
+eta = slider(0, 2, 0.5, 0.05)
+G(x) = x^2 / 2
+p = 2*(1-eta)
+point(p, G(p))
+```
+
+## What happens after eight steps?
+
+:::: {.columns}
+
+::: {.column width="40%"}
+Each step multiplies the position by $1-\eta$. After $k$ steps,
+
+$$
+x_k=2(1-\eta)^k.
+$$
+
+Press Play. Compare $\eta=0.5$ with $\eta=1.5$. How do the paths differ?
+:::
+
+::: {.column width="60%"}
+```mathplot
+title: Successive Euler steps
+x: -2.2 .. 2.2
+y: -0.2 .. 2.2
+k = play(0, 8, 0, 1)
+eta = slider(0, 2, 0.5, 0.05)
+G(x) = x^2 / 2
+p = 2*(1-eta)^k
+point(p, G(p))
+```
+:::
+
+::::

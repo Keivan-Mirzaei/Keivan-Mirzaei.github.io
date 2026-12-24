@@ -1,0 +1,23 @@
+name: MathWidgets checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Rebuild the library, examples and offline Studio
+        run: npm exec --yes --package=esbuild@0.25.12 -- python3 scripts/build_widgets.py
+      - name: Verify committed outputs
+        run: git diff --exit-code -- widgets
+      - name: Test the library and Studio
+        run: node --test tests/*.test.mjs

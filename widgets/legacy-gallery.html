@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /widgets/scenes.html
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>MathWidgets examples</title>
+<script>
+  const hash = location.hash;
+  if (hash === '#api') location.replace('reference.html');
+  else if (/^#(learn|lesson-|topic-)/.test(hash)) location.replace('../learning/mathwidgets/');
+  else location.replace('index.html' + hash);
+</script>
+<h1><a href="index.html">MathWidgets examples</a></h1>
+</html>

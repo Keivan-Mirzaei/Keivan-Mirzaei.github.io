@@ -1,0 +1,41 @@
+
+---
+# You may copy and adapt this example for your own presentations.
+title: "Counting equal parts"
+format: mathslides-revealjs
+mathslides:
+  widgets: [widgets/fraction-strip.js]
+---
+
+## How many pieces make a whole?
+
+Choose a unit. Add one piece at a time until you reach one whole. Then switch units while keeping the same count.
+
+```mathplot
+unit = choice("Quarters", "Sixths")
+pieces = button("Add one piece")
+denominator = if(unit == "Quarters", 4, 6)
+readout("Pieces counted", pieces)
+readout("Wholes", pieces / denominator)
+```
+
+## Can halves be made from fifths?
+
+Write a prediction about making exactly half a strip using whole fifths. Switch on the explanation to compare.
+
+```mathplot
+prediction = text("I predict that...")
+explanation = toggle(false)
+readout("For discussion", if(explanation, "Halfway lies between the second and third fifths.", prediction))
+```
+
+## Can you shade exactly half?
+
+Set $n$ to 4, then try 5 and 6. Tap a piece to shade through it, or use the Shaded parts slider. You can divide the strip into 1–12 equal parts.
+
+```mathplot
+n = number(4)
+part = widget("fraction-strip", parts=n)
+readout("Share of the whole", part.numerator / part.denominator)
+readout("Compared with half", if(2*part.numerator == part.denominator, "Exactly half", if(2*part.numerator < part.denominator, "Less than half", "More than half")))
+```

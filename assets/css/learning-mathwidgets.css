@@ -1,0 +1,15 @@
+.mw-figure { margin: 26px auto 36px; }
+.mw-figure > :first-child { display: block; }
+.mw-lesson button { font: 500 14px var(--sans); padding: 9px 14px; background: var(--green); color: white; border: 0; border-radius: 5px; cursor: pointer; }
+.mw-lesson button:hover { background: #1d4836; }
+.mw-figure ~ :is(.definition, .worked, .mw-lesson) p code { font: .86em/1.5 var(--mono); overflow-wrap: anywhere; }
+.mw-figure ~ :is(.worked, .mw-lesson) .highlight { margin: 16px 0 0; }
+.mw-figure ~ :is(.worked, .mw-lesson) .highlight pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--paper);
+  font: 13px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mw-figure ~ :is(.worked, .mw-lesson) .highlight code { font: inherit; }

@@ -1,0 +1,56 @@
+/* Both buttons */
+counter-lab::part(button) {
+  min-width: 7rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  font-weight: 600;
+}
+
+/* Add one */
+counter-lab::part(primary) {
+  background: #2455ce;
+  color: white;
+}
+
+/* Reset */
+counter-lab::part(danger) {
+  background: #fff1ef;
+  color: #ac302d;
+  border-color: #eeaaa4;
+}
+
+counter-lab::part(primary):hover {
+  background: #163b9a;
+}
+
+counter-lab::part(danger):hover {
+  background: #ffe0dc;
+}
+
+counter-lab::part(button):focus-visible {
+  outline: 3px solid #203358;
+  outline-offset: 3px;
+}
+
+/* Center the count above the buttons */
+counter-lab::part(controls),
+counter-lab::part(results) {
+  justify-content: center;
+}
+
+counter-lab::part(results) {
+  border: 0;
+}
+
+counter-lab::part(result) {
+  flex-direction: column;
+  align-items: center;
+  color: #53617a;
+}
+
+counter-lab::part(total) {
+  color: #192946;
+  font-size: 4rem;
+  line-height: 1;
+}

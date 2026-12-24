@@ -1,0 +1,86 @@
+
+:host {
+  container: mw-theme / inline-size;
+  --widget-font: system-ui, sans-serif;
+  --widget-button: var(--widget-accent);
+  --widget-button-ink: white;
+  --widget-curve: var(--widget-accent);
+  --geometry-paper: var(--widget-surface);
+  --geometry-ink: var(--widget-ink);
+  --geometry-accent: var(--widget-curve);
+  --geometry-highlight: var(--widget-point);
+  --geometry-guide: var(--widget-axis);
+}
+.widget {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 20px;
+  background: var(--widget-surface);
+  color: var(--widget-ink);
+  font: 15px/1.4 var(--widget-font);
+  text-align: start;
+}
+[part~=formula] math { font-family: math; }
+line[part~=axis], line[part~=grid] { stroke-opacity: 1; }
+text[part~=tick], text[part~=axis-label] { fill: var(--mw-label); fill-opacity: 1; }
+/* Scope the secondary colors to default marks. A color passed to a
+   constructor or applied with ::part() always wins. */
+g[part~=geometry-point][role=slider] { --geometry-accent: var(--widget-point); }
+polygon[part~=polygon] { --geometry-accent: var(--mw-region); }
+.controls, .results, [part~=history] { justify-content: center; gap: 10px; }
+.results { gap: 8px 24px; }
+.result { max-width: 100%; flex-wrap: wrap; gap: 0 .45em; }
+.control-value, .result-value { color: var(--widget-accent); font-weight: 600; }
+button, select {
+  min-height: 42px;
+  max-width: 100%;
+  padding: .45em .9em;
+  border: 1px solid var(--rule);
+  color: var(--widget-ink);
+  background: var(--widget-surface);
+  touch-action: manipulation;
+}
+button:is([part~=primary], [part~=step-next]), .playback button {
+  color: var(--widget-button-ink);
+  background: var(--widget-button);
+  border-color: var(--widget-button);
+}
+button:not(:disabled):hover, select:not(:disabled):hover {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.scene-choice, .mw-cell { padding: .5em .25em; }
+button[aria-pressed=true] {
+  color: var(--widget-accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--widget-surface));
+}
+input[type=range] { min-height: 30px; padding: 0; cursor: pointer; }
+input[type=checkbox] { width: 1.15em; height: 1.15em; }
+@media (forced-colors: none) {
+  input[type=range] {
+    appearance: none; -webkit-appearance: none;
+    background: linear-gradient(var(--mw-track), var(--mw-track)) center / 100% var(--mw-rail) no-repeat;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    appearance: none; -webkit-appearance: none;
+    width: var(--mw-grip); height: var(--mw-grip); border-radius: 50%;
+    background: var(--widget-point); border: 2px solid var(--widget-surface);
+    box-shadow: 0 0 0 1px var(--widget-point);
+  }
+  input[type=range]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--mw-grip); height: var(--mw-grip); border-radius: 50%;
+    background: var(--widget-point); border: 2px solid var(--widget-surface);
+    box-shadow: 0 0 0 1px var(--widget-point);
+  }
+}
+@media (pointer: coarse) {
+  button, select, input[type=range] { min-height: 44px; }
+}
+@container mw-theme (max-width: 480px) {
+  .widget { padding: 14px; }
+  .controls .control:has(> input[type=range]) { flex-basis: 100%; }
+  .results { column-gap: 12px; }
+}

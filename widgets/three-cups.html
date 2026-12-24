@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the three-cup puzzle. Select two cups and flip them together. Can you turn all three up?">
+  <title>Three cups · MathWidgets</title>
+  <style>
+    :root { color-scheme: light dark; background: light-dark(#fcfcf9, #191e1a); }
+    body { margin: 0; padding: 18px clamp(8px, 3vw, 21px); }
+    main { max-width: 660px; margin: auto; }
+    h1 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  </style>
+  <script defer src="math-widgets.js"></script>
+  <script defer src="examples/three-cups.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Three cups puzzle</h1>
+    <three-cups></three-cups>
+    <noscript>Try this with three cups on a table. Start with every cup facing down. Turn exactly two over on each move. Can you turn all three up?</noscript>
+  </main>
+</body>
+</html>

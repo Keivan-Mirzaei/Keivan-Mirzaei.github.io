@@ -1,0 +1,50 @@
+<link data-page-style rel="stylesheet" href="{{ '/assets/css/learning-mathwidgets.css' | relative_url }}">
+{% if page.scene_css != '' %}<style>{{ page.scene_css }}</style>{% endif %}
+<script src="{{ '/widgets/math-widgets.js' | relative_url }}"></script>
+{% assign formulas = page.scene_code | widget_formulas %}
+{% if formulas %}<script defer src="{{ '/widgets/mathjax-svg.js' | relative_url }}"></script>{% endif %}
+<script>{{ page.scene_code }}</script>
+<figure class="topic-widget mw-figure">
+  <{{ page.scene }}><noscript>Enable JavaScript to explore this figure.</noscript></{{ page.scene }}>
+  <figcaption class="widget-instruction">{{ page.prompt | escape }}</figcaption>
+</figure>
+<aside class="definition">
+  <p class="element-label">How it works</p>
+  <h2>{{ page.term | escape }}</h2>
+  <p>{% include learning/mathwidgets-prose.html text=page.definition %}</p>
+</aside>
+<section class="worked">
+  <p class="element-label">Example</p>
+  <h2>{{ page.exampleTitle | escape }}</h2>
+  <p>{% include learning/mathwidgets-prose.html text=page.example %}</p>
+{% highlight javascript %}
+{{ page.snippet }}
+{% endhighlight %}
+</section>
+<details class="disclosure mw-lesson">
+  <summary>Figure code</summary>
+  <p>Download <a href="{{ '/widgets/math-widgets.js' | relative_url }}" download>math-widgets.js</a>{% if formulas %} and <a href="{{ '/widgets/mathjax-svg.js' | relative_url }}" download>mathjax-svg.js</a>{% endif %}. Save the HTML below as <code>index.html</code> in the same folder and open it in your browser.{% if formulas %} The second script draws the math offline. Remove its script tag to use the browser’s native MathML.{% endif %}</p>
+  <p>To add the example above, paste its lines before the final <code>});</code>. See the <a href="{{ '/widgets/reference.html' | relative_url }}">API reference</a> for more options or browse the <a href="https://github.com/Keivan-Mirzaei/MathWidgets">source on GitHub</a>.</p>
+  <button type="button" hidden aria-live="polite">Copy HTML</button>
+{% highlight html %}
+{{ page.scene | widget_document: page.title, page.scene_code, page.scene_css }}
+{% endhighlight %}
+  <script>
+    (() => {
+      const lesson = document.currentScript.closest('.mw-lesson');
+      const button = lesson.querySelector('button');
+      const code = lesson.querySelector('pre code');
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = 'Copied';
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          button.textContent = 'Code selected. Copy manually.';
+        }
+        setTimeout(() => { button.textContent = 'Copy HTML'; }, 2500);
+      });
+    })();
+  </script>
+</details>

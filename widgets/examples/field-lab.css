@@ -1,0 +1,2 @@
+field-lab::part(views) { padding: 0; overflow: hidden; }
+field-lab::part(geometry) { mask-image: linear-gradient(#000 88%, transparent); }

@@ -1,0 +1,29 @@
+
+---
+# You may copy and adapt this example for your own presentations.
+title: "Following a wave crest"
+format: mathslides-revealjs
+---
+
+## Which way does the crest move?
+
+A wave has height $W(x,t)=a\cos(x-t)$ with $a>0$.
+At time zero, a crest sits at $x=0$. Where is that crest one second later?
+
+. . .
+
+At the crest, the phase $x-t$ stays zero. When $t=1$, the crest is at $x=1$.
+
+## Does amplitude change the wave speed?
+
+Press Play. Change the amplitude $a$ while the marked crest travels.
+
+```mathplot
+title: A traveling cosine wave
+x: -0.5 .. 7
+y: -2.2 .. 2.2
+t = play(0, 6.28, 0, 0.02)
+a = slider(0.5, 2, 1, 0.1)
+W(x) = a*cos(x-t)
+point(t, W(t))
+```

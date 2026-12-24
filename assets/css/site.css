@@ -232,11 +232,11 @@ tr > :last-child { padding-right: 0; }
 code { font-family: var(--mono); font-size: .82em; padding: 2px 5px; background: #edf0e8; border-radius: 3px; }
 pre { overflow-x: auto; padding: 22px; background: #f0f2ec; border: 1px solid var(--line); border-radius: 5px; line-height: 1.6; }
 pre code { padding: 0; background: transparent; border-radius: 0; font-size: 12px; }
-.highlight .c, .highlight .c1, .highlight .cm { color: #67725f; font-style: italic; }
-.highlight .k, .highlight .kn, .highlight .kd, .highlight .ow { color: #824065; }
-.highlight .s, .highlight .s1, .highlight .s2 { color: #326943; }
-.highlight .nf, .highlight .nc, .highlight .nb { color: #225980; }
-.highlight .mi, .highlight .mf { color: #98512a; }
+.highlight :is(.c, .c1, .cm, .cp) { color: #606c59; font-style: italic; }
+.highlight :is(.k, .kn, .kd, .kc, .kr, .kt, .ow, .si) { color: #824065; }
+.highlight :is(.s, .s1, .s2, .sb, .dl) { color: #326943; }
+.highlight :is(.nf, .nc, .nb, .nt, .nl) { color: #225980; }
+.highlight :is(.m, .mi, .mf, .na, .mh) { color: #98512a; }
 /* Override MathJax's inline minimum width on numbered equations. */
 mjx-container[display="true"] { min-width: 0 !important; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 8px 0; }
 .article-footer { padding: 26px 0; margin-top: 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }

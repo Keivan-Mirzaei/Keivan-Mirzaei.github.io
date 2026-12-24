@@ -1,0 +1,142 @@
+
+---
+title: "JavaScript widgets in a math talk"
+format: mathslides-revealjs
+css: [examples/layout-lab.css, examples/descent-lab.css]
+mathslides:
+  widgets: [math-widgets.js, examples/gradient-descent.js, examples/descent-lab.js, examples/gaussian-kl.js, examples/thales-demo.js, examples/layout-lab.js, examples/tangent-lab.js, examples/space-lab.js, examples/shortest-path.js]
+---
+
+## Which side of zero?
+
+Choose a starting position and press **Start over**. Set the step size to 1.5. Which side of zero will the point land on after one step?
+
+```mathplot
+start = slider(-2, 2, 2, 0.5)
+p = widget("gradient-descent", start=start)
+readout("Side of the minimum", if(p == 0, "At zero", if(p < 0, "Left", "Right")))
+```
+
+## Can a larger step cross the ridge?
+
+:::: {.columns}
+
+::: {.column width="37%"}
+Start at $x=1.4$. The dashed segment shows where the next step will land.
+
+$$x_{k+1}=x_k-\eta G'(x_k)$$
+
+Take one step with $\eta=0.35$. Press **Reset**, then set $\eta=1.20$. Will the point cross the ridge at $x=-0.1$?
+:::
+
+::: {.column width="63%"}
+```mathplot
+widget("descent-lab")
+```
+:::
+
+::::
+
+## Does the order matter for KL divergence?
+
+:::: {.columns}
+
+::: {.column width="37%"}
+The solid curve is $P=\mathcal N(m,\sigma^2)$. The dashed curve is $Q=\mathcal N(0,1)$.
+
+$$D(P\|Q)=\mathbb E_P[\log(p/q)]$$
+
+Keep $m=1$. Compare the two KL values at $\sigma=1$, then at $\sigma=0.5$. Which divergence grows more when $P$ narrows?
+:::
+
+::: {.column width="63%"}
+```mathplot
+widget("gaussian-kl", startMean=1, startSpread=1)
+```
+:::
+
+::::
+
+## Which angle stays fixed?
+
+Drag $C$ along the semicircle with diameter $AB$. Try catching the point while the animation is playing.
+
+```mathplot
+widget("thales-demo")
+```
+
+## What changes the period?
+
+:::: {.columns}
+
+::: {.column width="34%"}
+Change the amplitude, then change the frequency. Which slider changes the distance between two consecutive peaks?
+
+Press **Find a peak**. Predict where the first positive peak will move when you double the frequency.
+:::
+
+::: {.column width="66%"}
+```mathplot
+widget("layout-lab")
+```
+:::
+
+::::
+
+## When is the tangent horizontal?
+
+:::: {.columns}
+
+::: {.column width="37%"}
+Press **Start** to draw $f(x)=\sin x$. Drag $P$ to predict where the slope vanishes.
+
+Reveal the tangent. Can you find both solutions in this graph before the last step?
+:::
+
+::: {.column width="63%"}
+```mathplot
+widget("tangent-lab")
+```
+:::
+
+::::
+
+## What does a helix look like from above?
+
+:::: {.columns}
+
+::: {.column width="37%"}
+Drag to rotate the cylinder. Change the number of turns and compare the **Top view** with the **Side view**.
+
+Which coordinate disappears in each projection?
+:::
+
+::: {.column width="63%"}
+```mathplot
+widget("space-lab")
+```
+:::
+
+::::
+
+## Where should the path touch the bank?
+
+:::: {.columns}
+
+::: {.column width="37%"}
+Travel from $A$ to $B$ via a point $P$ on the bank. Drag $P$ to minimize the distance.
+
+Why does reflecting $A$ preserve the first leg?
+
+$$AP+PB=A'P+PB\geq A'B$$
+
+When does equality hold?
+:::
+
+::: {.column width="63%"}
+```mathplot
+widget("shortest-path")
+```
+:::
+
+::::

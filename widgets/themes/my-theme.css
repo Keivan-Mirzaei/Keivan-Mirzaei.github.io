@@ -1,0 +1,27 @@
+/* Change these colors to make your own theme. */
+:host {
+  --widget-surface: #fff8ec;
+  --widget-ink: #391c39;
+  --widget-accent: #a51650;
+  --widget-border: #d9b9c4;
+  --widget-controls: #f8e9e2;
+  --widget-button: #eed5dc;
+  --widget-area: #98254f;
+  --widget-curve: #662858;
+  --widget-point: var(--widget-accent);
+  --widget-reading: var(--widget-accent);
+}
+
+.widget {
+  padding: clamp(14px, 4%, 26px);
+  border: 1px solid var(--widget-border);
+  border-top: 5px solid var(--widget-accent);
+  border-radius: 12px;
+}
+
+/* Give any button marked .class('primary') a solid fill. */
+button[part~=primary], button[part~=primary]:enabled:hover {
+  background: var(--widget-accent);
+  color: white;
+  border-color: var(--widget-accent);
+}

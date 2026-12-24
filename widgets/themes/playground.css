@@ -1,0 +1,31 @@
+@import "./controls.css";
+:host {
+  color-scheme: light;
+  --widget-font: ui-rounded, "Avenir Next", system-ui, sans-serif;
+  --widget-surface: #f4f1ff;
+  --widget-ink: #2c2153;
+  --widget-accent: #5c38ce;
+  --widget-secondary: #00726c;
+  --widget-border: #c0b5ef;
+  --widget-point: #eb581a;
+  --widget-axis: #8275ae;
+  --widget-grid: #ded8f6;
+  --widget-curve-width: 3.5;
+  --mw-region: #8252e4;
+  --mw-label: #504478;
+  --mw-rail: 10px;
+  --mw-track: #c6b8fa;
+  --mw-grip: 24px;
+}
+.widget { border: 1px solid var(--rule); border-radius: 22px; font-weight: 500; gap: 14px; }
+button, select { border-radius: 2em; font-weight: 600; background: #fff; }
+button[part~=primary] { box-shadow: 0 3px 0 color-mix(in srgb, var(--widget-button), black 28%); }
+button[part~=primary]:active { transform: translateY(2px); }
+.scene-choice, .mw-cell { border-radius: 12px; }
+text[part~=tick], text[part~=axis-label] { font-size: 13px; font-weight: 600; }
+.results { gap: 8px; }
+.result { background: #fff; padding: 7px 14px; border-radius: 12px; }
+.result-value { font-weight: 700; }
+@container mw-theme (max-width: 400px) {
+  .result { flex-direction: column; align-items: center; flex: 1 1 4em; padding-inline: 6px; }
+}

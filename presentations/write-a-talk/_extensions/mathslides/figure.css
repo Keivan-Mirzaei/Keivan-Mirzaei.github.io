@@ -1,0 +1,156 @@
+figure.mathslides-plot {
+  --mathslides-blue: var(--r-link-color, #24547a);
+  --mathslides-rust: #bd6033;
+  --mathslides-teal: #29877a;
+  --mathslides-purple: #966caf;
+  box-sizing: border-box;
+  width: min(100%, 32em);
+  margin: .5em auto;
+  color: inherit;
+  font: clamp(18px, .68em, 25px)/1.25 system-ui, sans-serif;
+  text-align: left;
+}
+
+.mathslides-plot > figcaption.mathslides-title {
+  margin: 0 0 .2em;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
+.mathslides-plot .mathslides-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+
+.mathslides-graph text {
+  fill: currentColor;
+  font: 15px system-ui, sans-serif;
+}
+
+.mathslides-axis, .mathslides-grid { stroke: currentColor; }
+.mathslides-axis { opacity: .55; }
+.mathslides-grid { opacity: .14; }
+.mathslides-series-0 { --series-color: var(--mathslides-blue); }
+.mathslides-series-1 { --series-color: var(--mathslides-rust); }
+.mathslides-series-2 { --series-color: var(--mathslides-teal); }
+.mathslides-series-3 { --series-color: var(--mathslides-purple); }
+.mathslides-curve {
+  fill: none;
+  stroke: var(--series-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mathslides-curve.mathslides-series-1 { stroke-dasharray: 9 5; }
+.mathslides-curve.mathslides-series-2 { stroke-dasharray: 2 5; }
+.mathslides-curve.mathslides-series-3 { stroke-dasharray: 10 4 2 4; }
+.mathslides-shade { fill: var(--series-color); fill-opacity: .18; pointer-events: none; }
+.mathslides-point {
+  fill: currentColor;
+  stroke: var(--r-background-color, white);
+  stroke-width: 2;
+}
+
+.mathslides-legend, .mathslides-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2em 1em;
+  justify-content: center;
+  margin: .1em 0 .4em;
+}
+.mathslides-legend span {
+  display: inline-flex;
+  gap: .3em;
+  align-items: center;
+}
+.mathslides-legend span::before {
+  content: '';
+  width: 1.4em;
+  border-top: .14em solid var(--series-color);
+}
+.mathslides-legend .mathslides-series-1::before { border-top-style: dashed; }
+.mathslides-legend .mathslides-series-2::before { border-top-style: dotted; }
+.mathslides-legend .mathslides-series-3::before { border-top-style: dashed; }
+.mathslides-readouts, .mathslides-value { font-variant-numeric: tabular-nums; }
+
+.mathslides-control {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  margin: .28em 0;
+}
+.mathslides-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: .75em;
+  min-width: 0;
+}
+.mathslides-name { font-style: italic; }
+.mathslides-label input, .mathslides-label select {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--mathslides-blue);
+}
+.mathslides-label input[type="checkbox"] {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+.mathslides-label input:is([type="text"], [type="number"]), .mathslides-label select {
+  box-sizing: border-box;
+  max-width: 20em;
+  padding: .22em .35em;
+  border: 1px solid currentColor;
+  border-radius: .2em;
+  color: inherit;
+  background: var(--r-background-color, white);
+  font: inherit;
+}
+.mathslides-value {
+  min-width: 3em;
+  text-align: right;
+}
+.mathslides-play, .mathslides-action {
+  min-width: 4.4em;
+  padding: .18em .5em;
+  border: 1px solid currentColor;
+  border-radius: .22em;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.mathslides-control :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.mathslides-actions { flex-wrap: wrap; }
+
+.mathslides-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2em .75em;
+  margin: .35em 0;
+}
+.mathslides-readout {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mathslides-widget { min-width: 0; margin-block: .5em; }
+.mathslides-widget > :first-child { max-width: 100%; }
+.mathslides-widget-message { font: inherit; }
+.mathslides-plot > iframe.mathslides-embed {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  margin: .5em 0;
+  border: 0;
+}

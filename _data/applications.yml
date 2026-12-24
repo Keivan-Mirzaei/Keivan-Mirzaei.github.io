@@ -51,3 +51,9 @@
       store_label: Get on Firefox Add-ons
       url: https://addons.mozilla.org/en-CA/firefox/addon/laser-pointer/
       note: For Mozilla Firefox on macOS, Windows, and Linux.
+- title: MathWidgets
+  id: mathwidgets
+  url: /mathwidgets/
+  description: A JavaScript library for interactive math figures in lessons, slides, and web pages.
+  image: /assets/images/applications/mathwidgets.svg
+  image_alt: A green M above a W with an infinity symbol in the space between them.

@@ -1,0 +1,72 @@
+# <img src="widgets/mathwidgets.svg" alt="" width="36" height="36"> MathWidgets
+
+Build interactive figures for lessons, slides and the web with JavaScript. Create objects with MathWidgets and use a scene to draw and interact with them. Move a point and everything that depends on it updates.
+
+[Try a lesson](#try-a-lesson) · [Browse the examples](widgets/examples/) · [Read the source](widgets/src/)
+
+## Try a lesson
+
+Open `widgets/scenes.html` in a browser and select **Learn**. The 15-lesson course starts with a draggable point and ends with a mini lesson you can teach. Each live figure has an explanation, a code example and the full source. Choose **Open in Studio**, edit the JavaScript and press **Run**. Type `MathWidgets.` for mathematical objects or `s.` for drawing and controls. Changes in the CSS tab appear immediately. **Save HTML** creates a standalone file with everything needed to run the scene offline.
+
+The gallery at `widgets/index.html` and the guide at `widgets/reference.html` also open directly from disk.
+
+## A first scene
+
+Save this as `arrow.html` at the project root. Open it and drag P. The arrow follows the point because its tip is bound to P.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Move the arrow</title>
+  <script src="widgets/math-widgets.js"></script>
+</head>
+<body>
+  <moving-arrow></moving-arrow>
+  <script>
+    const mw = MathWidgets;
+    const P = mw.point(1, 0.5);
+    const arrow = mw.arrow([0, 0], P);
+
+    mw.scene('moving-arrow', s => {
+      s.bounds(-2, 2, -1.5, 1.5, 'Arrow from the origin to P');
+      s.attach(arrow);
+      s.attach(P, { label: 'P' });
+      s.viewOf(P).draggable();
+    });
+  </script>
+</body>
+</html>
+```
+
+Try creating a second point with `const Q = mw.point(0, 0)`, using `mw.arrow(Q, P)` and adding `s.attach(Q, { label: 'Q' }).draggable()` inside the scene. What happens when you drag either endpoint? For more examples, explore a [vector field](widgets/examples/field-lab.js), a [geometric construction](widgets/examples/thales-demo.js) or a [three-cup puzzle](widgets/examples/cups-scene.js).
+
+## Repository setup
+
+Clone the repository and open the project directory. The [GitHub Actions workflow](.github/workflows/checks.yml) rebuilds the project and runs the tests on pushes and pull requests.
+
+For a local preview, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory widgets` from the project root. Visit [Studio](http://127.0.0.1:8000/scenes.html) or the [API guide](http://127.0.0.1:8000/reference.html).
+
+## Maintain the project
+
+| Change | Edit |
+| --- | --- |
+| Drawing, controls and motion | [Library modules](widgets/src/) |
+| Lessons, editor and API suggestions | [Studio](widgets/_studio/) and [lesson data](widgets/_studio/lessons.json) |
+| Colors, typography and controls | [Calgary](widgets/themes/calgary.css) and a [custom stylesheet](widgets/themes/my-theme.css) |
+| Gallery scenes | [Examples](widgets/examples/) |
+
+For development, use Node.js 24 and Python 3.9 or newer. From the project root, rebuild the local files and run the tests.
+
+```sh
+npm exec --yes --package=esbuild@0.25.12 -- python3 scripts/build_widgets.py
+node --test tests/*.test.mjs
+```
+
+If esbuild is already installed, run `python3 scripts/build_widgets.py` directly. The build updates the browser library, the bundled theme module, the three-cup example and Studio. Commit those outputs with the source changes. The generated `widgets/math-widgets.zip` is the portable gallery.
+
+## License
+
+Copyright Keivan Mirzaei. See [LICENSE](LICENSE) for the terms of personal use and permission requests.

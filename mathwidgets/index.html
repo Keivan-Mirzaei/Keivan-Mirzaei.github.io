@@ -1,0 +1,48 @@
+---
+layout: default
+title: MathWidgets
+description: A JavaScript library for interactive math figures in lessons, slides, and web pages.
+section: applications
+product: mathwidgets
+permalink: /mathwidgets/
+widgets: [field-demo]
+search: true
+---
+<link data-page-style rel="stylesheet" href="{{ '/widgets/examples/field-lab.css' | relative_url }}">
+<div class="page-wrap mathwidgets-page">
+  <header class="page-heading">
+    <h1><img src="{{ '/widgets/mathwidgets.svg' | relative_url }}" alt="" aria-hidden="true" width="56" height="56">MathWidgets</h1>
+    <p class="page-description">Build mathematical objects in JavaScript. Attach them to a scene to create interactive figures for lessons, slides and the web.</p>
+    <div class="mw-actions">
+      <a class="mw-download" href="{{ '/widgets/math-widgets.js' | relative_url }}" download>Download math-widgets.js</a>
+      <a href="https://github.com/Keivan-Mirzaei/MathWidgets" data-full-navigation>GitHub
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg>
+      </a>
+    </div>
+    <nav aria-label="MathWidgets resources">
+      <a href="{{ '/widgets/index.html' | relative_url }}" data-full-navigation>{% include icon.html name="applications" %}Examples</a>
+      <a href="{{ '/learning/mathwidgets/' | relative_url }}" data-full-navigation>{% include icon.html name="learning" %}Lessons</a>
+      <a href="{{ '/widgets/reference.html' | relative_url }}" data-full-navigation>{% include icon.html name="code" %}API reference</a>
+    </nav>
+  </header>
+
+  <figure class="mw-demo" aria-labelledby="mw-title">
+    <div class="mw-heading">
+      <h2 id="mw-title">Vector field</h2>
+      <button type="button" class="mw-toggle" aria-controls="mw-code" aria-expanded="false" hidden>
+        <span>{% include icon.html name="code" %}View code</span>
+        <span hidden>{% include icon.html name="play" %}Live figure</span>
+      </button>
+    </div>
+    <div class="mw-stage">
+      <field-lab>
+        <noscript>Enable JavaScript to explore the vector field.</noscript>
+      </field-lab>
+      <div id="mw-code" tabindex="0" role="region" aria-label="JavaScript source" hidden></div>
+    </div>
+    <figcaption>
+      <span class="mw-hint">Drag the center. Turn the dial to compare 90° and 270°.</span>
+      <span class="mw-edit" hidden><a href="{{ '/widgets/index.html' | relative_url }}#field-lab" data-full-navigation>See the complete HTML</a></span>
+    </figcaption>
+  </figure>
+</div>

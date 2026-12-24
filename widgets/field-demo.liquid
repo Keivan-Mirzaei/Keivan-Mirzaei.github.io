@@ -1,0 +1,41 @@
+---
+layout: null
+permalink: /assets/js/widgets/field-demo.mjs
+sitemap: false
+---
+{% include_relative math-widgets.js %}
+
+{% capture source %}{% include_relative examples/field-lab.js %}{% endcapture %}
+if (!customElements.get('field-lab')) {
+  {{ source | strip }}
+}
+{% capture listing %}{% highlight javascript %}{{ source }}{% endhighlight %}{% endcapture %}
+const listing = {{ listing | jsonify }};
+
+export function mount(root) {
+  const page = root.querySelector('.mathwidgets-page');
+  const field = page.querySelector('field-lab');
+  const toggle = page.querySelector('.mw-toggle');
+  const code = page.querySelector('#mw-code');
+  const hint = page.querySelector('.mw-hint');
+  const edit = page.querySelector('.mw-edit');
+
+  function switchView() {
+    const viewCode = code.hidden;
+    toggle.setAttribute('aria-expanded', String(viewCode));
+    toggle.firstElementChild.hidden = viewCode;
+    toggle.lastElementChild.hidden = !viewCode;
+    hint.hidden = viewCode;
+    edit.hidden = !viewCode;
+
+    // The field sizes both views. Hiding it pauses playback without losing its state.
+    field.setAttribute('aria-hidden', String(viewCode));
+    field.inert = viewCode;
+    if (viewCode && !code.hasChildNodes()) code.innerHTML = listing;
+    code.hidden = !viewCode;
+  }
+
+  toggle.hidden = false;
+  toggle.addEventListener('click', switchView);
+  return () => toggle.removeEventListener('click', switchView);
+}

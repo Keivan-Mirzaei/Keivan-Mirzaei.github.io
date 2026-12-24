@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Run and edit interactive math scenes, from draggable geometry and Fourier series to gradient descent and puzzles.">
+  <title>Scene studio · MathWidgets</title>
+  <style>/* STUDIO_CSS */</style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>
+        <span aria-hidden="true"><!-- MATHWIDGETS_LOGO --></span>
+        MathWidgets
+      </h1>
+      <nav aria-label="Studio sections" id="sections">
+        <a href="#workbench" id="edit-link" aria-current="page">Studio</a>
+        <a href="#gallery">Examples</a>
+        <a href="#learn">Learn</a>
+        <a href="#api">API</a>
+      </nav>
+      <div class="workspace-actions">
+        <button id="open">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5h7l2 3h9v3M3 19l3-8h16l-3 8Z"/></svg>Open
+        </button>
+        <button id="store" aria-keyshortcuts="Control+S Meta+S">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12l4 4v12H4zM8 4v6h8V4M8 20v-6h8v6"/></svg>Save
+        </button>
+        <button id="new" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New scene</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="gallery" class="browse" aria-labelledby="gallery-title" hidden>
+      <div class="section-head">
+        <div><h2 id="gallery-title">Example gallery</h2><p>Open a working scene and make it your own.</p></div>
+        <input id="find-example" type="search" aria-label="Search examples" placeholder="Search examples">
+      </div>
+      <nav id="filters" aria-label="Filter by topic"></nav>
+      <nav id="examples" aria-label="Example scenes">
+      <a id="rose-lab" href="#rose-lab">
+        <svg viewBox="0 0 48 34"><path stroke-width="1.35" d="M39.00 17.00 38.70 17.58 37.82 18.09 36.39 18.47 34.48 18.66 32.17 18.63 29.58 18.34 26.82 17.79 24.00 17.00 21.25 15.99 18.70 14.80 16.43 13.51 14.55 12.18 13.12 10.91 12.18 9.76 11.77 8.83 11.86 8.18 12.45 7.89 13.46 8.00 14.84 8.53 16.50 9.50 18.34 10.88 20.27 12.64 22.19 14.70 24.00 17.00 25.63 19.43 27.00 21.89 28.07 24.27 28.82 26.45 29.22 28.33 29.30 29.80 29.09 30.80 28.64 31.27 27.99 31.16 27.24 30.48 26.43 29.23 25.66 27.48 24.98 25.28 24.45 22.72 24.11 19.92 24.00 17.00 24.11 14.08 24.45 11.28 24.98 8.72 25.66 6.52 26.43 4.77 27.24 3.52 27.99 2.84 28.64 2.73 29.09 3.20 29.30 4.20 29.22 5.67 28.82 7.55 28.07 9.73 27.00 12.11 25.63 14.57 24.00 17.00 22.19 19.30 20.27 21.36 18.34 23.12 16.50 24.50 14.84 25.47 13.46 26.00 12.45 26.11 11.86 25.82 11.77 25.17 12.18 24.24 13.12 23.09 14.55 21.82 16.43 20.49 18.70 19.20 21.25 18.01 24.00 17.00 26.82 16.21 29.58 15.66 32.17 15.37 34.48 15.34 36.39 15.53 37.82 15.91 38.70 16.42 39.00 17.00 38.70 17.58 37.82 18.09 36.39 18.47 34.48 18.66 32.17 18.63 29.58 18.34 26.82 17.79 24.00 17.00 21.25 15.99 18.70 14.80 16.43 13.51 14.55 12.18 13.12 10.91 12.18 9.76 11.77 8.83 11.86 8.18 12.45 7.89 13.46 8.00 14.84 8.53 16.50 9.50 18.34 10.88 20.27 12.64 22.19 14.70 24.00 17.00 25.63 19.43 27.00 21.89 28.07 24.27 28.82 26.45 29.22 28.33 29.30 29.80 29.09 30.80 28.64 31.27 27.99 31.16 27.24 30.48 26.43 29.23 25.66 27.48 24.98 25.28 24.45 22.72 24.11 19.92 24.00 17.00 24.11 14.08 24.45 11.28 24.98 8.72 25.66 6.52 26.43 4.77 27.24 3.52 27.99 2.84 28.64 2.73 29.09 3.20 29.30 4.20 29.22 5.67 28.82 7.55 28.07 9.73 27.00 12.11 25.63 14.57 24.00 17.00 22.19 19.30 20.27 21.36 18.34 23.12 16.50 24.50 14.84 25.47 13.46 26.00 12.45 26.11 11.86 25.82 11.77 25.17 12.18 24.24 13.12 23.09 14.55 21.82 16.43 20.49 18.70 19.20 21.25 18.01 24.00 17.00 26.82 16.21 29.58 15.66 32.17 15.37 34.48 15.34 36.39 15.53 37.82 15.91 38.70 16.42 39.00 17.00"/><circle class="handle" cx="39" cy="17" r="2.5"/></svg>
+        Rose curves
+      </a>
+      <a id="layout-lab" href="#layout-lab">
+        <svg viewBox="0 0 48 34"><path d="M2 17H30M16 5V29" opacity=".3"/><path d="M2 17Q9 -5 16 17T30 17"/><path d="M35 10H46M35 17H46M35 24H46"/><g class="handle"><circle cx="38" cy="10" r="2.6"/><circle cx="43" cy="17" r="2.6"/><circle cx="40" cy="24" r="2.6"/></g></svg>
+        Wave controls
+      </a>
+      <a id="theme-lab" href="#theme-lab">
+        <svg viewBox="0 0 48 34">
+          <path d="M2 28H46M24 2V31" opacity=".35"/>
+          <path d="M4 28Q24 -20 44 28"/>
+          <rect x="12" y="12.64" width="24" height="15.36" fill="#c7dece"/>
+          <circle class="handle" cx="36" cy="12.64" r="3.1"/>
+        </svg>
+        Calgary theme
+      </a>
+      <a id="counter-lab" href="#counter-lab">
+        <svg viewBox="0 0 48 34">
+          <rect x="20" y="2" width="8" height="12" rx="4" stroke="#192946"/>
+          <rect x="2" y="19" width="20" height="13" rx="3" fill="#2455ce" stroke="none"/>
+          <path d="M9 25.5h6m-3-3v6" stroke="white"/>
+          <rect x="26" y="19" width="20" height="13" rx="3" fill="#fff1ef" stroke="#eeaaa4" stroke-width="1"/>
+          <path d="M33 22v3h3m-3 0a3.3 3.3 0 1 1 1 3" stroke="#ac302d" stroke-width="1.25"/>
+        </svg>
+        Style two buttons
+      </a>
+      <a id="tangent-lab" href="#tangent-lab">
+        <svg viewBox="0 0 48 34"><path d="M3 17H45M24 3V31" opacity=".32"/><path d="M2 17Q12 40 24 17T46 17"/><path class="warm" d="M9 30 32 3"/><circle class="handle" cx="25" cy="11" r="3.3"/></svg>
+        Tangent lines
+      </a>
+      <a id="integral-lab" href="#integral-lab">
+        <svg viewBox="0 0 48 34"><path d="M8 26V14Q17 0 27 13L36 22V26Z" fill="#cce5d8" stroke="none"/><path d="M2 26H46M2 23Q14 -4 27 13T46 20"/><path class="warm" d="M8 26V14M36 26V22"/></svg>
+        Signed area
+      </a>
+      <a id="matrix-lab" href="#matrix-lab">
+        <svg viewBox="0 0 48 34"><path d="M5 28V6H27V28" opacity=".5" stroke-dasharray="2 3"/><path fill="#d0e9df" d="M5 28 19 6H41L27 28Z"/><path class="warm" d="M5 28 19 6m-6 3 6-3 1 6"/></svg>
+        Shear a square
+      </a>
+      <a id="field-lab" href="#field-lab">
+        <svg viewBox="0 0 48 34">
+          <path d="M16 3l-6 6m0-4v4h4 M28 6h-8l3-3m-3 3 3 3 M38 9l-6-6h4m-4 0v4
+            M10 13v8l-3-3m3 3 3-3 M38 21v-8l-3 3m3-3 3 3
+            M10 25l6 6h-4m4 0v-4 M20 28h8l-3-3m3 3-3 3 M32 31l6-6h-4m4 0v4"/>
+          <circle class="handle" cx="24" cy="17" r="3"/>
+        </svg>
+        Vector field
+      </a>
+      <a id="space-lab" href="#space-lab">
+        <svg viewBox="0 0 48 34"><path d="M24 1V33M6 24 41 12M6 12 41 24" opacity=".4"/><path stroke-width="1.55" d="M36.00 29.00 35.79 29.51 35.16 29.99 34.13 30.42 32.75 30.78 31.05 31.04 29.11 31.18 26.98 31.19 24.75 31.07 22.50 30.81 20.29 30.40 18.22 29.87 16.35 29.20 14.75 28.43 13.48 27.57 12.59 26.64 12.09 25.66 12.02 24.67 12.38 23.69 13.14 22.74 14.29 21.85 15.79 21.04 17.57 20.34 19.58 19.76 21.75 19.31 24.00 19.00 26.25 18.83 28.42 18.80 30.43 18.90 32.21 19.12 33.71 19.45 34.86 19.86 35.62 20.33 35.98 20.83 35.91 21.34 35.41 21.84 34.52 22.29 33.25 22.67 31.65 22.96 29.78 23.15 27.71 23.20 25.50 23.13 23.25 22.91 21.02 22.55 18.89 22.06 16.95 21.44 15.25 20.70 13.87 19.86 12.84 18.95 12.21 17.99 12.00 17.00 12.21 16.01 12.84 15.05 13.87 14.14 15.25 13.30 16.95 12.56 18.89 11.94 21.02 11.45 23.25 11.09 25.50 10.87 27.71 10.80 29.78 10.85 31.65 11.04 33.25 11.33 34.52 11.71 35.41 12.16 35.91 12.66 35.98 13.17 35.62 13.67 34.86 14.14 33.71 14.55 32.21 14.88 30.43 15.10 28.42 15.20 26.25 15.17 24.00 15.00 21.75 14.69 19.58 14.24 17.57 13.66 15.79 12.96 14.29 12.15 13.14 11.26 12.38 10.31 12.02 9.33 12.09 8.34 12.59 7.36 13.48 6.43 14.75 5.57 16.35 4.80 18.22 4.13 20.29 3.60 22.50 3.19 24.75 2.93 26.98 2.81 29.11 2.82 31.05 2.96 32.75 3.22 34.13 3.58 35.16 4.01 35.79 4.49 36.00 5.00"/><circle class="handle" cx="36" cy="5" r="2.5"/></svg>
+        A helix in 3D
+      </a>
+      <a id="thales-demo" href="#thales-demo">
+        <svg viewBox="0 0 48 34"><path d="M4 28a20 20 0 0 1 40 0Z" fill="#e1efe7"/><path d="m4 28 31-16 9 16"/><circle class="handle" cx="35" cy="12" r="3.7"/></svg>
+        Thales’ theorem
+      </a>
+      <a id="shortest-path" href="#shortest-path">
+        <svg viewBox="0 0 48 34"><path d="M3 18h42" opacity=".6"/><path d="M7 4l10 14 24-8M17 18 7 31"/><path class="warm" d="M7 31 41 10" stroke-dasharray="3 3"/><circle class="handle" cx="17" cy="18" r="3.5"/></svg>
+        Shortest path
+      </a>
+      <a id="mirror-lab" href="#mirror-lab">
+        <svg viewBox="0 0 48 34"><path d="M3 17h42"/><path d="M20 5v24" stroke-dasharray="3 3"/><path d="M20 12h5v5"/><circle cx="20" cy="5" r="3" fill="currentColor"/><circle class="handle" cx="20" cy="29" r="3.5"/></svg>
+        Reflection
+      </a>
+      <a id="manim-demo" href="#manim-demo">
+        <svg viewBox="0 0 48 34"><circle cx="24" cy="17" r="14" fill="#e1efe7"/><path d="M10 17 36 10"/><circle cx="10" cy="17" r="3" fill="currentColor"/><circle class="handle" cx="36" cy="10" r="3.7"/></svg>
+        Two paths
+      </a>
+      <a id="transform-lab" href="#transform-lab">
+        <svg viewBox="0 0 48 34"><path fill="#e1efe7" d="M4 28 27 4l16 22Z"/><path stroke-width="1.2" d="M4 28 35 15M27 4l-3.5 23M43 26 15.5 16"/><circle class="handle" cx="24.7" cy="19.3" r="3.7"/></svg>
+        Transformations
+      </a>
+      <a id="unit-circle" href="#unit-circle">
+        <svg viewBox="0 0 48 34"><circle cx="24" cy="17" r="14" fill="#e1efe7"/><path d="M5 17h38M24 1v32M24 17 34 7"/><path class="warm" d="M34 7v10"/><circle class="handle" cx="34" cy="7" r="3"/></svg>
+        Unit circle
+      </a>
+      <a id="bezier-lab" href="#bezier-lab">
+        <svg viewBox="0 0 48 34"><path opacity=".55" stroke-dasharray="3 3" d="M4 29 12 3l23 26 9-25"/><path stroke-width="2.4" d="M4 29C12 3 35 29 44 4"/><circle class="handle" cx="12" cy="3" r="2.8"/><circle class="handle" cx="35" cy="29" r="2.8"/></svg>
+        Bézier curves
+      </a>
+      <a id="descent-lab" href="#descent-lab">
+        <svg viewBox="0 0 48 34"><path stroke-width="2.2" d="M3 4q6 32 15 14T31 20 45 3"/><path class="warm" stroke-dasharray="2 3" d="m42 14-8 12"/><circle class="handle" cx="42" cy="14" r="3.7"/></svg>
+        Gradient descent
+      </a>
+      <a id="gaussian-kl" href="#gaussian-kl">
+        <svg viewBox="0 0 48 34"><path d="M2 28C14 28 10 6 18 6s4 22 22 22" fill="#e1efe7"/><path class="warm" d="M8 28C25 28 21 12 30 12s7 16 16 16"/></svg>
+        Gaussian KL
+      </a>
+      <a id="fourier-waves" href="#fourier-waves">
+        <svg viewBox="0 0 48 34"><path opacity=".46" d="M2 17h44"/><path stroke-width="2.2" d="M2 18c4-20 5-9 10-10s8-4 12 9 6 9 11 9 8 10 11-9"/><circle class="handle" cx="24" cy="17" r="3.3"/></svg>
+        Fourier series
+      </a>
+      <a id="cups-scene" href="#cups-scene">
+        <svg viewBox="0 0 48 34"><path fill="#e1efe7" d="m2 24 3-15h6l3 15zm32 0 3-15h6l3 15z"/><path class="warm" d="m18 9 3 15h6l3-15zm0 1q6-4 12 0"/><path d="M2 24q6-3 12 0m20 0q6-3 12 0"/></svg>
+        Three cups
+      </a>
+    </nav>
+      <p id="no-matches" class="empty" hidden>No examples match. Try a different topic or search.</p>
+    </section>
+    <section id="learn" class="browse" aria-labelledby="learn-title" hidden>
+      <div class="section-head">
+        <div><h2 id="learn-title">Learn MathWidgets</h2><p>Start with a draggable point. Finish with a lesson you can teach offline.</p></div>
+        <a class="outline" id="resume"></a>
+      </div>
+      <div id="course"></div>
+      <nav class="course-links" aria-label="More resources">
+        <a href="reference.html#lesson">Teaching guide ↗</a>
+        <a id="start-layout" href="#start-layout">Custom layout starter</a>
+      </nav>
+    </section>
+    <article id="reader" class="browse" aria-labelledby="reader-title" hidden>
+      <nav class="course-links" aria-label="Current chapter"><a href="#learn">← Course contents</a><span id="chapter"></span></nav>
+      <h2 id="reader-title"></h2>
+      <p id="lead"></p>
+      <figure><div id="reader-preview"></div><figcaption id="instruction"></figcaption></figure>
+      <aside class="definition"><span>How it works</span><h3 id="term"></h3><p id="definition"></p></aside>
+      <section class="worked"><span>Example</span><h3 id="example-title"></h3><p id="example"></p><pre><code id="snippet"></code></pre></section>
+      <details id="scene-code"><summary>Figure code</summary>
+        <pre><code id="scene-js"></code></pre>
+        <div id="scene-css"><h4>CSS</h4><pre><code></code></pre></div>
+      </details>
+      <a class="primary" id="open-lesson">Open in Studio →</a>
+      <nav class="course-links" id="reader-nav" aria-label="Lesson navigation"></nav>
+    </article>
+    <section id="api" class="browse" aria-labelledby="api-title" hidden>
+      <div class="section-head">
+        <div><h2 id="api-title">API explorer</h2><p>Create objects with <code>MathWidgets</code>. Use <code>s.attach</code> to draw them and <code>s.viewOf</code> to change their appearance.</p></div>
+        <input type="search" id="find-api" aria-label="Search the API" placeholder="Search methods, objects or keywords">
+      </div>
+      <div class="api-tools">
+        <select id="api-type" aria-label="Filter by object"><option value="">All objects</option></select>
+        <span role="status" id="match-count"></span>
+        <a href="reference.html">Full reference ↗</a>
+      </div>
+      <div id="results"></div>
+    </section>
+    <div id="classroom" hidden>
+      <div><a href="#learn">All lessons</a> / <a id="lesson-number"></a></div>
+      <nav aria-label="Lesson navigation"><a id="earlier">← Previous</a><a id="later">Next lesson →</a></nav>
+    </div>
+    <div id="workbench">
+      <section id="lesson" aria-labelledby="heading">
+        <div class="intro">
+          <div><span id="topic"></span><h2 id="heading"></h2></div>
+          <button class="icon" id="expand" aria-label="Expand preview" title="Expand preview" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          </button>
+          <nav id="steps" aria-label="Build the shortest path" hidden>
+            <a id="path-draw" href="#path-draw">1 Draw</a>
+            <a id="path-measure" href="#path-measure">2 Measure</a>
+            <a id="path-reflect" href="#path-reflect">3 Reflect</a>
+            <a href="#shortest-path">4 Solve</a>
+          </nav>
+          <p id="prompt"></p>
+        </div>
+        <div id="theme-panel" hidden>
+          <span id="theme-status" role="status"></span>
+          <button id="choose-theme" type="button" class="outline">Choose CSS</button>
+          <button id="remove-theme" type="button">Remove</button>
+          <input type="file" id="theme-input" accept=".css" hidden>
+        </div>
+        <div id="blank-tip" hidden>
+          <p>Type <kbd>MathWidgets.</kbd> to create an object. Use <kbd>s.attach</kbd> to draw it.</p>
+          <pre>const P = MathWidgets.point(0, 1);
+s.attach(P, { label: 'P' }).draggable();</pre>
+          <button class="outline" id="first-point">Add a draggable point</button>
+        </div>
+        <div id="preview"></div>
+        <div id="error" role="alert" hidden></div>
+      </section>
+      <section id="editor" aria-label="Scene editor">
+        <div class="filebar">
+          <div id="editor-tabs" role="tablist" aria-label="Scene files">
+            <button type="button" id="js-tab" role="tab" aria-selected="true" aria-controls="source">JavaScript</button>
+            <button type="button" id="css-tab" role="tab" aria-selected="false" aria-controls="css-source" tabindex="-1">CSS</button>
+          </div>
+          <button id="save-source" title="Download the current JavaScript source">
+            <span id="filename"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </button>
+          <button id="copy" title="Copy JavaScript">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div id="source" class="source" role="tabpanel" aria-labelledby="js-tab">
+          <pre id="paint" class="paint" aria-hidden="true"></pre>
+          <textarea id="code" class="code" wrap="soft" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="JavaScript source" aria-describedby="shortcut"></textarea>
+        </div>
+        <div id="assist"></div>
+        <div id="css-source" class="source" role="tabpanel" aria-labelledby="css-tab" hidden>
+          <pre id="css-paint" class="paint" aria-hidden="true"></pre>
+          <textarea id="css-code" class="code" wrap="soft" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="CSS source" aria-describedby="css-help"></textarea>
+        </div>
+        <div id="css-tools" hidden>
+          <div id="css-assist"></div>
+          <div id="css-hint">
+            <span id="css-help">Type <code>::part(</code> for parts or <code>--</code> for theme variables.</span>
+            <button type="button" id="css-starter">Insert example</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="run" aria-keyshortcuts="Control+Enter Meta+Enter">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>
+            Run
+          </button>
+          <button id="restore" title="Restore the original code and scene">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Reset
+          </button>
+          <span id="shortcut">⌘ Enter to run</span>
+          <button id="save" title="Save this scene as a standalone HTML file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save HTML
+          </button>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span id="status">Type <kbd>MathWidgets.</kbd> or <kbd>s.</kbd> for suggestions</span>
+      <nav aria-label="Resources">
+        <button id="slides">Use in Quarto</button>
+        <button id="library" title="Download math-widgets.js">Download library</button>
+        <a href="reference.html">Author guide ↗</a>
+      </nav>
+    </footer>
+    <div role="status" class="notice" id="notice"></div>
+    <noscript>Enable JavaScript to run these scenes, or open the example files in a text editor.</noscript>
+  </main>
+  <dialog id="files" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button id="close-dialog" aria-label="Close" class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <form id="file-form">
+      <label id="name-label">Scene name<input id="name" maxlength="72" required autocomplete="off"></label>
+      <div id="file-content"></div>
+      <p id="file-message" role="status"></p>
+      <button class="primary" type="submit" id="confirm"></button>
+    </form>
+  </dialog>
+  <input type="file" id="import" accept=".js,.html,.htm,.mjs,.css" multiple hidden>
+  <script id="widget-library">/* WIDGET_LIBRARY */</script>
+  <script id="sources" type="application/json">/* SOURCE_DATA */</script>
+  <script>/* STUDIO_JS */</script>
+</body>
+</html>

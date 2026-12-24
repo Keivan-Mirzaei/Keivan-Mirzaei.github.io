@@ -1,0 +1,104 @@
+.mathwidgets-page {
+  max-width: 1084px;
+  display: grid;
+  grid-template-columns: minmax(300px, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(36px, 7vh, 100px);
+}
+.mathwidgets-page .page-heading { margin: 0 0 30px; container-type: inline-size; }
+.mathwidgets-page h1 {
+  display: flex;
+  align-items: center;
+  gap: .23em;
+  font-size: min(14.6cqi, 60px);
+  letter-spacing: -.052em;
+}
+.mathwidgets-page h1 img { flex: none; width: .94em; height: .94em; }
+.mathwidgets-page .page-description {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.mw-actions, .mathwidgets-page nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(16px, 6cqi, 26px);
+  font-size: 14px;
+  color: var(--green);
+}
+.mw-actions { margin-top: 26px; font-weight: 500; }
+.mw-actions a, .mathwidgets-page nav a, .mw-toggle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.mathwidgets-page nav a:hover { text-decoration: underline; }
+.mw-actions svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.mw-download { background: var(--green); color: white; padding: 10px 17px; border-radius: 6px; }
+.mw-download:hover { background: #1d4836; color: white; }
+.mathwidgets-page nav { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px; font-size: 13px; }
+.mathwidgets-page nav svg { width: 16px; }
+
+/* The field shares its drawing styles with the gallery example. */
+.mw-demo { margin: 0; min-width: 0; container-type: inline-size; }
+.mw-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.mw-heading h2 { margin: 0; font: clamp(19px, 5cqi, 25px)/1.3 var(--serif); letter-spacing: -.025em; }
+.mw-toggle { border: 0; padding: 0; background: none; font-size: 13px; color: var(--green); }
+.mw-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mw-demo figcaption { color: var(--muted); text-align: center; font-size: 13px; margin: 14px auto 0; text-wrap: balance; }
+.mw-edit a { color: var(--green); }
+.mw-stage { position: relative; }
+.mw-stage field-lab:not(:defined) { display: block; min-height: min(77cqi + 90px, 490px); }
+.mw-stage field-lab[aria-hidden=true] { visibility: hidden; }
+#mw-code {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sidebar);
+}
+#mw-code .highlight, #mw-code pre { margin: 0; }
+#mw-code pre { padding: clamp(12px, 4cqi, 20px); border: 0; background: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+#mw-code code { color: inherit; font: 13px/1.6 var(--mono); }
+
+@media (min-width: 801px) and (max-width: 995px), (max-width: 720px) {
+  .mathwidgets-page {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 590px;
+    padding-block: 26px;
+    gap: 18px;
+  }
+  .mathwidgets-page .page-heading { display: contents; }
+  .mathwidgets-page h1 { margin: 0; font-size: clamp(30px, 11vw, 46px); }
+  .mathwidgets-page .page-description { margin-top: -8px; font-size: 16px; }
+  .mw-actions { margin: 0; gap: 8px 14px; }
+  .mw-download { padding-inline: 12px; }
+  .mathwidgets-page nav { order: 1; margin: 0; justify-content: center; gap: 14px; }
+}
+@media (max-width: 365px) {
+  .mathwidgets-page nav svg { display: none; }
+}
+@container (max-width: 340px) {
+  .mathwidgets-page nav svg { display: none; }
+}
+
+@media (max-width: 389px) {
+  .topbar:has(~ main .mathwidgets-page) .topbar-title > :nth-child(-n + 2) { display: none; }
+}
+@media (max-width: 350px) {
+  .topbar:has(~ main .mathwidgets-page) .topbar-title { gap: 5px; font-size: 12px; }
+}
