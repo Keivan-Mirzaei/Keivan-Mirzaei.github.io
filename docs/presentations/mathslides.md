@@ -120,7 +120,7 @@ The `parts` parameter controls how many pieces the strip draws. Shading pieces c
 
 The starter talks and fraction strip work on their own. To run `js-widgets.qmd`, download [math-widgets.js](https://keivan-mirzaei.com/widgets/math-widgets.js) and place it beside `js-widgets.qmd`. The kit supplies the example scripts and styles in `examples/`. Run `quarto preview js-widgets.qmd` from the extracted folder.
 
-[MathWidgets on GitHub](https://github.com/Keivan-Mirzaei/MathWidgets) · [Browse live examples and copy their code](https://keivan-mirzaei.com/widgets/) · [Learn MathWidgets](https://keivan-mirzaei.com/learning/mathwidgets/) · [API reference](https://keivan-mirzaei.com/widgets/reference.html)
+[MathWidgets on GitHub](https://github.com/Keivan-Mirzaei/Keivan-Mirzaei.github.io/tree/main/widgets) · [Browse live examples and copy their code](https://keivan-mirzaei.com/widgets/) · [Learn MathWidgets](https://keivan-mirzaei.com/learning/mathwidgets/) · [API reference](https://keivan-mirzaei.com/widgets/reference.html)
 
 ### Add a figure to a slide
 

@@ -48,7 +48,7 @@ class AuthoringDownloads(unittest.TestCase):
         files = {name: path for name, path in self.shared_widgets().items() if name.startswith("examples/")}
         files["js-widgets.qmd"] = WIDGETS / "js-widgets.qmd"
         files["README.md"] = ROOT / "docs/presentations/mathslides.md"
-        self.assertIn("https://github.com/Keivan-Mirzaei/MathWidgets", files["README.md"].read_text())
+        self.assertIn("https://github.com/Keivan-Mirzaei/Keivan-Mirzaei.github.io/tree/main/widgets", files["README.md"].read_text())
         for pattern in ("*.qmd", "widgets/*.js", "_extensions/mathslides/*"):
             for resource in KIT.glob(pattern):
                 if resource.is_file() and not resource.name.startswith("."):

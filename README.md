@@ -27,7 +27,7 @@ The [MathSlides reference](docs/presentations/mathslides.md) documents the forma
 
 ## MathWidgets
 
-Create mathematical objects with [MathWidgets](https://github.com/Keivan-Mirzaei/MathWidgets) and draw them with a scene. Download the same [math-widgets.js](widgets/math-widgets.js) the examples use. Pick a figure in the [example gallery](widgets/index.html), copy its HTML and save it as `index.html` beside `math-widgets.js`. Examples with formulas also use `mathjax-svg.js` for TeX typography. Both scripts and the built-in [Calgary theme](widgets/themes/calgary.css) work offline.
+Create mathematical objects with [MathWidgets](https://github.com/Keivan-Mirzaei/Keivan-Mirzaei.github.io/tree/main/widgets) and draw them with a scene. Download the same [math-widgets.js](widgets/math-widgets.js) the examples use. Pick a figure in the [example gallery](widgets/index.html), copy its HTML and save it as `index.html` beside `math-widgets.js`. Examples with formulas also use `mathjax-svg.js` for TeX typography. Both scripts and the built-in [Calgary theme](widgets/themes/calgary.css) work offline.
 
 The [lessons](learning/mathwidgets/) explain how each figure works. The [API reference](widgets/reference.html) covers scenes, controls, [custom themes](widgets/reference.html#custom-theme) and embedding. The gallery and lessons share the [example files](widgets/examples/).
 
